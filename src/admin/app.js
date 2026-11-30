@@ -911,8 +911,7 @@ function itemArt(type, item) {
   const cover = type === 'fotos' ? (item.photos || []).find((p) => p.src === item.cover) || (item.photos || [])[0] : null;
   const image = cover ? { src: cover.thumb } : item.photo || item.image;
   const src = image && image.src ? store.assetUrl(image.src) : null;
-  // as on the site: news photos in black and white, interview photos in colour
-  return h('div', { class: 'item-thumb' }, src ? h('img', { src, alt: '', loading: 'lazy', class: type === 'noticias' ? 'bw' : null }) : h('span', null, TYPE_ICON[type]));
+  return h('div', { class: 'item-thumb' }, src ? h('img', { src, alt: '', loading: 'lazy' }) : h('span', null, TYPE_ICON[type]));
 }
 
 function listView(type) {

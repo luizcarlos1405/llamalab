@@ -416,7 +416,7 @@ export function newsUrl(P, n) {
 export function newsImage(P, n, { stamp = '' } = {}) {
   const word = (n.kicker || 'Notícia').split(/\s+/)[0];
   const art = n.image && n.image.src
-    ? img(P, n.image, { cls: 'bw' })
+    ? img(P, n.image)
     : `<div class="ht" aria-hidden="true"></div><div class="big" aria-hidden="true">${esc(word)}<span>${esc((n.date || '').slice(0, 4))}</span></div>`;
   return `<div class="img">${art}${stamp ? `<div class="stamp">${stamp}</div>` : ''}</div>`;
 }

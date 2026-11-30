@@ -345,7 +345,7 @@ a:hover .bw,.bw:hover{filter:none}
 .news-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(24px,3vw,48px)}
 .nf{display:flex;flex-direction:column;gap:18px}
 .nf .img{position:relative;aspect-ratio:3/2;border-radius:28px;overflow:hidden;background:var(--k);color:var(--w);isolation:isolate}
-.nf .img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease),filter .6s}
+.nf .img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
 .nf:hover .img img{transform:scale(1.05)}
 .nf .img .ht{position:absolute;inset:0;background:radial-gradient(circle,#fff 1.4px,transparent 1.9px) 0 0/11px 11px;-webkit-mask:radial-gradient(ellipse at 30% 70%,#000 0%,transparent 72%);mask:radial-gradient(ellipse at 30% 70%,#000 0%,transparent 72%);opacity:.55;transition:transform 1.2s var(--ease)}
 .nf:hover .img .ht{transform:scale(1.12)}
