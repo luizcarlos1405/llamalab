@@ -21,7 +21,7 @@ data/*.json  ──>  scripts/build.mjs  ──>  _site/  ──>  GitHub Pages
 
 - **Content** is one JSON file per type in `data/`: `agenda.json`, `noticias.json` (the Radar Cultural),
   `entrevistas.json`, `artistas.json` and `fotos.json` (the albums; arrays of items), plus `site.json` (home page, ribbons, the lines under the agenda and beside the Backstage, the footer's call to action and text, contacts, the radio's stations), `sobre.json` and
-  `contrate.json` (also the home page's last section, the services as cards). Fields are defined once in [`src/schema.js`](src/schema.js), which drives the admin forms, the
+  `contrate.json` (also the home page's last section: the services' names as cards, each going to its description on the Contrate page). Fields are defined once in [`src/schema.js`](src/schema.js), which drives the admin forms, the
   validation and the build. Long texts use the small Markdown subset in [`src/markdown.js`](src/markdown.js).
   Entrevistas are the team's longer, journalistic pieces about someone; Artistas is a catalog of short profiles
   (background, area, main works, social links). Each type's admin list says which goes where.

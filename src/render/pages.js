@@ -1,7 +1,7 @@
 // Every public page. Each function takes a page context (see context.js) and
 // returns a complete HTML document.
 
-import { esc, excerpt, stripMarkdown, fmtShort, fmtLong, fmtWeekdayLong, fmtTime, fmtHours, eventStop, weekday, WEEKDAYS, parseDate, monthLabel, isUpcoming, splitList, youtubeId, addDays, capitalize, waLink, MONTHS } from '../util.js';
+import { esc, excerpt, stripMarkdown, fmtShort, fmtLong, fmtWeekdayLong, fmtTime, fmtHours, eventStop, weekday, WEEKDAYS, parseDate, monthLabel, isUpcoming, splitList, youtubeId, addDays, capitalize, waLink, slugify, MONTHS } from '../util.js';
 import { renderMarkdown } from '../markdown.js';
 import { SITE } from '../config.js';
 import { layout } from './layout.js';
@@ -30,6 +30,19 @@ const BACKSTAGE_TEXT = 'Papo reto com quem faz a cultura de Dourados acontecer �
 // event message.
 const sendEvent = (P) => `<a class="btn btn-k" href="${esc(rolêLink(P))}" target="_blank" rel="noopener"${mark(P, 'agenda.button', 'cta.eventMessage')}>${esc((P.site.agenda || {}).button || AGENDA_BUTTON)} <span class="arr">→</span></a>`;
 const agendaFoot = (P) => `<p${mark(P, 'agenda.text')}>${esc((P.site.agenda || {}).text || AGENDA_TEXT)}</p>${sendEvent(P)}`;
+
+// The Contrate page's services that have a name, numbered as in the form (the preview's
+// marks), each with the id of its card on that page ("servico-redes-sociais"), where the home
+// page's cards go.
+function servicesOf(s) {
+  const seen = new Map();
+  return (s.services || []).map((x, n) => ({ ...x, n })).filter((x) => x.title).map((x) => {
+    const base = `servico-${slugify(x.title) || x.n + 1}`;
+    const k = (seen.get(base) || 0) + 1;
+    seen.set(base, k);
+    return { ...x, id: k > 1 ? `${base}-${k}` : base };
+  });
+}
 
 /* ================= HOME ================= */
 
@@ -130,12 +143,12 @@ function newsPanel(P) {
 </section>`;
 }
 
-// Contrate: the Contrate page's services as cards, and its call to hire the LLama. Its texts
-// are that page's form, so its marks name the form ("contrate:lead"): the preview of Capa e
-// contatos says where they're edited.
+// Contrate: the Contrate page's services as cards, by name only (each goes to its description
+// there), and its call to hire the LLama. Its texts are that page's form, so its marks name
+// the form ("contrate:lead"): the preview of Capa e contatos says where they're edited.
 function contratePanel(P) {
   const s = P.data.contrate || {};
-  const services = (s.services || []).map((x, n) => ({ ...x, n })).filter((x) => x.title);
+  const services = servicesOf(s);
   if (!services.length) return '';
   const page = P.href('contrate/');
   const link = waLink((P.site.contact || {}).whatsapp, s.ctaMessage) || rolêLink(P);
@@ -144,7 +157,7 @@ function contratePanel(P) {
     <div><p class="eyebrow">Bora trabalhar junto?</p><h2 class="h2" data-split>${split('Contrate')}</h2></div>
     <div class="ct-side" data-r>${s.lead ? `<p${mark(P, 'contrate:lead')}>${esc(s.lead)}</p>` : ''}<a class="link" href="${page}">Todos os serviços →</a></div>
   </div>
-  <ol class="ct-cards" data-io>${services.map((x, i) => `<li style="--d:${i * 90}ms"${mark(P, `contrate:services.${x.n}`)}><a href="${page}"><span class="n">${String(i + 1).padStart(2, '0')}</span><h3>${esc(x.title)}</h3>${x.text ? `<p>${esc(x.text)}</p>` : ''}<span class="more">Saiba mais <span class="arr" aria-hidden="true">→</span></span></a></li>`).join('')}</ol>
+  <ol class="ct-cards" data-io>${services.map((x, i) => `<li style="--d:${i * 90}ms"${mark(P, `contrate:services.${x.n}`)}><a href="${page}#${x.id}"><span class="n">${String(i + 1).padStart(2, '0')}</span><h3>${esc(x.title)}</h3><span class="more">Saiba mais <span class="arr" aria-hidden="true">→</span></span></a></li>`).join('')}</ol>
   <div class="ct-band" data-r><p${mark(P, 'contrate:ctaText')}>${esc(s.ctaText || 'Conta pra gente o que você precisa.')}</p><a class="btn btn-red" href="${esc(link)}" target="_blank" rel="noopener"${mark(P, 'contrate:ctaLabel', 'contrate:ctaMessage')}>${esc(s.ctaLabel || 'Chamar no WhatsApp')} <span class="arr">→</span></a></div>
 </section>`;
 }
@@ -605,11 +618,10 @@ export function sobrePage(P) {
 export function contratePage(P) {
   const s = P.data.contrate || {};
   const link = waLink((P.site.contact || {}).whatsapp, s.ctaMessage) || rolêLink(P);
-  // the services with a name, numbered as in the form (the preview's marks)
-  const services = (s.services || []).map((x, n) => ({ ...x, n })).filter((x) => x.title);
+  const services = servicesOf(s);
   const main = `${pageHero(P, { crumbs: [['Contrate']], eyebrow: 'Bora trabalhar junto?', title: s.title || 'Contrate', titleClass: titleSize(s.title || '', 14, 30), lead: s.lead, f: { title: 'title', lead: 'lead' } })}
 <section class="panel light sec"><div class="wrap">
-  ${services.length ? `<ol class="services"${mark(P, 'services')}>${services.map((x, i) => `<li data-r style="--d:${(i % 2) * 120}ms"${mark(P, `services.${x.n}`)}><h2${mark(P, `services.${x.n}.title`)}>${esc(x.title)}</h2>${x.text ? `<p${mark(P, `services.${x.n}.text`)}>${esc(x.text)}</p>` : ''}</li>`).join('')}</ol>` : ''}
+  ${services.length ? `<ol class="services"${mark(P, 'services')}>${services.map((x, i) => `<li id="${esc(x.id)}" data-r style="--d:${(i % 2) * 120}ms"${mark(P, `services.${x.n}`)}><h2${mark(P, `services.${x.n}.title`)}>${esc(x.title)}</h2>${x.text ? `<p${mark(P, `services.${x.n}.text`)}>${esc(x.text)}</p>` : ''}</li>`).join('')}</ol>` : ''}
   ${s.body ? `<div class="prose"${mark(P, 'body')} style="margin-top:clamp(40px,5vw,70px)">${md(P, s.body)}</div>` : ''}
   <div class="pull" style="margin-top:clamp(50px,6vw,80px);display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between"><p class="q" style="max-width:720px"${mark(P, 'ctaText')}>${esc(s.ctaText || 'Conta pra gente o que você precisa.')}</p><a class="btn btn-red" href="${esc(link)}" target="_blank" rel="noopener"${mark(P, 'ctaLabel', 'ctaMessage')}>${esc(s.ctaLabel || 'Chamar no WhatsApp')} <span class="arr">→</span></a></div>
 </div></section>`;

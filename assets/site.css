@@ -43,6 +43,9 @@ img{max-width:100%}
 .js .in .si,.js .in.si{transform:none}
 .js [data-r]{opacity:0;transform:translateY(46px);transition:opacity 1s var(--ease),transform 1.2s var(--ease);transition-delay:var(--d,0ms)}
 .js [data-r].in{opacity:1;transform:none}
+/* a part a link jumps to only fades in, so the jump lands on it where it stays, under the nav
+   (styled before the page knows it's the target, it would slide up from where it was) */
+.js [data-r]:target,.js [data-r].hit{transform:none;transition:opacity 1s var(--ease)}
 
 /* NAV */
 .nav{position:fixed;z-index:60;top:14px;left:50%;transform:translateX(-50%);width:calc(100% - 28px);display:flex;align-items:center;justify-content:space-between;gap:20px;padding:9px 9px 9px 22px;border-radius:999px;border:1px solid transparent;transition:width .7s var(--ease),background .4s,border-color .4s}
@@ -486,8 +489,11 @@ a:hover .uw,a:focus-visible .uw{background-size:100% .4em}
 .services li::before{content:counter(sv,decimal-leading-zero);display:block;font:400 72px/.8 var(--disp);color:var(--r);margin-bottom:18px}
 .services h2{font:400 clamp(30px,2.8vw,44px)/.95 var(--disp);text-transform:uppercase;margin-bottom:12px}
 .services p{font-size:17px;line-height:1.6;color:inherit;opacity:.8}
-/* the Contrate section on the home page: the services as white cards on paper gray (the
-   Radar above is white), then the call in a black box */
+/* the service a card on the home page went to (.hit when the page was swapped in, see site.js) */
+.services li:target,.services li.hit{background:var(--k);color:var(--w)}
+/* the Contrate section on the home page: the services' names as white cards on paper gray
+   (the Radar above is white), each going to its description on the Contrate page, then the
+   call in a black box */
 .light.ct{background:#f2f2f0}
 .ct-side{display:flex;flex-direction:column;align-items:flex-start;gap:16px;max-width:400px}
 .ct-side p{font-size:18px;line-height:1.55}
@@ -496,9 +502,8 @@ a:hover .uw,a:focus-visible .uw{background-size:100% .4em}
 .ct-cards a{display:flex;flex-direction:column;height:100%;padding:28px 26px 26px;border-radius:30px;background:var(--w);transition:transform .6s var(--spring),background .3s,color .3s}
 .ct-cards a:hover,.ct-cards a:focus-visible{transform:translateY(-8px) rotate(-.6deg);background:var(--k);color:var(--w)}
 .ct-cards .n{font:400 72px/.8 var(--disp);color:var(--r);margin-bottom:22px}
-.ct-cards h3{font:400 clamp(28px,2.3vw,38px)/1.05 var(--disp);text-transform:uppercase;margin-bottom:14px}
-.ct-cards p{font-size:15px;line-height:1.55;opacity:.8;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:8;overflow:hidden}
-.ct-cards .more{margin-top:auto;padding-top:22px;font:600 14px/1 var(--sans)}
+.ct-cards h3{font:400 clamp(30px,2.6vw,44px)/1.05 var(--disp);text-transform:uppercase}
+.ct-cards .more{margin-top:auto;padding-top:28px;font:600 14px/1 var(--sans)}
 .ct-cards .arr{display:inline-block;transition:transform .45s var(--spring)}
 .ct-cards a:hover .arr{transform:translateX(3px) rotate(-45deg)}
 .js .ct-cards li{opacity:0;transform:translateY(46px);transition:opacity 1s var(--ease),transform 1.2s var(--ease);transition-delay:var(--d,0ms)}

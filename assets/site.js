@@ -1125,8 +1125,12 @@
     wake();
 
     const target = url.hash && d.getElementById(decodeURIComponent(url.hash.slice(1)));
-    if (target) target.scrollIntoView();
-    else scrollTo(0, y);
+    if (target) {
+      // :target doesn't follow pushState: .hit stands in for it (the service a home card went
+      // to), set first so the part is where it stays when it's scrolled to (site.css)
+      target.classList.add('hit');
+      target.scrollIntoView();
+    } else scrollTo(0, y);
     lastY = scrollY;
     const main = $('#conteudo');
     if (main) {
