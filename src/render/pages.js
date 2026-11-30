@@ -563,7 +563,7 @@ export function sobrePage(P) {
   <div class="detail">
     <div class="prose dropcap"${mark(P, 'body')}>${md(P, s.body)}</div>
     <aside class="aside">
-      ${s.image && s.image.src ? `<div class="media wide"${mark(P, 'image')}>${img(P, s.image, { cls: 'bw' })}</div>` : ''}
+      ${s.image && s.image.src ? `<div class="media wide"${mark(P, 'image')}>${img(P, s.image)}</div>` : ''}
       <div class="box k"><b>Fala com a gente</b>${c.whatsapp ? `<a href="${esc(waLink(c.whatsapp))}" target="_blank" rel="noopener">WhatsApp ↗</a>` : ''}${c.email ? `<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>` : ''}${c.instagram ? `<a href="https://instagram.com/${esc(c.instagram)}" target="_blank" rel="noopener">@${esc(c.instagram)}</a>` : ''}</div>
     </aside>
   </div>

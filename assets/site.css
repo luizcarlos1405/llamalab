@@ -333,10 +333,6 @@ main{position:relative;z-index:2}
 .cards .card{width:auto;height:auto;min-height:520px}
 .cards .card .ph{flex:0 0 auto;aspect-ratio:4/4.2}
 
-/* B&W photos, color on hover */
-.bw{filter:grayscale(1) contrast(1.12)}
-a:hover .bw,.bw:hover{filter:none}
-
 /* NEWS */
 .news-head-r{display:flex;align-items:center;gap:24px}
 .badge{position:relative;width:clamp(120px,11vw,170px);aspect-ratio:1;flex:0 0 auto}
