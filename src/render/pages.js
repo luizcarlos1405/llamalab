@@ -19,6 +19,18 @@ const sameStart = (a, b) => {
 };
 const titleSize = (text, l = 34, xl = 60) => (text.length > xl ? 'xs' : text.length > l ? 's' : 'm');
 
+// The agenda's call to send an event and the Backstage's line, editable in the admin (Capa e
+// contatos → Agenda na capa, Backstage na capa). This is what they said before they were, and
+// what they say if they're ever left empty.
+const AGENDA_TEXT = 'Tem evento cultural em Dourados? Manda pra gente que a LLama Lab coloca na agenda — e no volume máximo.';
+const AGENDA_BUTTON = 'Enviar meu evento';
+const BACKSTAGE_TEXT = 'Papo reto com quem faz a cultura de Dourados acontecer — antes, durante e depois do show.';
+
+// "Send us your event", under the agenda and in its place when it's empty: WhatsApp with the
+// event message.
+const sendEvent = (P) => `<a class="btn btn-k" href="${esc(rolêLink(P))}" target="_blank" rel="noopener"${mark(P, 'agenda.button', 'cta.eventMessage')}>${esc((P.site.agenda || {}).button || AGENDA_BUTTON)} <span class="arr">→</span></a>`;
+const agendaFoot = (P) => `<p${mark(P, 'agenda.text')}>${esc((P.site.agenda || {}).text || AGENDA_TEXT)}</p>${sendEvent(P)}`;
+
 /* ================= HOME ================= */
 
 export function homePage(P) {
@@ -62,7 +74,7 @@ function agendaPanel(P) {
   const recent = P.past.slice(0, 3);
   const body = list.length
     ? `<div class="dates-wrap"><ol class="dates">${list.map((ev, i) => row(P, ev, i).replace('<li ', `<li data-month="${ev.date.slice(0, 7)}" `)).join('')}</ol>${posterFollower()}</div>`
-    : `<div class="empty" data-r><p class="h3">Nenhum rolê marcado por enquanto.</p><p>Tem show, peça, sarau ou feira vindo aí? Manda pra gente que a LLama Lab coloca na agenda.</p><a class="btn btn-k" href="${esc(rolêLink(P))}" target="_blank" rel="noopener"${mark(P, 'cta.eventMessage')}>Enviar meu evento <span class="arr">→</span></a></div>
+    : `<div class="empty" data-r><p class="h3">Nenhum rolê marcado por enquanto.</p><p>Tem show, peça, sarau ou feira vindo aí? Manda pra gente que a LLama Lab coloca na agenda.</p>${sendEvent(P)}</div>
       ${recent.length ? `<div class="month-h" style="margin-top:clamp(50px,6vw,80px)"><h2>Já rolou</h2><span>ARQUIVO</span></div><div class="dates-wrap"><ol class="dates">${recent.map((ev, i) => row(P, ev, i, { past: true })).join('')}</ol>${posterFollower()}</div>` : ''}`;
   return `<section class="panel light sec" id="agenda">
   <div class="sec-head">
@@ -70,7 +82,7 @@ function agendaPanel(P) {
     <div class="months" data-r>${monthChips}<a class="link" href="${P.href('agenda/')}">Calendário completo →</a></div>
   </div>
   ${body}
-  ${list.length ? `<div class="agenda-foot" data-r><p>Tem evento cultural em Dourados? Manda pra gente que a LLama Lab coloca na agenda — e no volume máximo.</p><a class="btn btn-k" href="${esc(rolêLink(P))}" target="_blank" rel="noopener"${mark(P, 'cta.eventMessage')}>Enviar meu evento <span class="arr">→</span></a></div>` : ''}
+  ${list.length ? `<div class="agenda-foot" data-r>${agendaFoot(P)}</div>` : ''}
 </section>`;
 }
 
@@ -89,7 +101,7 @@ function backstagePanel(P) {
   <div class="pin">
     <div class="bs-head">
       <div><p class="eyebrow">${lists.map(([name]) => name).join(' e ')}</p><h2 class="h2 outline" data-split>${split('Backstage')}</h2></div>
-      <div class="bs-side" data-r><p class="bs-sub">Papo reto com quem faz a cultura de Dourados acontecer — antes, durante e depois do show.</p><p class="bs-links">${lists.map(([name, , href]) => `<a class="link" href="${P.href(href)}">${name} →</a>`).join('')}</p></div>
+      <div class="bs-side" data-r><p class="bs-sub"${mark(P, 'backstage.text')}>${esc((P.site.backstage || {}).text || BACKSTAGE_TEXT)}</p><p class="bs-links">${lists.map(([name, , href]) => `<a class="link" href="${P.href(href)}">${name} →</a>`).join('')}</p></div>
     </div>
     <div class="track" id="track">
       ${feat ? card(P, feat, { feat: true }) : ''}
@@ -133,7 +145,7 @@ export function agendaPage(P) {
     const [y, m] = key.split('-').map(Number);
     return `<div class="month-block" data-month="${key}"><div class="month-h"><h2>${esc(monthLabel(y, m).split(' ')[0])}</h2><span>${y}</span></div><ol class="dates">${evs.map((ev) => row(P, ev, n++)).join('')}</ol></div>`;
   }).join('');
-  const empty = `<div class="empty"><p class="h3">Nenhum rolê marcado por enquanto.</p><p>Tem show, peça, sarau ou feira vindo aí? Manda pra gente que a LLama Lab coloca na agenda.</p><a class="btn btn-k" href="${esc(rolêLink(P))}" target="_blank" rel="noopener"${mark(P, 'cta.eventMessage')}>Enviar meu evento <span class="arr">→</span></a></div>`;
+  const empty = `<div class="empty"><p class="h3">Nenhum rolê marcado por enquanto.</p><p>Tem show, peça, sarau ou feira vindo aí? Manda pra gente que a LLama Lab coloca na agenda.</p>${sendEvent(P)}</div>`;
   const past = P.past.length
     ? `<details class="past-list"${P.upcoming.length ? '' : ' open'}><summary><span class="h3">Já rolou</span></summary><ol class="dates">${P.past.map((ev, i) => row(P, ev, i, { past: true })).join('')}</ol></details>`
     : '';
@@ -158,7 +170,7 @@ export function agendaPage(P) {
       ${calendarList(P, P.upcoming)}
     </aside>
   </div>
-  <div class="wrap agenda-foot"><p>Tem evento cultural em Dourados? Manda pra gente que a LLama Lab coloca na agenda — e no volume máximo.</p><a class="btn btn-k" href="${esc(rolêLink(P))}" target="_blank" rel="noopener"${mark(P, 'cta.eventMessage')}>Enviar meu evento <span class="arr">→</span></a></div>
+  <div class="wrap agenda-foot">${agendaFoot(P)}</div>
   <script type="application/json" id="agenda-data">${JSON.stringify(calData).replace(/</g, '\\u003c')}</script>
 </section>`;
   return layout(P, {

@@ -21,6 +21,13 @@
       "Festivais"
     ]
   },
+  "agenda": {
+    "text": "Tem evento cultural em Dourados? Manda pra gente que a LLama Lab coloca na agenda — e no volume máximo.",
+    "button": "Enviar meu evento"
+  },
+  "backstage": {
+    "text": "Papo reto com quem faz a cultura de Dourados acontecer — antes, durante e depois do show."
+  },
   "cta": {
     "line1": "Tem um rolê",
     "line2": "rolando?",

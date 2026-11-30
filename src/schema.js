@@ -234,6 +234,20 @@ export const SINGLETONS = {
         ],
       },
       {
+        key: 'agenda', label: 'Agenda na capa', type: 'group',
+        hint: 'Embaixo dos próximos rolês. A página Agenda termina com a mesma chamada e o mesmo botão.',
+        fields: [
+          { key: 'text', label: 'Chamada', type: 'textarea', maxLength: 200, placeholder: 'Tem evento cultural em Dourados? Manda pra gente que a LLama Lab coloca na agenda — e no volume máximo.' },
+          { key: 'button', label: 'Botão', type: 'text', maxLength: 26, placeholder: 'Enviar meu evento', hint: 'Abre o WhatsApp com a mensagem pronta de evento, que fica em "Chamada do rodapé".' },
+        ],
+      },
+      {
+        key: 'backstage', label: 'Backstage na capa', type: 'group',
+        fields: [
+          { key: 'text', label: 'Texto ao lado do título', type: 'textarea', maxLength: 200, placeholder: 'Papo reto com quem faz a cultura de Dourados acontecer — antes, durante e depois do show.' },
+        ],
+      },
+      {
         key: 'cta', label: 'Chamada do rodapé', type: 'group',
         fields: [
           { key: 'line1', label: 'Linha 1', type: 'text', maxLength: 24, placeholder: 'Tem um rolê' },
