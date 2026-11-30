@@ -124,7 +124,11 @@ for (const [name, t] of Object.entries({ ...SINGLETONS, ...COLLECTIONS })) {
     if (!placed(marks, p) && !note) problems.push(`${t.label}: "${p}" has no place on its page and no note (offPage) saying where it shows`);
   }
   for (const p of marks) {
-    if (!known(t.fields, p) && !known(SINGLETONS.site.fields, p)) problems.push(`${t.label}: the page marks "${p}", which isn't a field of this form (nor of Capa e contatos)`);
+    // "contrate:lead": a field of the form it names (the Contrate section on the home page)
+    const [form, sub] = p.includes(':') ? p.split(':') : [null, p];
+    if (form) {
+      if (!SINGLETONS[form] || !known(SINGLETONS[form].fields, sub)) problems.push(`${t.label}: the page marks "${p}", which isn't a field of the ${form} form`);
+    } else if (!known(t.fields, p) && !known(SINGLETONS.site.fields, p)) problems.push(`${t.label}: the page marks "${p}", which isn't a field of this form (nor of Capa e contatos)`);
   }
 }
 

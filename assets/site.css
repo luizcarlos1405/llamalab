@@ -486,6 +486,27 @@ a:hover .uw,a:focus-visible .uw{background-size:100% .4em}
 .services li::before{content:counter(sv,decimal-leading-zero);display:block;font:400 72px/.8 var(--disp);color:var(--r);margin-bottom:18px}
 .services h2{font:400 clamp(30px,2.8vw,44px)/.95 var(--disp);text-transform:uppercase;margin-bottom:12px}
 .services p{font-size:17px;line-height:1.6;color:inherit;opacity:.8}
+/* the Contrate section on the home page: the services as white cards on paper gray (the
+   Radar above is white), then the call in a black box */
+.light.ct{background:#f2f2f0}
+.ct-side{display:flex;flex-direction:column;align-items:flex-start;gap:16px;max-width:400px}
+.ct-side p{font-size:18px;line-height:1.55}
+.ct-side .link{margin-left:0}
+.ct-cards{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.ct-cards a{display:flex;flex-direction:column;height:100%;padding:28px 26px 26px;border-radius:30px;background:var(--w);transition:transform .6s var(--spring),background .3s,color .3s}
+.ct-cards a:hover,.ct-cards a:focus-visible{transform:translateY(-8px) rotate(-.6deg);background:var(--k);color:var(--w)}
+.ct-cards .n{font:400 72px/.8 var(--disp);color:var(--r);margin-bottom:22px}
+.ct-cards h3{font:400 clamp(28px,2.3vw,38px)/1.05 var(--disp);text-transform:uppercase;margin-bottom:14px}
+.ct-cards p{font-size:15px;line-height:1.55;opacity:.8;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:8;overflow:hidden}
+.ct-cards .more{margin-top:auto;padding-top:22px;font:600 14px/1 var(--sans)}
+.ct-cards .arr{display:inline-block;transition:transform .45s var(--spring)}
+.ct-cards a:hover .arr{transform:translateX(3px) rotate(-45deg)}
+.js .ct-cards li{opacity:0;transform:translateY(46px);transition:opacity 1s var(--ease),transform 1.2s var(--ease);transition-delay:var(--d,0ms)}
+.js .ct-cards.in li{opacity:1;transform:none}
+.ct-band{display:flex;justify-content:space-between;align-items:center;gap:24px 40px;flex-wrap:wrap;margin-top:clamp(30px,4vw,50px);padding:clamp(26px,3vw,40px);border-radius:30px;background:var(--k);color:var(--w)}
+.ct-band p{font:400 clamp(30px,3vw,48px)/1.05 var(--disp);text-transform:uppercase;max-width:760px}
+/* on the black box of a light panel, the red button turns white under the pointer, not black */
+.light .ct-band .btn-red:hover{background:var(--w);color:var(--k)}
 
 /* misc */
 .empty{display:flex;flex-direction:column;align-items:flex-start;gap:18px;padding:clamp(30px,4vw,50px);border-radius:30px;background:#f2f2f0;max-width:820px}
@@ -874,6 +895,7 @@ a:hover .pile .p3,a:focus-visible .pile .p3{transform:rotate(10deg) translate(11
   .aside .box{flex:1 1 240px}
   .cards{grid-template-columns:repeat(2,1fr)}
   .ncards{grid-template-columns:repeat(2,1fr)}
+  .ct-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:760px){
   /* no blur behind the nav and the pill on phones: redoing it under a moving page is
@@ -910,6 +932,11 @@ a:hover .pile .p3,a:focus-visible .pile .p3{transform:rotate(10deg) translate(11
   .phero-grid{grid-template-columns:1fr}
   .ficha>div{grid-template-columns:1fr;gap:4px}
   .services{grid-template-columns:1fr}
+  /* the Contrate cards on the home page: a row to swipe, like the Backstage */
+  .ct-cards{display:flex;gap:12px;margin:0 calc(-1*var(--pad));padding:10px var(--pad) 14px;scroll-padding:0 var(--pad);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .ct-cards::-webkit-scrollbar{display:none}
+  .ct-cards li{flex:0 0 82%;scroll-snap-align:start}
+  .ct-band .btn{width:100%}
   .nf404{grid-template-columns:1fr;padding-top:120px}
   .nf404 .lla{height:300px}
   .prose{font-size:17px}

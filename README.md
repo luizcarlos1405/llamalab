@@ -21,7 +21,7 @@ data/*.json  ──>  scripts/build.mjs  ──>  _site/  ──>  GitHub Pages
 
 - **Content** is one JSON file per type in `data/`: `agenda.json`, `noticias.json` (the Radar Cultural),
   `entrevistas.json`, `artistas.json` and `fotos.json` (the albums; arrays of items), plus `site.json` (home page, ribbons, the lines under the agenda and beside the Backstage, the footer's call to action and text, contacts, the radio's stations), `sobre.json` and
-  `contrate.json`. Fields are defined once in [`src/schema.js`](src/schema.js), which drives the admin forms, the
+  `contrate.json` (also the home page's last section, the services as cards). Fields are defined once in [`src/schema.js`](src/schema.js), which drives the admin forms, the
   validation and the build. Long texts use the small Markdown subset in [`src/markdown.js`](src/markdown.js).
   Entrevistas are the team's longer, journalistic pieces about someone; Artistas is a catalog of short profiles
   (background, area, main works, social links). Each type's admin list says which goes where.
@@ -319,7 +319,9 @@ While a token is saved, the public pages show a red pencil button in the corner.
   follows the paragraph the cursor is in. A field with no place on the page says why instead (empty, or where it
   shows: `offPage` in the schema). The pointer on a part of the preview shows its field's name, and a click goes to
   that field, in a long text to the paragraph. The templates mark the places with `data-f` and the field's path in
-  the form (`mark()` in `src/render/parts.js`), in the preview only; the published pages carry no marks.
+  the form (`mark()` in `src/render/parts.js`), in the preview only; the published pages carry no marks. A part
+  edited in another page's form names it (`contrate:lead`, the home page's Contrate section), and its label says
+  where it's edited, as the nav and the footer's do.
   `npm run check` draws each form's page with every field filled in and fails when a field has neither a mark nor a
   note, or a mark names a field that's gone. It isn't part of the build, so it never stops a deploy.
 - **Páginas** edits the home page settings, the radio's stations, contacts, Sobre and Contrate.

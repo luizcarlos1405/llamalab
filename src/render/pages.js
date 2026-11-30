@@ -61,7 +61,7 @@ export function homePage(P) {
     <div class="noise"></div>
   </div>
 </section>`;
-  const main = [agendaPanel(P), backstagePanel(P), newsPanel(P)].join('\n');
+  const main = [agendaPanel(P), backstagePanel(P), newsPanel(P), contratePanel(P)].join('\n');
   return layout(P, { main, before: hero, bodyClass: 'home', edit: 'site' });
 }
 
@@ -127,6 +127,25 @@ function newsPanel(P) {
     ${newsFeature(P, lead, { fresh: lead.date >= addDays(P.today, -7) })}
     <div class="nl">${rest.map((n, i) => newsItem(P, n, i)).join('')}${P.news.length > 4 ? `<a class="link" href="${P.href('radar-cultural/')}" style="margin:24px 0 0;align-self:flex-start">Tudo no Radar →</a>` : ''}</div>
   </div>
+</section>`;
+}
+
+// Contrate: the Contrate page's services as cards, and its call to hire the LLama. Its texts
+// are that page's form, so its marks name the form ("contrate:lead"): the preview of Capa e
+// contatos says where they're edited.
+function contratePanel(P) {
+  const s = P.data.contrate || {};
+  const services = (s.services || []).map((x, n) => ({ ...x, n })).filter((x) => x.title);
+  if (!services.length) return '';
+  const page = P.href('contrate/');
+  const link = waLink((P.site.contact || {}).whatsapp, s.ctaMessage) || rolêLink(P);
+  return `<section class="panel light sec ct" id="contrate">
+  <div class="sec-head">
+    <div><p class="eyebrow">Bora trabalhar junto?</p><h2 class="h2" data-split>${split('Contrate')}</h2></div>
+    <div class="ct-side" data-r>${s.lead ? `<p${mark(P, 'contrate:lead')}>${esc(s.lead)}</p>` : ''}<a class="link" href="${page}">Todos os serviços →</a></div>
+  </div>
+  <ol class="ct-cards" data-io>${services.map((x, i) => `<li style="--d:${i * 90}ms"${mark(P, `contrate:services.${x.n}`)}><a href="${page}"><span class="n">${String(i + 1).padStart(2, '0')}</span><h3>${esc(x.title)}</h3>${x.text ? `<p>${esc(x.text)}</p>` : ''}<span class="more">Saiba mais <span class="arr" aria-hidden="true">→</span></span></a></li>`).join('')}</ol>
+  <div class="ct-band" data-r><p${mark(P, 'contrate:ctaText')}>${esc(s.ctaText || 'Conta pra gente o que você precisa.')}</p><a class="btn btn-red" href="${esc(link)}" target="_blank" rel="noopener"${mark(P, 'contrate:ctaLabel', 'contrate:ctaMessage')}>${esc(s.ctaLabel || 'Chamar no WhatsApp')} <span class="arr">→</span></a></div>
 </section>`;
 }
 

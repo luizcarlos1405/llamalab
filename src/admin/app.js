@@ -1153,7 +1153,7 @@ function pagesView() {
     h('p', null, {
       site: 'Abertura da capa, faixas, textos da agenda e do Backstage, rodapé, contatos e redes.',
       sobre: 'A página Sobre: quem é a LLama.',
-      contrate: 'Serviços e chamada para contratar a LLama.',
+      contrate: 'Serviços e chamada para contratar a LLama, na página Contrate e na capa.',
     }[s.name]),
     store.singletonChanged(s.name) ? badge('Editado', 'edit') : null));
   add(view, h('section', { class: 'pages' }, h('div', { class: 'page-head' }, h('p', { class: 'eyebrow' }, 'Conteúdo'), h('h1', null, 'Páginas')), h('div', { class: 'page-grid' }, cards)));

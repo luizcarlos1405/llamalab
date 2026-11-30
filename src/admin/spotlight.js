@@ -559,9 +559,13 @@ export function followFields(formEl, pv, model, fields) {
         return { text, label: text, md: Boolean(at.querySelector('textarea.md-text, .rt')), go: (block) => go(at, block) };
       }
     }
-    // the nav and the footer, on every page, come from Capa e contatos
-    for (const path of paths) {
-      for (const t of Object.values(SINGLETONS)) {
+    // the nav and the footer, on every page, come from Capa e contatos; a mark can also name
+    // its field's form ("contrate:lead": the Contrate section on the home page)
+    for (const mark of paths) {
+      const colon = mark.indexOf(':');
+      const path = mark.slice(colon + 1);
+      const forms = colon < 0 ? Object.values(SINGLETONS) : [SINGLETONS[mark.slice(0, colon)]].filter(Boolean);
+      for (const t of forms) {
         const chain = t.fields !== fields && along(t.fields, path);
         if (chain) {
           const name = chain.at(-1).label;

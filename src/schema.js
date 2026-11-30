@@ -332,6 +332,7 @@ export const SINGLETONS = {
       { key: 'lead', label: 'Abertura', type: 'textarea', maxLength: 300 },
       {
         key: 'services', label: 'Serviços', type: 'repeater', itemLabel: 'Serviço',
+        hint: 'Os serviços também aparecem na capa, em cartões, com a abertura e a chamada final.',
         fields: [
           { key: 'title', label: 'Nome', type: 'text', required: true, maxLength: 50 },
           { key: 'text', label: 'Descrição', type: 'textarea', maxLength: 400 },
