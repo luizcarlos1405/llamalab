@@ -334,7 +334,7 @@
     "id": "mc-anaranda",
     "name": "MC Anarandá",
     "role": "Rapper, cantora, professora, atriz e comunicadora",
-    "area": "Rap",
+    "area": "Música",
     "date": "2026-06-08",
     "photo": {
       "src": "images/artistas/mc-anaranda.webp",
@@ -357,7 +357,7 @@
     "id": "miliano",
     "name": "Miliano",
     "role": "Rapper e Freestyler",
-    "area": "Rap",
+    "area": "Música",
     "date": "2026-06-08",
     "photo": {
       "src": "images/artistas/miliano.webp",
@@ -428,7 +428,7 @@
     "id": "parresio",
     "name": "Parrésio",
     "role": "Rapper, Grafiteiro, Editor de vídeo e Artista Visual",
-    "area": "Rap",
+    "area": "Música",
     "date": "2026-06-08",
     "photo": {
       "src": "images/artistas/parresio.webp",
@@ -446,7 +446,7 @@
     "id": "soulra",
     "name": "Soulra",
     "role": "Rapper, Compositora e Designer de moda",
-    "area": "Rap",
+    "area": "Música",
     "date": "2026-06-08",
     "photo": {
       "src": "images/artistas/soulra.webp",
