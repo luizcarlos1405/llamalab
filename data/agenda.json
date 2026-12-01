@@ -325,6 +325,31 @@
     "featured": false
   },
   {
+    "id": "eita-pega-2026-12-06",
+    "title": "eita pega!",
+    "category": "Festa",
+    "date": "2026-12-06",
+    "time": "17:00",
+    "endTime": "00:00",
+    "endDate": "",
+    "venue": "Tropical Club",
+    "address": "Av. Weimar Gonçalves Torres, 3500",
+    "city": "Dourados",
+    "price": "",
+    "lineup": "Operários do Groove, Os Chimichangas",
+    "summary": "Evento de lançamento do site da LLama",
+    "description": "EITA PEGA! 🤯\nVem comemorar com a gente o lançamento do site da LLama 🦙💖\nUma festa no estilo Bar da LLama para matar a saudade e comemorar a chegada da nosso novo canal de divulgação cultural ✨\nA música fica por conta dos Operários do Groove e Chimichangas! Haverá uma pequena praça de alimentação e aquele chopp gelado 🍔🍻\n🔗 COMPRE SEU INGRESSO PELO LINK DA BIO\n📅 06 de dezembro | Domingo\n⏰ Abertura às 17h\n🔞 Proibida a entrada de menores de 18 anos\n📍 Local: Tropical Club - Av. Weimar Gonçalves Torres, 3500 - Jardim Caramuru, Dourados - MS",
+    "image": {
+      "src": "images/agenda/eita-pega-33bf.webp",
+      "alt": "Flyer de eita pega!",
+      "w": 1050,
+      "h": 1400
+    },
+    "link": "https://lets.events/e/06-12-eita-pega-llama-lab/",
+    "linkLabel": "Comprar ingresso",
+    "featured": true
+  },
+  {
     "id": "my-chemical-romance-2026-12-11",
     "title": "My Chemical Romance",
     "category": "Show",
