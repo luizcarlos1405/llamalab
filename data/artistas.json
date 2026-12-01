@@ -92,6 +92,29 @@
     "author": "Kati Duarte"
   },
   {
+    "id": "deb-koala",
+    "name": "Deb Koala",
+    "role": "Artista Visual, Tatuadora, Grafiteira e artesã",
+    "area": "Artes visuais",
+    "date": "2026-12-01",
+    "photo": {
+      "src": "images/artistas/deb-koala-huye.webp",
+      "alt": "Retrato de Deb Koala",
+      "w": 960,
+      "h": 1200
+    },
+    "summary": "",
+    "body": "Tatua desde 2019, mas desenha desde os 5 anos de idade. Se formou em uma das melhores escolas para tatuadores do Brasil em São Paulo, para finalmente realizar o seu sonho de trabalhar com arte. Também faz ilustrações, artesanato e dá aulas de desenho em mangá.",
+    "video": "",
+    "links": [
+      {
+        "label": "Instagram",
+        "url": "https://www.instagram.com/debkoala.tattoo/"
+      }
+    ],
+    "author": ""
+  },
+  {
     "id": "fabricio-borges",
     "name": "Fabrício Borges",
     "role": "Diretor, Fotógrafo e Diretor de fotografia",
