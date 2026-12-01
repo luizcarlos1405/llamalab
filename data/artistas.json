@@ -157,6 +157,24 @@
     "author": "Kati Duarte"
   },
   {
+    "id": "grupo-nao-tem-hora",
+    "name": "Grupo não tem hora",
+    "role": "Grupo de pagode",
+    "area": "Música",
+    "date": "2026-12-01",
+    "photo": {
+      "src": "images/artistas/captura-de-tela-2026-12-01-142834-237u.webp",
+      "alt": "",
+      "w": 442,
+      "h": 553
+    },
+    "summary": "",
+    "body": "Desde 2019, o grupo é formado por Gustavo Rodrigues, Biel, Binho Lopes, Caio Alves Ortiz e Tunico, leva os clássicos do pagode para aniversários, casamentos, feiras e eventos em geral.",
+    "video": "",
+    "links": [],
+    "author": ""
+  },
+  {
     "id": "joao-camaleao",
     "name": "João Camaleão",
     "role": "Cantor, Compositor e Educador Vocal",
