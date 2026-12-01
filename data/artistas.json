@@ -221,6 +221,29 @@
     "author": "Kati Duarte"
   },
   {
+    "id": "lumace",
+    "name": "Lumacê",
+    "role": "Cantora, compositora, multi-instrumentista e educadora musical",
+    "area": "Música",
+    "date": "2026-11-27",
+    "photo": {
+      "src": "images/artistas/lumace-qvsp.webp",
+      "alt": "Retrato de Lumacê",
+      "w": 442,
+      "h": 553
+    },
+    "summary": "",
+    "body": "Aos 25 anos é cantora, multi-instrumentista, educadora musical, compositora cadastrada pela UBC e cadeira 33 da ALB/Dourados. Ivinhemense por criação, reside desde 2018 em Dourados/MS.\n\nInstrumentos musicais primários: voz e violão; Instrumentos musicais secundários: guitarra, teclado/piano, ukulele, contra-baixo e percussão.\n\nEstudante de Licenciatura em Música pela UNINTER,  também participou do programa de iniciação científica voluntária (PIVIC) na UFGD por um ano (2021-2022) sob orientação do Prof. Dr. Washington César Nozu, com o projeto \"Música e educação especial: levantamento da produção científica\". Atua desde 2021 na área da educação musical inclusiva, em contextos escolares e clínicos. Em 2023, tornou-se sócia da Central do Groove, academia de música, localizada em Dourados.",
+    "video": "",
+    "links": [
+      {
+        "label": "Instagram",
+        "url": "https://www.instagram.com/realmentelumace/"
+      }
+    ],
+    "author": ""
+  },
+  {
     "id": "lumar",
     "name": "Lumar",
     "role": "Artista Visual, Grafiteiro e Artesão",
