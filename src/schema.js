@@ -94,7 +94,7 @@ export const COLLECTIONS = {
     label: 'Radar Cultural',
     singular: 'notícia do Radar',
     newLabel: 'Nova notícia do Radar',
-    route: 'noticias',
+    route: 'radar-cultural', // the pages' address; the admin's routes and the files keep the name
     imageDir: 'images/noticias',
     titleKey: 'title',
     idFrom: (item) => item.title,
