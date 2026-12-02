@@ -110,6 +110,29 @@
     "author": "Kati Duarte"
   },
   {
+    "id": "bruno-augusto",
+    "name": "Bruno Augusto",
+    "role": "Designer Gráfico, cineasta, montador, videografista e Produtor Audiovisual",
+    "area": "Audiovisual",
+    "date": "2026-12-02",
+    "photo": {
+      "src": "images/artistas/bruno-augusto-vzwd.webp",
+      "alt": "Retrato de Bruno Augusto",
+      "w": 960,
+      "h": 1200
+    },
+    "summary": "",
+    "body": "Bruno Augusto da Silva é cineasta, montador, videografista e produtor cultural em Dourados (MS). Mestre em Sociologia e graduado em Sistemas de Informação pela Universidade Federal da Grande Dourados (UFGD), onde atua como servidor nas áreas de cultura e comunicação desde 2010, dedica-se à cena audiovisual sul-mato-grossense desde 2013.\n\nNa direção, assinou os documentários *Construindo a Quarta Parede* (2024) — vencedor do Júri Popular de Melhor Documentário no Prêmio Guadanakan e selecionado para o Festival Visões Periféricas e Mostra Sesc de Cinema e *Cena Viva - Trajetórias e Transformações* (2024). Como montador e editor, integrou a equipe dos curtas *Voante* (2021) e *Voantes* (2024).\n\nNa área musical e cênica, atua como videografista e operador de vídeo do grupo de rap indígena Brô MC's, assinando o visual de palco em grandes palcos nacionais, como o Rock in Rio (2022) e o The Town (2025). Na gestão e formação cultural, é idealizador e coordenador da Mostra Audiovisual de Dourados (MAD), realizou a Mostra Chão Batido (2023) e ministrou oficinas de cinema em escolas públicas por meio de projetos como o *Filma Aê MS* e o *OfiCine.doc*.",
+    "video": "",
+    "links": [
+      {
+        "label": "Instagram",
+        "url": "https://www.instagram.com/brunoosilva/"
+      }
+    ],
+    "author": ""
+  },
+  {
     "id": "chimichangas",
     "name": "Chimichangas",
     "role": "Banda de rock alternativo",
