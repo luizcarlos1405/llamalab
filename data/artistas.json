@@ -512,6 +512,29 @@
     "author": "Kati Duarte"
   },
   {
+    "id": "nathalya-escobar",
+    "name": "Nathalya Escobar",
+    "role": "Artista Visual",
+    "area": "Artes visuais",
+    "date": "2026-12-02",
+    "photo": {
+      "src": "images/artistas/nathalya-escobar-wvqv.webp",
+      "alt": "Retrato de Nathalya Escobar",
+      "w": 960,
+      "h": 1200
+    },
+    "summary": "",
+    "body": "Artista visual e muralista baseada em Dourados-MS, com foco em pintura, desenho e arte urbana (grafite).\n\nExplora a fauna, a flora e a diversidade cultural afro-brasileira e latino-americana, conectando natureza e identidade, produz grafites e pinturas em espaços públicos e comunitários na cidade. Além disso, participa de feiras, exposições, oficinas de arte, mostras culturais e sessões de pintura ao vivo (*live painting*) na região.",
+    "video": "",
+    "links": [
+      {
+        "label": "Instagram",
+        "url": "https://www.instagram.com/n.escobar_art/"
+      }
+    ],
+    "author": ""
+  },
+  {
     "id": "nilcieni-macial",
     "name": "Nilcieni Macial",
     "role": "Artista circense, Professora, Atriz, Produtora e Mediadora Cultural",
