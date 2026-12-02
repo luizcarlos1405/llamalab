@@ -1,4 +1,8 @@
 {
+  "top": {
+    "label": "Fale com a LLama",
+    "message": "Oi, LLama! Vim pelo site e queria falar sobre: "
+  },
   "hero": {
     "eyebrow": "Agenda cultural · Dourados–MS",
     "title": "Cultura em",
