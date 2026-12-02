@@ -69,6 +69,24 @@
     "author": ""
   },
   {
+    "id": "brenda-postaue",
+    "name": "Brenda Postaue",
+    "role": "Arquiteta, designer de interiores e artista visual",
+    "area": "Artes visuais",
+    "date": "2026-12-02",
+    "photo": {
+      "src": "images/artistas/brenda-postaue-nrtt.webp",
+      "alt": "Retrato de Brenda Postaue",
+      "w": 960,
+      "h": 1200
+    },
+    "summary": "",
+    "body": "Transita entre arte e arquitetura, explorando técnicas mistas, giz pastel oleoso sobre papel, desenhos sobre lixa e materiais não convencionais. Participou de mostras como a exposição \"Petrolatum\", naus2024 e a exposição \"Imprevisto\".",
+    "video": "",
+    "links": [],
+    "author": ""
+  },
+  {
     "id": "bro-mcs",
     "name": "Brô MCs",
     "role": "Grupo indígena de rap",
