@@ -280,6 +280,15 @@ export const SINGLETONS = {
         ],
       },
       {
+        key: 'fotos', label: 'Fotos na capa', type: 'group',
+        fields: [
+          {
+            key: 'text', label: 'Texto ao lado do título', type: 'textarea', maxLength: 200, placeholder: 'Os rolês de Dourados pelas lentes da LLama Lab. Se achou? Salva, posta e marca a @llama.etc.',
+            hint: 'Na faixa do último álbum, entre o Radar e o Contrate; sem álbum, a faixa não aparece. O texto da página Fotos é outro, em Páginas.',
+          },
+        ],
+      },
+      {
         key: 'cta', label: 'Chamada do rodapé', type: 'group',
         fields: [
           { key: 'line1', label: 'Linha 1', type: 'text', maxLength: 24, placeholder: 'Tem um rolê' },

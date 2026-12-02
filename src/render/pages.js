@@ -19,12 +19,14 @@ const sameStart = (a, b) => {
 };
 const titleSize = (text, l = 34, xl = 60) => (text.length > xl ? 'xs' : text.length > l ? 's' : 'm');
 
-// The agenda's call to send an event and the Backstage's line, editable in the admin (Capa e
-// contatos → Agenda na capa, Backstage na capa). This is what they said before they were, and
-// what they say if they're ever left empty.
+// The agenda's call to send an event, the Backstage's line and the Fotos strip's, editable in the
+// admin (Capa e contatos → Agenda na capa, Backstage na capa, Fotos na capa). This is what they
+// say if they're ever left empty: what they said before they were editable (the Fotos strip's,
+// the Fotos page's text, which it started with).
 const AGENDA_TEXT = 'Tem evento cultural em Dourados? Manda pra gente que a LLama Lab coloca na agenda — e no volume máximo.';
 const AGENDA_BUTTON = 'Enviar meu evento';
 const BACKSTAGE_TEXT = 'Papo reto com quem faz a cultura de Dourados acontecer — antes, durante e depois do show.';
+const PHOTOS_TEXT = 'Os rolês de Dourados pelas lentes da LLama Lab. Se achou? Salva, posta e marca a @llama.etc.';
 
 // "Send us your event", under the agenda and in its place when it's empty: WhatsApp with the
 // event message.
@@ -84,7 +86,7 @@ export function homePage(P) {
     <div class="noise"></div>
   </div>
 </section>`;
-  const main = [agendaPanel(P), backstagePanel(P), newsPanel(P), contratePanel(P)].join('\n');
+  const main = [agendaPanel(P), backstagePanel(P), newsPanel(P), photosPanel(P), contratePanel(P)].join('\n');
   return layout(P, { main, before: hero, bodyClass: 'home', edit: 'site' });
 }
 
@@ -146,6 +148,34 @@ function newsPanel(P) {
     ${newsFeature(P, lead, { fresh: lead.date >= addDays(P.today, -7) })}
     <div class="nl">${rest.map((n, i) => newsItem(P, n, i)).join('')}${P.news.length > 4 ? `<a class="link" href="${P.href('radar-cultural/')}" style="margin:24px 0 0;align-self:flex-start">Tudo no Radar →</a>` : ''}</div>
   </div>
+</section>`;
+}
+
+// Fotos: the latest album, on black between the Radar and Contrate (both light), and the way to
+// all of them; with no album it isn't there. Its cover, then photos spread through the album
+// (shots in a row look alike), each opening the album on it, and the rest behind a "+35". On
+// phones all five show, in two rows of three; on tablets fewer, and site.js counts the "+35"
+// again (data-photos, as on the event's page).
+function photosPanel(P) {
+  const a = P.albums[0];
+  if (!a) return '';
+  const top = albumCover(a);
+  const rest = a.photos.filter((x) => x !== top);
+  const shown = [...new Set([top, ...[0, 1, 2, 3].map((i) => rest[Math.floor((i * rest.length) / 4)])])].filter(Boolean);
+  const more = a.photos.length - shown.length;
+  const url = albumUrl(P, a);
+  const p = parseDate(a.date);
+  const photo = (x) => {
+    const n = a.photos.indexOf(x) + 1;
+    return `<a href="${url}#foto-${n}" aria-label="Foto ${n} de ${a.photos.length}"><img src="${esc(P.src(x.thumb))}" alt="" width="${x.w}" height="${x.h}" loading="lazy" decoding="async"></a>`;
+  };
+  return `<section class="panel dark sec fo" id="fotos">
+  <div class="sec-head">
+    <div><p class="eyebrow">Cobertura dos rolês</p><h2 class="h2 outline" data-split>${split('Fotos')}</h2></div>
+    <div class="fo-side" data-r><p class="fo-sub"${mark(P, 'fotos.text')}>${esc((P.site.fotos || {}).text || PHOTOS_TEXT)}</p><a class="link" href="${P.href('fotos/')}">Ver todas as fotos →</a></div>
+  </div>
+  <div class="strip fo-strip" data-photos="${a.photos.length}">${shown.map(photo).join('')}${more > 0 ? `<a class="more" href="${url}"><b>+${more}</b><span>${a.photographer ? `Fotos: ${esc(a.photographer)}` : 'Ver todas'}</span><i aria-hidden="true">→</i></a>` : ''}</div>
+  <p class="fo-cap"><a href="${url}"><b>${esc(a.title)}</b>${p ? ` · ${esc(WEEKDAYS[weekday(a.date)].split('-')[0])} ${p.d}/${p.m}` : ''}${a.venue ? ` · ${esc(a.venue)}` : ''}</a></p>
 </section>`;
 }
 

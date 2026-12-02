@@ -798,6 +798,18 @@ a:hover .pile .p3,a:focus-visible .pile .p3{transform:rotate(10deg) translate(11
 .strip .more span{font:600 13px/1.25 var(--sans)}
 .strip .more i{flex:0 0 auto;font-style:normal;align-self:flex-end;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--w);color:var(--k);transition:transform .5s var(--spring),background .3s}
 .strip .more:hover i{transform:rotate(-45deg);background:var(--r);color:var(--w)}
+/* ---------- the home page's Fotos strip: the latest album, on black between the Radar and Contrate ---------- */
+.fo .h2{font-size:clamp(64px,10vw,168px)}
+.fo-sub{max-width:420px;color:#bbb;font-size:18px;line-height:1.55}
+.fo-side{display:flex;flex-direction:column;align-items:flex-start;gap:16px;max-width:420px}
+.fo-side .link{margin-left:0}
+.fo-strip a{aspect-ratio:4/5;background:#1e1e1e}
+.fo-strip .more{background:var(--r);color:var(--w)}
+.fo-strip .more b{color:var(--w)}
+.fo-strip .more i{background:var(--k);color:var(--w)}
+.fo-strip .more:hover i{background:var(--w);color:var(--k)}
+.fo-cap{margin-top:18px;font:600 14px/1.4 var(--sans);color:var(--g)}
+.fo-cap b{color:var(--w)}
 /* in the agenda's "Já rolou": the events that have photos say so */
 .row .tag.ph{gap:6px;background:var(--r2);border-color:var(--r2);color:var(--w)}
 .row .tag.ph svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
@@ -875,6 +887,9 @@ a:hover .pile .p3,a:focus-visible .pile .p3{transform:rotate(10deg) translate(11
   .row .tag.ph{display:inline-flex;grid-area:ph;justify-self:start;margin-top:6px;min-height:28px}
   .strip .more{padding:12px}
   .strip .more span{display:none}
+  /* the event pages' strip keeps two photos on the phone; the home page's keeps all five, in two rows of three */
+  .fo-strip{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .fo .fo-strip a:nth-child(n):not(.more){display:block}
   .btn.sh{width:50px;padding:0}
   .btn.sh span{display:none}
   .vw-top{padding:12px 14px 6px 18px}

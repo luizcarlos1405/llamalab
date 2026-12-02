@@ -466,9 +466,10 @@
   const viewerOpen = () => Boolean(vw.el && !vw.el.hidden);
   const escHtml = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-  /* "+35", the album's photos a strip leaves out (an event's page): smaller screens show fewer of
-     them (site.css), so it's counted here from the ones in sight, and again when the window
-     changes size. The page comes with the count for a computer's screen. */
+  /* "+35", the album's photos a strip leaves out (an event's page, the home page's Fotos):
+     smaller screens show fewer of them (site.css), so it's counted here from the ones in sight,
+     and again when the window changes size. The page comes with the count for a computer's
+     screen. */
   function countStrips() {
     $$('.strip[data-photos]').forEach((strip) => {
       const b = $('.more b', strip);

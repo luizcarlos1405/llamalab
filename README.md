@@ -20,7 +20,7 @@ data/*.json  ──>  scripts/build.mjs  ──>  _site/  ──>  GitHub Pages
 ```
 
 - **Content** is one JSON file per type in `data/`: `agenda.json`, `noticias.json` (the Radar Cultural),
-  `entrevistas.json`, `artistas.json` and `fotos.json` (the albums; arrays of items), plus `site.json` (the top button, home page, ribbons, the lines under the agenda and beside the Backstage, the footer's call to action and text, contacts, the radio's stations), `sobre.json`,
+  `entrevistas.json`, `artistas.json` and `fotos.json` (the albums; arrays of items), plus `site.json` (the top button, home page, ribbons, the lines under the agenda and beside the Backstage and the Fotos strip, the footer's call to action and text, contacts, the radio's stations), `sobre.json`,
   `contrate.json` (also the home page's last section: the services' names as cards, each going to its description on the Contrate page)
   and one file per section page, `pagina-agenda.json`, `pagina-radar-cultural.json`, `pagina-backstage.json`,
   `pagina-artistas.json` and `pagina-fotos.json` (the text under the page's title; left empty, the page has none).
@@ -186,10 +186,15 @@ save the photos and post them on Instagram. Albums stay on the site for good, li
   - **Baixar todas** (computers): a .zip of the album as JPEGs, for the artists of the night.
   - `PHOTOS.mark` in [`src/config.js`](src/config.js) puts a small LLama Lab mark and the photographer's credit in
     a corner of the saved JPEG. Off for now; the files in the bucket never change either way.
+- **On the home page:** between the Radar and Contrate, on black, the latest album: its cover and four photos spread
+  through it (shots in a row look alike), each opening the album on it, a red tile counting the rest ("+74"), and
+  under them the album's name, day and place (`photosPanel()` in [`src/render/pages.js`](src/render/pages.js)). The
+  text beside the title is the team's (Capa e contatos → Fotos na capa). With no album, the strip isn't there.
 - **On the event's page:** "Ver as 40 fotos" leads its buttons, and a strip of the first photos sits before "Mais
-  rolês", its last tile counting the rest ("+35"). Smaller screens show fewer photos, and the count follows: the page
-  comes with a computer's, and `site.js` counts it again from the photos in sight (`countStrips()`). In the agenda's
-  "Já rolou", an event with an album shows its photo count, in red.
+  rolês", its last tile counting the rest ("+35"). Smaller screens show fewer photos (the home page's strip keeps its
+  five on phones, in two rows), and the count follows on both strips: the page comes with a computer's, and
+  `site.js` counts it again from the photos in sight (`countStrips()`). In the agenda's "Já rolou", an event with an
+  album shows its photo count, in red.
 - **Sizes:** each photo is saved 1080 px wide at most (what Instagram shows; a 2:3 portrait goes to 1620 px tall),
   about 100 to 300 KB as WebP, plus a small copy (440 px tall) for the rows: about 6 to 15 MB an album.
 - **In the admin:** the Fotos tab. Picking the event from the agenda fills in the album's name, date, place and type.
