@@ -138,6 +138,29 @@
     "author": ""
   },
   {
+    "id": "dj-julim",
+    "name": "DJ Julim",
+    "role": "DJ de brasilidades",
+    "area": "Música",
+    "date": "2026-12-02",
+    "photo": {
+      "src": "images/artistas/dj-julim-plv4.webp",
+      "alt": "Retrato de DJ Julim",
+      "w": 960,
+      "h": 1200
+    },
+    "summary": "",
+    "body": "Julio Benatti ganhou destaque na cena local de Mato Grosso do Sul, participando de festas e eventos na região de Dourados, como eventos do Bar da LLama, festa à fantasia Neverland e eventos do selo Black Sheep.\n\nAlém da música, atua profissionalmente na área de arquitetura e design de interiores em Dourados, à frente do escritório Benatti Arquitetura e Design.",
+    "video": "",
+    "links": [
+      {
+        "label": "Instagram",
+        "url": "https://www.instagram.com/julimbenatti/"
+      }
+    ],
+    "author": ""
+  },
+  {
     "id": "fabricio-borges",
     "name": "Fabrício Borges",
     "role": "Diretor, Fotógrafo e Diretor de fotografia",
