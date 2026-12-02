@@ -20,8 +20,11 @@ data/*.json  ──>  scripts/build.mjs  ──>  _site/  ──>  GitHub Pages
 ```
 
 - **Content** is one JSON file per type in `data/`: `agenda.json`, `noticias.json` (the Radar Cultural),
-  `entrevistas.json`, `artistas.json` and `fotos.json` (the albums; arrays of items), plus `site.json` (the top button, home page, ribbons, the lines under the agenda and beside the Backstage, the footer's call to action and text, contacts, the radio's stations), `sobre.json` and
-  `contrate.json` (also the home page's last section: the services' names as cards, each going to its description on the Contrate page). Fields are defined once in [`src/schema.js`](src/schema.js), which drives the admin forms, the
+  `entrevistas.json`, `artistas.json` and `fotos.json` (the albums; arrays of items), plus `site.json` (the top button, home page, ribbons, the lines under the agenda and beside the Backstage, the footer's call to action and text, contacts, the radio's stations), `sobre.json`,
+  `contrate.json` (also the home page's last section: the services' names as cards, each going to its description on the Contrate page)
+  and one file per section page, `pagina-agenda.json`, `pagina-radar-cultural.json`, `pagina-backstage.json`,
+  `pagina-artistas.json` and `pagina-fotos.json` (the text under the page's title; left empty, the page has none).
+  Fields are defined once in [`src/schema.js`](src/schema.js), which drives the admin forms, the
   validation and the build. Long texts use the small Markdown subset in [`src/markdown.js`](src/markdown.js).
   Entrevistas are the team's longer, journalistic pieces about someone, in the section the site and the admin call
   Backstage (at `/backstage/`; the data, the images and the admin's routes keep `entrevistas`); Artistas is a catalog
@@ -315,7 +318,8 @@ back).
 
 Each editor signs in once with their name and the token you sent them. Both stay in that browser's `localStorage`.
 While a token is saved, the public pages show a red pencil button in the corner. It opens **Editar esta página**
-(on pages that can be edited) and **Admin**.
+(on pages that can be edited: an item's page opens that item, a section's page, Agenda to Fotos, its card in
+Páginas) and **Admin**.
 
 - **Painel** lists every unpublished change (new, edited, removed) with undo, and publishes all of them
   as one commit with a generated message. The editor's name is the commit author.
@@ -336,7 +340,9 @@ While a token is saved, the public pages show a red pencil button in the corner.
   where it's edited, as the nav and the footer's do.
   `npm run check` draws each form's page with every field filled in and fails when a field has neither a mark nor a
   note, or a mark names a field that's gone. It isn't part of the build, so it never stops a deploy.
-- **Páginas** edits the home page settings, the radio's stations, contacts, Sobre and Contrate.
+- **Páginas** has one card per page, in the order of the site's menu: Capa e contatos (the home page settings, the
+  radio's stations, contacts), Agenda, Radar Cultural, Backstage, Artistas and Fotos (the text under each page's
+  title, one form per page; left empty, the page has none), Sobre and Contrate.
 - **Post da agenda** (Agenda → Post para o Instagram) turns the events of a date range into the "Agenda
   cultural" carousel the team posts on Instagram (see below).
 - **Drafts** survive reloads and closing the tab: data and staged images are kept in IndexedDB, and so is a

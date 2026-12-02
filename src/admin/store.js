@@ -641,7 +641,8 @@ export function commitSummary() {
     const word = of.length === 1 ? one : many;
     parts.push(`${word} (${counts.map(([k, n]) => `${n} ${kinds[k]}${n > 1 ? 's' : ''}`).join(', ')})`);
   }
-  for (const c of list.filter((x) => SINGLETONS[x.type])) parts.push(c.title.toLowerCase());
+  // a section page's own texts by the page ("página Agenda"), not to be taken for its items
+  for (const c of list.filter((x) => SINGLETONS[x.type])) parts.push(SINGLETONS[c.type].collection ? `página ${c.title}` : c.title.toLowerCase());
   let title = parts.length ? `Atualiza ${parts.join('; ')}` : img.added.length || gone ? 'Atualiza imagens' : 'Atualiza o site';
   if (title.length > 72) title = `Atualiza ${list.length} itens do site`;
   const sign = { add: '+', edit: '~', remove: '-' };

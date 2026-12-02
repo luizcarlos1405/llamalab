@@ -215,6 +215,14 @@ export const COLLECTIONS = {
   },
 };
 
+// The section pages' own texts (02/12/2026): the line under the title of the Agenda, Radar
+// Cultural, Backstage, Artistas and Fotos pages, each page with its own small form in Páginas
+// (and its own file, which can take more of the page's texts). Left empty, the page has none:
+// the editors' choice. `collection` is the section the page lists: the admin draws that page
+// in the preview, and gives the card that tab's icon.
+const PAGE_LEAD = { key: 'lead', label: 'Texto embaixo do título', type: 'textarea', maxLength: 200, hint: 'Se ficar vazio, a página fica sem texto embaixo do título.' };
+
+// In the order of the site's menu, which the Páginas tab follows.
 export const SINGLETONS = {
   site: {
     name: 'site',
@@ -321,6 +329,51 @@ export const SINGLETONS = {
         ],
       },
     ],
+  },
+
+  'pagina-agenda': {
+    name: 'pagina-agenda',
+    file: 'data/pagina-agenda.json',
+    label: 'Agenda',
+    route: 'agenda',
+    collection: 'agenda',
+    fields: [PAGE_LEAD],
+  },
+
+  'pagina-radar-cultural': {
+    name: 'pagina-radar-cultural',
+    file: 'data/pagina-radar-cultural.json',
+    label: 'Radar Cultural',
+    route: 'radar-cultural',
+    collection: 'noticias',
+    fields: [PAGE_LEAD],
+  },
+
+  'pagina-backstage': {
+    name: 'pagina-backstage',
+    file: 'data/pagina-backstage.json',
+    label: 'Backstage',
+    route: 'backstage',
+    collection: 'entrevistas',
+    fields: [PAGE_LEAD],
+  },
+
+  'pagina-artistas': {
+    name: 'pagina-artistas',
+    file: 'data/pagina-artistas.json',
+    label: 'Artistas',
+    route: 'artistas',
+    collection: 'artistas',
+    fields: [PAGE_LEAD],
+  },
+
+  'pagina-fotos': {
+    name: 'pagina-fotos',
+    file: 'data/pagina-fotos.json',
+    label: 'Fotos',
+    route: 'fotos',
+    collection: 'fotos',
+    fields: [PAGE_LEAD],
   },
 
   sobre: {

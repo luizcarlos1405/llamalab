@@ -31,6 +31,10 @@ const BACKSTAGE_TEXT = 'Papo reto com quem faz a cultura de Dourados acontecer �
 const sendEvent = (P) => `<a class="btn btn-k" href="${esc(rolêLink(P))}" target="_blank" rel="noopener"${mark(P, 'agenda.button', 'cta.eventMessage')}>${esc((P.site.agenda || {}).button || AGENDA_BUTTON)} <span class="arr">→</span></a>`;
 const agendaFoot = (P) => `<p${mark(P, 'agenda.text')}>${esc((P.site.agenda || {}).text || AGENDA_TEXT)}</p>${sendEvent(P)}`;
 
+// The line under a section page's title, from that page's form in Páginas ("pagina-agenda"…, in
+// src/schema.js). Left empty, the page has none: the editors' choice.
+const leadOf = (P, page) => String((P.data[page] || {}).lead || '').trim();
+
 // The Contrate page's services that have a name, numbered as in the form (the preview's
 // marks), each with the id of its card on that page ("servico-redes-sociais"), where the home
 // page's cards go.
@@ -187,7 +191,8 @@ export function agendaPage(P) {
     eyebrow: (P.site.hero || {}).eyebrow || 'Agenda cultural · Dourados–MS',
     live: true,
     title: 'Agenda',
-    lead: 'Shows, teatro, saraus, feiras, exposições e festivais: tudo que rola em Dourados e região, num lugar só.',
+    lead: leadOf(P, 'pagina-agenda'),
+    f: { lead: 'lead' },
   })}
 <section class="panel light sec">
   <div class="wrap agenda-layout">
@@ -210,7 +215,7 @@ export function agendaPage(P) {
     description: `Agenda cultural de Dourados e região: shows, teatro, saraus, feiras e exposições.${P.upcoming.length ? ` ${P.upcoming.length} ${P.upcoming.length > 1 ? 'rolês' : 'rolê'} na agenda.` : ''}`,
     current: 'agenda',
     main,
-    edit: 'agenda',
+    edit: 'pagina-agenda',
   });
 }
 
@@ -330,7 +335,7 @@ function eventPhotos(P, a) {
 // The albums, newest first, by month: each month a block the type filter can hide whole.
 export function photosPage(P) {
   const latest = P.albums[0];
-  const lead = 'Os rolês de Dourados pelas lentes da LLama Lab. Se achou? Salva, posta e marca a @llama.etc.';
+  const lead = leadOf(P, 'pagina-fotos');
   const hero = `<section class="phero">
   ${stage()}<div class="flash" aria-hidden="true"></div>
   <div class="phero-in${latest ? ' phero-grid' : ''}">
@@ -338,7 +343,7 @@ export function photosPage(P) {
       ${breadcrumbs(P, [['Fotos']])}
       <p class="eyebrow">Cobertura dos rolês</p>
       <h1 class="h2" data-split>${split('Fotos')}</h1>
-      <p class="lead" data-r style="--d:200ms">${esc(lead)}</p>
+      ${lead ? `<p class="lead" data-r style="--d:200ms"${mark(P, 'lead')}>${esc(lead)}</p>` : ''}
       ${latest ? latestPill(P, latest) : ''}
     </div>
     ${latest ? `<a class="media-glow" href="${albumUrl(P, latest)}" aria-label="${esc(`${latest.title}, ${photoCount(latest)}`)}" data-r style="--d:200ms">${pile(P, latest, { count: false, eager: true })}</a>` : ''}
@@ -367,7 +372,7 @@ export function photosPage(P) {
     image: latest ? albumImage(latest) : null,
     current: 'fotos',
     main,
-    edit: 'fotos',
+    edit: 'pagina-fotos',
   });
 }
 
@@ -449,9 +454,9 @@ export function newsListPage(P) {
     ? `<div class="news-grid">${newsFeature(P, lead, { fresh: lead.date >= addDays(P.today, -7), tag: 'h2' })}<div class="nl">${side.map((n, i) => newsItem(P, n, i)).join('')}</div></div>
       ${more.length ? `<div class="ncards">${more.map((n) => newsFeature(P, n)).join('')}</div>` : ''}`
     : `<div class="empty"><p class="h3">Nada no radar por enquanto.</p><p>Edital, festival, estreia, inscrições abertas: a LLama Lab conta tudo por aqui. Tem uma pauta? Manda pra gente.</p><a class="btn btn-k" href="${esc(rolêLink(P))}" target="_blank" rel="noopener">Sugerir pauta <span class="arr">→</span></a></div>`;
-  const main = `${pageHero(P, { crumbs: [['Radar Cultural']], eyebrow: 'Últimas do rolê', title: 'Radar Cultural', lead: 'Editais, festivais, estreias e oportunidades da cena cultural de Dourados.' })}
+  const main = `${pageHero(P, { crumbs: [['Radar Cultural']], eyebrow: 'Últimas do rolê', title: 'Radar Cultural', lead: leadOf(P, 'pagina-radar-cultural'), f: { lead: 'lead' } })}
 <section class="panel light sec"><div class="wrap">${content}</div></section>`;
-  return layout(P, { title: 'Radar Cultural', description: 'Radar Cultural da LLama Lab: editais, festivais, estreias e oportunidades da cena cultural de Dourados.', current: 'noticias', main, edit: 'noticias' });
+  return layout(P, { title: 'Radar Cultural', description: 'Radar Cultural da LLama Lab: editais, festivais, estreias e oportunidades da cena cultural de Dourados.', current: 'noticias', main, edit: 'pagina-radar-cultural' });
 }
 
 export function newsPage(P, n) {
@@ -499,12 +504,12 @@ export function interviewsPage(P) {
     </div>
     <a href="${interviewUrl(P, feat)}" class="media-glow" aria-label="${esc(`${interviewNo(P, feat)} · ${feat.title}`)}"><div class="media cover">${feat.photo ? img(P, feat.photo) : ''}<span class="num">${esc(interviewNo(P, feat))}</span></div></a>
   </div>` : `<div class="empty"><p class="h3">Nenhuma entrevista por enquanto.</p><a class="btn btn-k" href="${esc(rolêLink(P, 'interview'))}" target="_blank" rel="noopener">Quero dar entrevista <span class="arr">→</span></a></div>`;
-  const main = `${pageHero(P, { crumbs: [['Backstage']], title: 'Backstage', titleClass: 'outline', lead: 'Papo reto com quem faz a cultura de Dourados acontecer: música, rap, teatro, circo, artes visuais e o que mais vier.' })}
+  const main = `${pageHero(P, { crumbs: [['Backstage']], title: 'Backstage', titleClass: 'outline', lead: leadOf(P, 'pagina-backstage'), f: { lead: 'lead' } })}
 <section class="panel light sec"><div class="wrap">
   ${featHtml}
   ${rest.length ? `<div class="more-head"><h2 class="h2 xs">Já passou por aqui <span style="color:#888">· ${rest.length + 1}</span></h2></div>${chips(categoriesOf(rest, 'area'), 'Filtrar por área')}<div class="cards">${rest.map((it, i) => card(P, it, { reveal: true, i })).join('')}</div>` : ''}
 </div></section>`;
-  return layout(P, { title: 'Backstage', description: 'Backstage da LLama Lab: entrevistas com artistas, bandas e produtores da cena cultural de Dourados.', current: 'entrevistas', main, edit: 'entrevistas' });
+  return layout(P, { title: 'Backstage', description: 'Backstage da LLama Lab: entrevistas com artistas, bandas e produtores da cena cultural de Dourados.', current: 'entrevistas', main, edit: 'pagina-backstage' });
 }
 
 export function interviewPage(P, it) {
@@ -553,9 +558,9 @@ export function artistsPage(P) {
   const content = list.length
     ? `${chips(categoriesOf(list, 'area'), 'Filtrar por área')}<div class="cards">${list.map((it, i) => card(P, it, { artist: true, reveal: true, i })).join('')}</div>`
     : '<div class="empty"><p class="h3">Nenhum artista por enquanto.</p></div>';
-  const main = `${pageHero(P, { crumbs: [['Artistas']], eyebrow: 'Quem faz a cena', title: 'Artistas', lead: 'Música, rap, circo, fotografia e artes visuais: quem faz a cultura de Dourados e região, e o que cada um faz.' })}
+  const main = `${pageHero(P, { crumbs: [['Artistas']], eyebrow: 'Quem faz a cena', title: 'Artistas', lead: leadOf(P, 'pagina-artistas'), f: { lead: 'lead' } })}
 <section class="panel light sec"><div class="wrap">${content}</div></section>`;
-  return layout(P, { title: 'Artistas', description: 'Catálogo dos artistas de Dourados e região: música, rap, circo, fotografia, artes visuais e mais.', current: 'artistas', main, edit: 'artistas' });
+  return layout(P, { title: 'Artistas', description: 'Catálogo dos artistas de Dourados e região: música, rap, circo, fotografia, artes visuais e mais.', current: 'artistas', main, edit: 'pagina-artistas' });
 }
 
 // An artist's profile: an interview's page, without what only interviews have. The role alone

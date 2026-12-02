@@ -117,7 +117,8 @@ const opts = { today: todayISO(), siteUrl: SITE.defaultUrl, version: '', assetUr
 const problems = [];
 let count = 0;
 for (const [name, t] of Object.entries({ ...SINGLETONS, ...COLLECTIONS })) {
-  const html = renderPreview(data, opts, ROUTES[name] || `${name}/${ID}`) || '';
+  // a section page's form (Páginas → Agenda…) draws its collection's page, as the admin does
+  const html = renderPreview(data, opts, ROUTES[name] || t.collection || `${name}/${ID}`) || '';
   const marks = new Set([...html.matchAll(/ data-f="([^"]*)"/g)].flatMap((m) => m[1].split(' ')));
   for (const { path: p, note } of paths(t.fields)) {
     count += 1;

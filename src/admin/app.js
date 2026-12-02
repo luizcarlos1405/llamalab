@@ -1144,14 +1144,21 @@ function itemEditor(type, id, query) {
   if (!existing) setTimeout(() => form.el.querySelector('input,textarea')?.focus(), 50);
 }
 
+// One card per page, in the order of the site's menu, which SINGLETONS keeps; a section page's
+// card has its tab's icon.
 function pagesView() {
   setTab('paginas');
   const view = clear(app.view);
   const cards = Object.values(SINGLETONS).map((s) => h('a', { class: `page-card${store.singletonChanged(s.name) ? ' changed' : ''}`, href: `#/${s.name}` },
-    h('span', { class: 'ic' }, TYPE_ICON[s.name]),
+    h('span', { class: 'ic' }, TYPE_ICON[s.collection || s.name]),
     h('h2', null, s.label),
     h('p', null, {
       site: 'Abertura da capa, faixas, textos da agenda e do Backstage, rodapé, contatos e redes.',
+      'pagina-agenda': 'A página Agenda: o texto embaixo do título.',
+      'pagina-radar-cultural': 'A página do Radar Cultural: o texto embaixo do título.',
+      'pagina-backstage': 'A página Backstage: o texto embaixo do título.',
+      'pagina-artistas': 'A página Artistas: o texto embaixo do título.',
+      'pagina-fotos': 'A página Fotos: o texto embaixo do título.',
       sobre: 'A página Sobre: quem é a LLama.',
       contrate: 'Serviços e chamada para contratar a LLama, na página Contrate e na capa.',
     }[s.name]),
@@ -1174,7 +1181,8 @@ function singletonEditor(name) {
       restored = true;
     }
   } catch { /* ignore */ }
-  const route = { site: 'home', sobre: 'sobre', contrate: 'contrate' }[name];
+  // the page it edits, as the preview names it (a section page by its collection's name)
+  const route = s.collection || { site: 'home', sobre: 'sobre', contrate: 'contrate' }[name];
   const pv = previewPane({
     getData: () => {
       const data = clone(store.state.working);
