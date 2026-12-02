@@ -2,8 +2,8 @@
 // The form edits a plain object (`model`) in place and calls ctx.changed()
 // after every edit.
 
-import { emptyValue } from '../schema.js';
-import { slugify } from '../util.js';
+import { emptyValue, COLLECTIONS } from '../schema.js';
+import { slugify, commaList } from '../util.js';
 import { renderMarkdown } from '../markdown.js';
 import { h, add, dialog, toast, formatBytes } from './dom.js';
 import { processImage, cropDialog, slotInfo, extFor, ACCEPT } from './images.js';
@@ -138,6 +138,10 @@ function renderField(field, path, ctx) {
       return h('div', { hidden: true });
     case 'strings':
       return wrap(field, path, stringsField(field, path, get, set, ctx), { id });
+    case 'areas': {
+      const { controls, count } = areasField(field, id, get, set);
+      return wrap(field, path, controls, { id, extra: count });
+    }
     case 'repeater':
       return wrap(field, path, repeaterField(field, path, get, ctx), { id });
     case 'group':
@@ -488,6 +492,99 @@ function framing(slot, thumb, get, set) {
   return h('div', { class: 'framing' },
     h('p', { class: 'fr-head' }, h('b', null, 'Nos cards'), ' Os cards da capa e da lista cortam a foto. Toque na foto acima, no rosto ou no que importa: esse ponto sempre aparece.'),
     h('div', { class: 'fr-previews' }, previews, reset));
+}
+
+/* ---------- areas ---------- */
+
+// An artist's or an interview's areas, up to field.max (02/12/2026), as chips to mark. They're
+// kept in the text they always were, separated by commas (commaList()), so the site and an
+// outdated admin read them as before. The chips are the areas in use by the artists and the
+// interviews together, as the rest of the admin sees them (what's published plus the drafts),
+// and this item's own, in alphabetical order: an area nobody is in any more leaves them by
+// itself (the next time a form opens; while this one is open, its chips stay). A new area goes
+// in through the box, which suggests the starting list's others (field.suggestions); one typed
+// that's there already by its slug ("musica") marks that one instead of making a second.
+function areasField(field, id, get, set) {
+  const max = field.max || 3;
+  const key = (a) => slugify(a);
+  const marked = () => commaList(get());
+  const inUse = Object.values(COLLECTIONS).flatMap((t) => {
+    const f = t.fields.find((x) => x.type === 'areas');
+    return f ? ((store.state.working || {})[t.name] || []).flatMap((item) => commaList(item[f.key])) : [];
+  });
+  // slug → name, the item's own spelling first
+  const pool = new Map();
+  for (const a of [...marked(), ...inUse]) if (!pool.has(key(a))) pool.set(key(a), a);
+
+  const group = h('div', { class: 'chips', role: 'group', 'aria-label': field.label });
+  const buttons = new Map();
+  const listId = nextId();
+  const options = h('datalist', { id: listId });
+  const input = h('input', { id, type: 'text', placeholder: 'Outra área', 'aria-label': 'Outra área', list: listId, maxlength: field.maxLength, autocomplete: 'off', spellcheck: 'true' });
+  const addBtn = h('button', { type: 'button', class: 'btn btn-ghost btn-sm', onclick: () => addTyped() }, 'Adicionar');
+  const count = h('span', { class: 'count' });
+
+  // a chip, put in its alphabetical place without moving the others (one may have the focus)
+  const chipFor = (k) => {
+    if (buttons.has(k)) return buttons.get(k);
+    const name = pool.get(k);
+    const chip = h('button', { type: 'button', class: 'chip', onclick: () => toggle(k) }, name);
+    group.insertBefore(chip, [...group.children].find((c) => c.textContent.localeCompare(name, 'pt-BR') > 0) || null);
+    buttons.set(k, chip);
+    return chip;
+  };
+  const draw = () => {
+    const on = new Set(marked().map(key));
+    const full = on.size >= max;
+    count.textContent = `${on.size}/${max}`;
+    for (const k of pool.keys()) chipFor(k);
+    for (const [k, chip] of buttons) {
+      chip.classList.toggle('on', on.has(k));
+      chip.setAttribute('aria-pressed', String(on.has(k)));
+      chip.disabled = full && !on.has(k);
+    }
+    input.disabled = full;
+    addBtn.disabled = full;
+    options.replaceChildren(...(field.suggestions || []).filter((s) => !pool.has(key(s))).map((s) => h('option', { value: s })));
+  };
+  const toggle = (k) => {
+    const list = marked();
+    const at = list.findIndex((a) => key(a) === k);
+    if (at >= 0) list.splice(at, 1);
+    else if (list.length < max) list.push(pool.get(k));
+    else return;
+    set(list.join(', '));
+    draw();
+  };
+  // what's in the box: an area, or several with commas; each one marked, while there's room
+  const addTyped = () => {
+    const typed = commaList(input.value.replace(/\s+/g, ' '));
+    input.value = '';
+    const left = [];
+    let last = null;
+    for (const name of typed) {
+      const k = key(name);
+      if (!pool.has(k)) pool.set(k, (field.suggestions || []).find((s) => key(s) === k) || name);
+      const list = marked();
+      if (list.some((a) => key(a) === k)) last = k;
+      else if (list.length < max) {
+        set([...list, pool.get(k)].join(', '));
+        last = k;
+      } else left.push(pool.get(k));
+    }
+    draw();
+    if (left.length) toast(`São até ${max} áreas: ${new Intl.ListFormat('pt-BR').format(left)} ${left.length > 1 ? 'ficaram desmarcadas' : 'ficou desmarcada'}.`);
+    // the box again, for one more; when that was the last one there's room for, its chip
+    const next = input.disabled ? buttons.get(last) : input;
+    if (next) next.focus();
+  };
+  input.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter') return;
+    e.preventDefault();
+    addTyped();
+  });
+  draw();
+  return { controls: [group, h('div', { class: 'area-add' }, input, options, addBtn)], count };
 }
 
 /* ---------- lists ---------- */

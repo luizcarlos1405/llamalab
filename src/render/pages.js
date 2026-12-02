@@ -1,7 +1,7 @@
 // Every public page. Each function takes a page context (see context.js) and
 // returns a complete HTML document.
 
-import { esc, excerpt, stripMarkdown, fmtShort, fmtLong, fmtWeekdayLong, fmtTime, fmtHours, eventStop, weekday, WEEKDAYS, parseDate, monthLabel, isUpcoming, splitList, youtubeId, addDays, capitalize, waLink, slugify, MONTHS } from '../util.js';
+import { esc, excerpt, stripMarkdown, fmtShort, fmtLong, fmtWeekdayLong, fmtTime, fmtHours, eventStop, weekday, WEEKDAYS, parseDate, monthLabel, isUpcoming, splitList, commaList, youtubeId, addDays, capitalize, waLink, slugify, MONTHS } from '../util.js';
 import { renderMarkdown } from '../markdown.js';
 import { SITE } from '../config.js';
 import { layout } from './layout.js';
@@ -34,6 +34,12 @@ const agendaFoot = (P) => `<p${mark(P, 'agenda.text')}>${esc((P.site.agenda || {
 // The line under a section page's title, from that page's form in Páginas ("pagina-agenda"…, in
 // src/schema.js). Left empty, the page has none: the editors' choice.
 const leadOf = (P, page) => String((P.data[page] || {}).lead || '').trim();
+
+// An artist or an interview has up to 3 areas, in one text with commas (commaList()). On its
+// page each one is a tag; above a list of them, each one is a filter, and an item shows under
+// every one of its own (the cards carry them all, site.js).
+const areaTags = (P, it) => commaList(it.area).map((a) => `<span class="tag"${mark(P, 'area')}>${esc(a)}</span>`).join('');
+const areaChips = (list) => chips(categoriesOf(list, 'area'), 'Filtrar por área');
 
 // The Contrate page's services that have a name, numbered as in the form (the preview's
 // marks), each with the id of its card on that page ("servico-redes-sociais"), where the home
@@ -507,7 +513,7 @@ export function interviewsPage(P) {
   const main = `${pageHero(P, { crumbs: [['Backstage']], title: 'Backstage', titleClass: 'outline', lead: leadOf(P, 'pagina-backstage'), f: { lead: 'lead' } })}
 <section class="panel light sec"><div class="wrap">
   ${featHtml}
-  ${rest.length ? `<div class="more-head"><h2 class="h2 xs">Já passou por aqui <span style="color:#888">· ${rest.length + 1}</span></h2></div>${chips(categoriesOf(rest, 'area'), 'Filtrar por área')}<div class="cards">${rest.map((it, i) => card(P, it, { reveal: true, i })).join('')}</div>` : ''}
+  ${rest.length ? `<div class="more-head"><h2 class="h2 xs">Já passou por aqui <span style="color:#888">· ${rest.length + 1}</span></h2></div>${areaChips(rest)}<div class="cards">${rest.map((it, i) => card(P, it, { reveal: true, i })).join('')}</div>` : ''}
 </div></section>`;
   return layout(P, { title: 'Backstage', description: 'Backstage da LLama Lab: entrevistas com artistas, bandas e produtores da cena cultural de Dourados.', current: 'entrevistas', main, edit: 'pagina-backstage' });
 }
@@ -524,7 +530,7 @@ export function interviewPage(P, it) {
   <div class="phero-in phero-grid">
     <div>
       ${breadcrumbs(P, [['Backstage', P.href('backstage/')], [it.name || excerpt(it.title, 30), '', it.name ? 'name' : 'title']])}
-      <div class="tags">${interviewNo(P, it) ? `<span class="tag r">${esc(interviewNo(P, it))}</span>` : ''}${it.area ? `<span class="tag"${mark(P, 'area')}>${esc(it.area)}</span>` : ''}</div>
+      <div class="tags">${interviewNo(P, it) ? `<span class="tag r">${esc(interviewNo(P, it))}</span>` : ''}${areaTags(P, it)}</div>
       <h1 class="h2 ${titleSize(it.title, 24, 50)}" data-split${mark(P, 'title')}>${split(it.title)}</h1>
       ${it.role ? `<p class="lead" data-r style="--d:150ms;margin-top:22px"${mark(P, 'role', 'name')}>${esc(it.name)}${it.name ? ' — ' : ''}${esc(it.role)}</p>` : ''}
       ${it.author ? `<p class="byline"${mark(P, 'author')}>por ${esc(it.author)}</p>` : ''}
@@ -556,7 +562,7 @@ export function interviewPage(P, it) {
 export function artistsPage(P) {
   const list = P.artists;
   const content = list.length
-    ? `${chips(categoriesOf(list, 'area'), 'Filtrar por área')}<div class="cards">${list.map((it, i) => card(P, it, { artist: true, reveal: true, i })).join('')}</div>`
+    ? `${areaChips(list)}<div class="cards">${list.map((it, i) => card(P, it, { artist: true, reveal: true, i })).join('')}</div>`
     : '<div class="empty"><p class="h3">Nenhum artista por enquanto.</p></div>';
   const main = `${pageHero(P, { crumbs: [['Artistas']], eyebrow: 'Quem faz a cena', title: 'Artistas', lead: leadOf(P, 'pagina-artistas'), f: { lead: 'lead' } })}
 <section class="panel light sec"><div class="wrap">${content}</div></section>`;
@@ -568,16 +574,19 @@ export function artistsPage(P) {
 export function artistPage(P, it) {
   const showLede = it.summary && !sameStart(it.summary, it.body);
   const vid = youtubeId(it.video);
-  // more artists: the same area first, then the ones after this one in the catalog
+  // more artists: the ones who share an area with this one first, then the ones after this one
+  // in the catalog
   const at = P.artists.findIndex((x) => x.id === it.id);
   const around = [...P.artists.slice(at + 1), ...P.artists.slice(0, Math.max(0, at))];
-  const others = [...around.filter((x) => it.area && x.area === it.area), ...around.filter((x) => !it.area || x.area !== it.area)].slice(0, 3);
+  const mine = new Set(commaList(it.area).map((a) => slugify(a)));
+  const shares = (x) => commaList(x.area).some((a) => mine.has(slugify(a)));
+  const others = [...around.filter(shares), ...around.filter((x) => !shares(x))].slice(0, 3);
   const hero = `<section class="phero">
   ${stage()}
   <div class="phero-in phero-grid">
     <div>
       ${breadcrumbs(P, [['Artistas', P.href('artistas/')], [it.name, '', 'name']])}
-      <div class="tags">${it.area ? `<span class="tag"${mark(P, 'area')}>${esc(it.area)}</span>` : ''}</div>
+      <div class="tags">${areaTags(P, it)}</div>
       <h1 class="h2 ${titleSize(it.name, 24, 50)}" data-split${mark(P, 'name')}>${split(it.name)}</h1>
       ${it.role ? `<p class="lead" data-r style="--d:150ms;margin-top:22px"${mark(P, 'role')}>${esc(it.role)}</p>` : ''}
       ${it.author ? `<p class="byline"${mark(P, 'author')}>por ${esc(it.author)}</p>` : ''}

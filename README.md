@@ -28,7 +28,7 @@ data/*.json  ──>  scripts/build.mjs  ──>  _site/  ──>  GitHub Pages
   validation and the build. Long texts use the small Markdown subset in [`src/markdown.js`](src/markdown.js).
   Entrevistas are the team's longer, journalistic pieces about someone, in the section the site and the admin call
   Backstage (at `/backstage/`; the data, the images and the admin's routes keep `entrevistas`); Artistas is a catalog
-  of short profiles (background, area, main works, social links). Each type's admin list says which goes where.
+  of short profiles (background, areas, main works, social links). Each type's admin list says which goes where.
 - **Images** live in Cloudflare R2 (see [Images in Cloudflare R2](#images-in-cloudflare-r2)), as WebP, under the same
   paths the data uses (`images/<type>/…`). The admin resizes every upload to the largest box it's shown in on
   the site, times 2 for sharp phone screens, before sending it (`IMAGE_SLOTS` in [`src/config.js`](src/config.js)).
@@ -330,6 +330,14 @@ Páginas) and **Admin**.
   Artistas removed the artists' photos.
 - **Agenda, Radar Cultural, Backstage (the interviews), Artistas, Fotos** list, search, filter, create, duplicate (events), edit and remove items.
   The editor shows a live preview of the real page, at desktop or phone width.
+- **Áreas** (artists and interviews): up to 3 each. On the site each area is a tag on the item's page and a filter on
+  the Artistas and Backstage lists, where the item shows under each of its own (the cards carry every one's slug in
+  `data-cats`, which `assets/site.js` filters by). They stay one text in `area`, separated by commas
+  ("Música, Produção cultural"; `commaList()` in [`src/util.js`](src/util.js)), as before, so an outdated admin
+  still reads them. The form marks them as chips: the areas the artists and the interviews use, as the admin has
+  them (published plus drafts), and the item's own. A new one goes in through the "Outra área" box, which suggests
+  the starting list's others (`AREAS` in [`src/schema.js`](src/schema.js)); typing one that's there already
+  ("musica") marks it. An area nobody uses any more leaves the chips by itself, back to the box's suggestions.
 - **The form and the preview point at each other** (`src/admin/spotlight.js`). The field in focus rings its places
   in the preview, with its name, and the preview scrolls there unless one is in sight; in a long text the ring
   follows the paragraph the cursor is in. A field with no place on the page says why instead (empty, or where it

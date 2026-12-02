@@ -2,7 +2,7 @@
 // interview cards, news items… Every function returns an HTML string. `P` is
 // the page context from context.js (links, image URLs, data).
 
-import { esc, fmtShort, fmtHours, WEEKDAYS_SHORT, weekday, parseDate, monthLabel, MONTHS_SHORT, excerpt, stripMarkdown, splitList, waLink, formatPhone, slugify, eventEnd, hash, spotifyPlaylistId } from '../util.js';
+import { esc, fmtShort, fmtHours, WEEKDAYS_SHORT, weekday, parseDate, monthLabel, MONTHS_SHORT, excerpt, stripMarkdown, splitList, commaList, waLink, formatPhone, slugify, eventEnd, hash, spotifyPlaylistId } from '../util.js';
 import { symbols, lockup, wordmark, llama, llamaUse, ring } from './svg.js';
 import { IMAGE_SLOTS, PHOTOS } from '../config.js';
 
@@ -276,7 +276,7 @@ export function row(P, ev, i = 0, { past = false, tag = 'li' } = {}) {
   const imgAttr = ev.image && ev.image.src ? ` data-img="${esc(P.src(ev.image.src))}"` : '';
   const multi = ev.endDate && ev.endDate > ev.date ? ` → ${parseDate(ev.endDate).d}/${parseDate(ev.endDate).m}` : '';
   const line = eventLine(ev);
-  return `<${tag} data-cat="${esc(slugify(ev.category || 'role'))}"${until}><a class="row${past ? ' past' : ''}${album ? ' ph' : ''}" id="ev-${esc(ev.id)}" href="${eventUrl(P, ev)}" data-r style="--d:${(i % 5) * 80}ms" data-v="${v}"${imgAttr}>
+  return `<${tag} data-cats="${esc(cats(ev.category, 'role'))}"${until}><a class="row${past ? ' past' : ''}${album ? ' ph' : ''}" id="ev-${esc(ev.id)}" href="${eventUrl(P, ev)}" data-r style="--d:${(i % 5) * 80}ms" data-v="${v}"${imgAttr}>
   <div class="d"><b>${String(p.d).padStart(2, '0')}</b><span>${MONTHS_SHORT[p.m - 1].toUpperCase()}<br>${WEEKDAYS_SHORT[weekday(ev.date)].toUpperCase()}${multi}</span></div>
   <div class="t"><h3>${esc(ev.title)}</h3>${line ? `<p>${esc(line)}</p>` : ''}</div>
   <div class="v"><span>${esc(eventWhere(ev) || 'Dourados')}</span><span>${esc(eventInfo(ev) || (past ? 'Já rolou' : ''))}</span></div>
@@ -348,7 +348,7 @@ export function card(P, it, { feat = false, tag = 'h3', reveal = false, i = 0, a
   const role = [it.area, it.role && excerpt(it.role, 60)].filter(Boolean).join(' · ');
   const num = artist ? '' : `<span class="num">${esc(interviewNo(P, it))}</span>`;
   const more = artist ? 'Ver perfil' : it.video ? 'Ver o papo' : 'Ler entrevista';
-  return `<a class="card${feat ? ' feat' : ''}" href="${artist ? artistUrl(P, it) : interviewUrl(P, it)}" data-cat="${esc(slugify(it.area || 'papo'))}"${reveal ? ` data-r style="--d:${(i % 3) * 90}ms"` : ''}>
+  return `<a class="card${feat ? ' feat' : ''}" href="${artist ? artistUrl(P, it) : interviewUrl(P, it)}" data-cats="${esc(cats(it.area, 'papo'))}"${reveal ? ` data-r style="--d:${(i % 3) * 90}ms"` : ''}>
   <div class="ph">${photo}${num}</div>
   <div class="body"><span class="role">${esc(role)}</span><${tag}>${esc(it.name || it.title)}</${tag}>${text}<span class="more">${more} <i aria-hidden="true">→</i></span></div>
 </a>`;
@@ -397,7 +397,7 @@ export function pile(P, a, { count = true, eager = false } = {}) {
 
 export function albumCard(P, a) {
   const p = parseDate(a.date);
-  return `<a class="alb" href="${albumUrl(P, a)}" data-cat="${esc(slugify(a.category || 'role'))}">
+  return `<a class="alb" href="${albumUrl(P, a)}" data-cats="${esc(cats(a.category, 'role'))}">
   ${pile(P, a)}
   <div class="alb-t"><div class="d"><b>${String(p.d).padStart(2, '0')}</b><span>${MONTHS_SHORT[p.m - 1].toUpperCase()}<br>${WEEKDAYS_SHORT[weekday(a.date)].toUpperCase()}</span></div><div><h3><span class="uw">${esc(a.title)}</span></h3>${a.venue || a.category ? `<p>${esc([a.venue, a.category].filter(Boolean).join(' · '))}</p>` : ''}</div></div>
 </a>`;
@@ -454,7 +454,7 @@ export function newsImage(P, n, { stamp = '' } = {}) {
 }
 
 export function newsFeature(P, n, { fresh = false, tag = 'h3' } = {}) {
-  return `<a class="nf" href="${newsUrl(P, n)}" data-r data-cat="${esc(slugify(n.kicker || 'cena'))}">
+  return `<a class="nf" href="${newsUrl(P, n)}" data-r data-cats="${esc(cats(n.kicker, 'cena'))}">
   ${newsImage(P, n, { stamp: fresh ? 'Fresqui<br>nho' : '' })}
   <div class="meta">${n.kicker ? `<span class="tag">${esc(n.kicker)}</span>` : ''}<time datetime="${esc(n.date)}">${fmtShort(n.date)}</time></div>
   <${tag}><span class="uw">${esc(n.title)}</span></${tag}>
@@ -463,7 +463,7 @@ export function newsFeature(P, n, { fresh = false, tag = 'h3' } = {}) {
 }
 
 export function newsItem(P, n, i) {
-  return `<a class="ni" href="${newsUrl(P, n)}" data-r style="--d:${(i % 4) * 80}ms" data-cat="${esc(slugify(n.kicker || 'cena'))}"><span class="n">${String(i + 2).padStart(2, '0')}</span><div><div class="meta">${n.kicker ? `<span class="tag">${esc(n.kicker)}</span>` : ''}<time datetime="${esc(n.date)}">${fmtShort(n.date, false)}</time></div><h3>${esc(n.title)}</h3><span class="wave"></span></div><span class="go" aria-hidden="true">→</span></a>`;
+  return `<a class="ni" href="${newsUrl(P, n)}" data-r style="--d:${(i % 4) * 80}ms" data-cats="${esc(cats(n.kicker, 'cena'))}"><span class="n">${String(i + 2).padStart(2, '0')}</span><div><div class="meta">${n.kicker ? `<span class="tag">${esc(n.kicker)}</span>` : ''}<time datetime="${esc(n.date)}">${fmtShort(n.date, false)}</time></div><h3>${esc(n.title)}</h3><span class="wave"></span></div><span class="go" aria-hidden="true">→</span></a>`;
 }
 
 /* ---------- misc ---------- */
@@ -475,13 +475,20 @@ export function chips(items, label) {
   return `<div class="chips" role="group" aria-label="${esc(label)}">${buttons.join('')}</div>`;
 }
 
+// The filters of a list, as [slug, text]: every value its items have, in the order they first
+// show. A value with commas is several (an artist's areas, commaList()), each its own filter.
 export function categoriesOf(list, key) {
   const seen = new Map();
   for (const item of list) {
-    const value = String(item[key] || '').trim();
-    if (value && !seen.has(slugify(value))) seen.set(slugify(value), value);
+    for (const value of commaList(item[key])) if (!seen.has(slugify(value))) seen.set(slugify(value), value);
   }
   return [...seen.entries()];
+}
+
+// What a list's filters know an item by: the slugs of its values ("musica producao-cultural"),
+// or `none` when it has none. site.js shows the item under each one.
+function cats(text, none) {
+  return commaList(text).map((value) => slugify(value)).join(' ') || none;
 }
 
 export function shareBox(P, title, url) {

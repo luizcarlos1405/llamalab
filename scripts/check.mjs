@@ -41,6 +41,7 @@ function sample(field, n = 0) {
     case 'markdown': return 'Primeiro parágrafo do texto.\n\nSegundo parágrafo.';
     case 'image': return { src: `images/conferencia/${field.key}.webp`, alt: 'Uma foto', w: 1200, h: 800, credit: 'Quem fotografou' };
     case 'strings': return ['Primeira', 'Segunda'];
+    case 'areas': return 'Música, Teatro';
     case 'photos': return [1, 2, 3].map((i) => ({ src: `images/fotos/conferencia-${i}.webp`, thumb: `images/fotos/conferencia-${i}-p.webp`, w: 1200, h: 800 }));
     case 'event': return EVENT;
     case 'hidden': return '';

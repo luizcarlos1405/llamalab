@@ -735,7 +735,8 @@
     const firstMonth = $('.months [data-month]');
     if (firstMonth) firstMonth.click();
 
-    /* filters (event types, interview areas) */
+    /* filters (event types, the areas of artists and interviews): an item carries every one of
+       its own in data-cats, and shows under each */
     $$('.chips').forEach((group) => {
       const scope = group.parentElement;
       group.addEventListener('click', (e) => {
@@ -743,12 +744,12 @@
         if (!chip) return;
         const key = chip.dataset.filter;
         $$('[data-filter]', group).forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
-        $$('[data-cat]', scope).forEach((el) => {
+        $$('[data-cats]', scope).forEach((el) => {
           if (el.closest('.past-list')) return;
-          el.hidden = Boolean(key) && el.dataset.cat !== key;
+          el.hidden = Boolean(key) && !el.dataset.cats.split(' ').includes(key);
         });
         $$('.month-block', scope).forEach((block) => {
-          block.hidden = !$$('[data-cat]', block).some((el) => !el.hidden);
+          block.hidden = !$$('[data-cats]', block).some((el) => !el.hidden);
         });
       });
     });

@@ -185,6 +185,19 @@ export function splitList(text) {
     .filter(Boolean);
 }
 
+// A text that holds several values, separated by commas: an artist's or an interview's areas
+// ("Música, Produção cultural", up to 3 since 02/12/2026). The site's filters read every list
+// this way. Each value once, by its slug ("Música" and "musica" are one), in the order written.
+export function commaList(text) {
+  const seen = new Set();
+  return String(text || '').split(',').map((s) => s.trim()).filter((s) => {
+    const key = slugify(s);
+    if (!s || seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
 /* ---------- links ---------- */
 
 export function waLink(phone, message = '') {

@@ -234,6 +234,10 @@ input:focus,textarea:focus{outline:0;border-color:var(--k);box-shadow:0 0 0 4px 
 .rep-card{display:flex;flex-direction:column;gap:14px;border-radius:20px;border:1.5px solid var(--lineK);padding:16px}
 .rep-head{display:flex;justify-content:space-between;align-items:center}
 .rep-head b{font:400 18px/1 var(--disp);text-transform:uppercase}
+/* an artist's or an interview's areas: chips to mark, and the box for a new one */
+.f-areas .chips{margin:6px 0 12px}
+.area-add{display:flex;gap:8px;align-items:center}
+.area-add input{max-width:280px}
 
 /* markdown */
 .md{border:1.5px solid var(--lineK);border-radius:18px;overflow:hidden;background:var(--w)}

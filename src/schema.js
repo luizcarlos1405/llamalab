@@ -17,6 +17,10 @@
 // agenda event's id) and `hidden` (a text the form doesn't show; the album's cover, which the
 // photos field picks).
 //
+// And `areas`, an artist's or an interview's: a text with several, separated by commas
+// ("Música, Produção cultural"), at most `max` of them, each at most `maxLength` letters. The
+// admin shows them as chips to mark (src/admin/fields.js).
+//
 // A field's `offPage` is for the admin's live preview, where the field in focus lights up its
 // places on the page (src/admin/spotlight.js): when it has none there, the note says where it
 // shows instead. On a group, it covers the group's fields.
@@ -28,12 +32,19 @@
 // ![texto alternativo](images/noticias/foo.webp "legenda"). The admin edits them visually
 // (src/admin/richtext.js); `short: true` leaves out subtitles and images (an event's description).
 
-import { SPOTIFY_PLAYLIST } from './util.js';
+import { SPOTIFY_PLAYLIST, commaList } from './util.js';
 import { PHOTOS } from './config.js';
 
 const EVENT_TYPES = ['Show', 'Festa', 'Festival', 'Teatro', 'Sarau', 'Exposição', 'Feira', 'Oficina', 'Cinema', 'Dança', 'Circo', 'Literatura', 'Encontro'];
 const NEWS_KICKERS = ['Cena', 'Editais', 'Festivais', 'Formação', 'Música', 'Teatro', 'Artes visuais', 'Literatura', 'Cinema', 'Políticas culturais'];
 const AREAS = ['Música', 'Teatro', 'Artes visuais', 'Artes cênicas', 'Circo', 'Cinema', 'Dança', 'Literatura', 'Rap', 'Produção cultural', 'Fotografia'];
+// An artist's or an interview's areas, up to 3 (02/12/2026), in the text field they always had:
+// on the site each is a tag and a filter. The admin's chips are the areas in use, by the
+// artists and the interviews together; AREAS, the starting list, are the box's suggestions.
+const AREA_FIELD = {
+  key: 'area', label: 'Áreas', type: 'areas', suggestions: AREAS, max: 3, maxLength: 24,
+  hint: 'Toque para marcar ou desmarcar, até 3. Uma área nova entra pela caixa. Quando ninguém mais estiver numa área, ela sai da lista sozinha.',
+};
 
 export const COLLECTIONS = {
   agenda: {
@@ -112,7 +123,7 @@ export const COLLECTIONS = {
       { key: 'title', label: 'Título', type: 'text', required: true, maxLength: 120, placeholder: 'Raique Moura, o menino que nunca parou de inventar mundos' },
       { key: 'name', label: 'Quem', type: 'text', required: true, maxLength: 60, hint: 'Pessoa, banda ou coletivo.' },
       { key: 'role', label: 'O que faz', type: 'text', maxLength: 160, placeholder: 'Cantora e compositora' },
-      { key: 'area', label: 'Área', type: 'text', suggestions: AREAS, maxLength: 24 },
+      AREA_FIELD,
       // the pages show no date (the Radar keeps its own), but it orders and numbers the interviews
       {
         key: 'date', label: 'Data', type: 'date', required: true, default: 'today',
@@ -162,7 +173,7 @@ export const COLLECTIONS = {
     fields: [
       { key: 'name', label: 'Nome', type: 'text', required: true, maxLength: 60, hint: 'Pessoa, banda ou coletivo.' },
       { key: 'role', label: 'O que faz', type: 'text', maxLength: 160, placeholder: 'Cantora e compositora' },
-      { key: 'area', label: 'Área', type: 'text', suggestions: AREAS, maxLength: 24 },
+      AREA_FIELD,
       { key: 'date', label: 'Data', type: 'date', required: true, default: 'today', hint: 'Quando o perfil entrou no site. Os mais recentes aparecem na capa.', offPage: 'não aparece no perfil. Os perfis mais recentes aparecem na capa.' },
       { key: 'photo', label: 'Retrato', type: 'image', slot: 'retrato' },
       { key: 'summary', label: 'Resumo', type: 'textarea', maxLength: 300, hint: 'Aparece nos cards e nas prévias de link.', offPage: 'aparece nos cards e nas prévias de link. Nesta página, só quando é diferente do começo do texto.' },
@@ -498,6 +509,11 @@ export function validate(fields, value, path = '') {
     if (field.type === 'url' && !/^https?:\/\/\S+$/i.test(v)) problems.push({ path: p, field, message: `${field.label}: use um endereço completo, começando com https://` });
     else if (field.pattern && !field.pattern.test(String(v).trim())) problems.push({ path: p, field, message: `${field.label}: ${field.patternMessage || 'formato inválido.'}` });
     if ((field.type === 'repeater' || field.type === 'photos') && field.max && v.length > field.max) problems.push({ path: p, field, message: `${field.label}: no máximo ${field.max}.` });
+    if (field.type === 'areas') {
+      const list = commaList(v);
+      if (field.max && list.length > field.max) problems.push({ path: p, field, message: `${field.label}: no máximo ${field.max}.` });
+      if (field.maxLength && list.some((a) => a.length > field.maxLength)) problems.push({ path: p, field, message: `${field.label}: cada uma com no máximo ${field.maxLength} caracteres.` });
+    }
     if (field.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) problems.push({ path: p, field, message: `${field.label}: e-mail inválido.` });
     if (field.type === 'strings' && field.maxLength) {
       v.forEach((s, i) => {
