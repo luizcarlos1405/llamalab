@@ -285,6 +285,29 @@
     "author": ""
   },
   {
+    "id": "igor-alem",
+    "name": "Igor Além",
+    "role": "",
+    "area": "Música",
+    "date": "2026-12-02",
+    "photo": {
+      "src": "images/artistas/igor-alem-scko.webp",
+      "alt": "Retrato de Igor Além",
+      "w": 960,
+      "h": 1200
+    },
+    "summary": "",
+    "body": "Músico há mais de 10 anos. Em Dourados, fundou em meados de 2017\njunto do Mc Milliano a banda Overdaines e, de lá para cá, vem executando vários\ntrabalhos, como músicas lançadas, vídeos autoproduzidos, além de apresentações ao vivo em diversas cidades do estado de Mato Grosso do Sul.\nIgor além também é educador musical. Ministra aulas de guitarra e violão, além de\natuar na musicalização de crianças e adolescentes autistas, em instituições voltadas\npara este público.",
+    "video": "",
+    "links": [
+      {
+        "label": "Instagram",
+        "url": "https://www.instagram.com/igor_alem/"
+      }
+    ],
+    "author": ""
+  },
+  {
     "id": "joao-camaleao",
     "name": "João Camaleão",
     "role": "Cantor, Compositor e Educador Vocal",
