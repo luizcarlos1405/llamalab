@@ -104,7 +104,7 @@ h2{font:400 clamp(26px,2.4vw,34px)/1 var(--disp);text-transform:uppercase}
 .card{border-radius:28px;background:var(--p);padding:26px 28px}
 .card.dark{background:var(--k);color:var(--w)}
 .card h2{margin-bottom:10px}
-.card h2 .count{display:inline-grid;place-items:center;min-width:36px;height:36px;padding:0 8px;margin-left:6px;border-radius:999px;background:var(--r);font:600 16px/1 var(--sans);vertical-align:.15em}
+.card h2 .count{display:inline-grid;place-items:center;min-width:36px;height:36px;padding:0 8px;margin-left:6px;border-radius:999px;background:var(--r);color:var(--w);font:600 16px/1 var(--sans);vertical-align:.15em}
 .card .muted{font-size:15px}
 .pending .muted{color:#aaa}
 .changes{list-style:none;margin:22px 0 14px;border-top:1px solid var(--line)}
