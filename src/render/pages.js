@@ -4,6 +4,7 @@
 import { esc, excerpt, stripMarkdown, fmtShort, fmtLong, fmtWeekdayLong, fmtTime, fmtHours, eventStop, weekday, WEEKDAYS, parseDate, monthLabel, isUpcoming, splitList, commaList, youtubeId, addDays, capitalize, waLink, slugify, MONTHS } from '../util.js';
 import { renderMarkdown } from '../markdown.js';
 import { SITE } from '../config.js';
+import { COLLECTIONS } from '../schema.js';
 import { layout } from './layout.js';
 import {
   split, ribbons, stage, pageHero, breadcrumbs, img, row, posterFollower, calendar, calendarList, eventUrl, eventLine, card, interviewUrl, interviewNo,
@@ -111,8 +112,9 @@ function agendaPanel(P) {
 </section>`;
 }
 
-// Backstage: the interviews only, up to 8 (the artists have their own page): the featured one
-// first, the white card, then the newest. At the end of the track, the way into the list.
+// Backstage: the interviews only, up to 8 (the artists have their own page): the newest
+// featured one first, the white card, then the newest. At the end of the track, the way into
+// the list.
 const BACKSTAGE_MOST = 8;
 function backstagePanel(P) {
   if (!P.interviews.length) return '';
@@ -526,22 +528,41 @@ export function newsPage(P, n) {
 
 /* ================= BACKSTAGE (the interviews, at /backstage/) ================= */
 
-export function interviewsPage(P) {
-  const feat = P.interviews.find((it) => it.featured) || P.interviews[0];
-  const rest = P.interviews.filter((it) => it !== feat);
-  const featHtml = feat ? `<div class="phero-grid" style="margin-bottom:clamp(60px,7vw,100px)">
+// The interviews the Backstage page opens with, one under the other (02/12/2026): the ones
+// marked as Destaque in the admin, up to the field's max (3), newest first; with none marked,
+// the newest. The newest marked also opens the home page's strip (backstagePanel()).
+const FEATURED_MOST = COLLECTIONS.entrevistas.fields.find((f) => f.key === 'featured').max;
+function featuredInterviews(P) {
+  const marked = P.interviews.filter((it) => it.featured);
+  return marked.length ? marked.slice(0, FEATURED_MOST) : P.interviews.slice(0, 1);
+}
+
+// One of them: its number and areas, the quote and who said it (or the title), the summary,
+// the way in and the photo, which `flip` puts on the left.
+function featuredBlock(P, it, flip) {
+  const url = interviewUrl(P, it);
+  return `<div class="phero-grid bs-feat${flip ? ' flip' : ''}">
     <div>
-      <p class="eyebrow">${esc([interviewNo(P, feat), feat.area].filter(Boolean).join(' · '))} · Em destaque</p>
-      ${feat.quote ? `<p class="quote-big" data-r style="margin-top:18px">“${quoteHtml(feat.quote, feat.highlight)}”</p><p class="byline" style="color:#6b6b6b">${esc(feat.name)} — ${esc(feat.title)}</p>` : `<h2 class="h2 s" data-r>${esc(feat.title)}</h2>`}
-      ${feat.summary ? `<p class="lead" style="margin-top:22px;max-width:620px">${esc(excerpt(feat.summary, 260))}</p>` : ''}
-      <div class="btns" style="margin-top:28px"><a class="btn btn-k" href="${interviewUrl(P, feat)}">Ler a entrevista <span class="arr">→</span></a></div>
+      <p class="eyebrow">${esc([interviewNo(P, it), it.area].filter(Boolean).join(' · '))} · Em destaque</p>
+      ${it.quote ? `<p class="quote-big" data-r style="margin-top:18px">“${quoteHtml(it.quote, it.highlight)}”</p><p class="byline" style="color:#6b6b6b">${esc(it.name)} — ${esc(it.title)}</p>` : `<h2 class="h2 s" data-r>${esc(it.title)}</h2>`}
+      ${it.summary ? `<p class="lead" style="margin-top:22px;max-width:620px">${esc(excerpt(it.summary, 260))}</p>` : ''}
+      <div class="btns" style="margin-top:28px"><a class="btn btn-k" href="${url}">Ler a entrevista <span class="arr">→</span></a></div>
     </div>
-    <a href="${interviewUrl(P, feat)}" class="media-glow" aria-label="${esc(`${interviewNo(P, feat)} · ${feat.title}`)}"><div class="media cover">${feat.photo ? img(P, feat.photo) : ''}<span class="num">${esc(interviewNo(P, feat))}</span></div></a>
-  </div>` : `<div class="empty"><p class="h3">Nenhuma entrevista por enquanto.</p><a class="btn btn-k" href="${esc(rolêLink(P, 'interview'))}" target="_blank" rel="noopener">Quero dar entrevista <span class="arr">→</span></a></div>`;
+    <a href="${url}" class="media-glow" aria-label="${esc(`${interviewNo(P, it)} · ${it.title}`)}"><div class="media cover">${it.photo ? img(P, it.photo) : ''}<span class="num">${esc(interviewNo(P, it))}</span></div></a>
+  </div>`;
+}
+
+export function interviewsPage(P) {
+  const feats = featuredInterviews(P);
+  const rest = P.interviews.filter((it) => !feats.includes(it));
+  const featHtml = feats.length
+    ? `<div class="bs-feats">${feats.map((it, i) => featuredBlock(P, it, i % 2 === 1)).join('')}</div>`
+    : `<div class="empty"><p class="h3">Nenhuma entrevista por enquanto.</p><a class="btn btn-k" href="${esc(rolêLink(P, 'interview'))}" target="_blank" rel="noopener">Quero dar entrevista <span class="arr">→</span></a></div>`;
+  // the others, and a count of the whole Backstage, the featured ones included
   const main = `${pageHero(P, { crumbs: [['Backstage']], title: 'Backstage', titleClass: 'outline', lead: leadOf(P, 'pagina-backstage'), f: { lead: 'lead' } })}
 <section class="panel light sec"><div class="wrap">
   ${featHtml}
-  ${rest.length ? `<div class="more-head"><h2 class="h2 xs">Já passou por aqui <span style="color:#888">· ${rest.length + 1}</span></h2></div>${areaChips(rest)}<div class="cards">${rest.map((it, i) => card(P, it, { reveal: true, i })).join('')}</div>` : ''}
+  ${rest.length ? `<div class="more-head"><h2 class="h2 xs">Já passou por aqui <span style="color:#888">· ${P.interviews.length}</span></h2></div>${areaChips(rest)}<div class="cards">${rest.map((it, i) => card(P, it, { reveal: true, i })).join('')}</div>` : ''}
 </div></section>`;
   return layout(P, { title: 'Backstage', description: 'Backstage da LLama Lab: entrevistas com artistas, bandas e produtores da cena cultural de Dourados.', current: 'entrevistas', main, edit: 'pagina-backstage' });
 }

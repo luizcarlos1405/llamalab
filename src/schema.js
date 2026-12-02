@@ -21,6 +21,10 @@
 // ("Música, Produção cultural"), at most `max` of them, each at most `maxLength` letters. The
 // admin shows them as chips to mark (src/admin/fields.js).
 //
+// A boolean with `max` (the interviews' Destaque) is on in at most that many items of its
+// collection: turning it on in one more turns it off in the oldest of the others, and the
+// admin's form says so first (src/admin/app.js).
+//
 // A field's `offPage` is for the admin's live preview, where the field in focus lights up its
 // places on the page (src/admin/spotlight.js): when it has none there, the note says where it
 // shows instead. On a group, it covers the group's fields.
@@ -151,7 +155,13 @@ export const COLLECTIONS = {
         ],
       },
       { key: 'author', label: 'Autoria', type: 'text', maxLength: 60 },
-      { key: 'featured', label: 'Destaque da capa', type: 'boolean', hint: 'A entrevista destacada mais recente abre o Backstage, na capa.', offPage: 'a entrevista marcada mais recente abre o Backstage, na capa.' },
+      // up to 3 open the Backstage page, one under the other (02/12/2026); the newest also opens
+      // the home page's strip
+      {
+        key: 'featured', label: 'Destaque', type: 'boolean', max: 3,
+        hint: 'Até 3 marcadas abrem a página Backstage, a mais nova primeiro. A mais nova também abre o Backstage na capa.',
+        offPage: 'até 3 marcadas abrem a página Backstage, e a mais nova, o Backstage na capa.',
+      },
     ],
   },
   // The catalog of local artists (24/11/2026): one short profile each. The team's longer,

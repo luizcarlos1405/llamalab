@@ -1021,6 +1021,42 @@ function editorShell({ back, backLabel, title, badges = [], actions = [], form, 
   return { el, setState: (text, cls = '') => { state.textContent = text; state.className = `ed-state ${cls}`; } };
 }
 
+// A switch on in at most `max` items (the interviews' Destaque, 3: the Backstage page shows
+// them, 02/12/2026). Turning it on while that many others have it, as the admin has them
+// (what's published plus the drafts), takes it from the oldest of them in the list's order,
+// never from this one; saving does that too, so both changes wait in "Para publicar". An item
+// that already had it when the form opened leaves the others as they are. The ones that lose
+// it: one, unless drafts from an older admin marked more.
+const featuredMax = (type) => (COLLECTIONS[type].fields.find((f) => f.key === 'featured' && f.type === 'boolean') || {}).max;
+function featuredLeaving(type, existing, model) {
+  const max = featuredMax(type);
+  if (!max || !model.featured || (existing && existing.featured)) return [];
+  const others = store.state.working[type].filter((it) => it.featured && (!existing || it.id !== existing.id));
+  return others.sort(COLLECTIONS[type].sort).slice(max - 1);
+}
+
+// The note under the switch, while it's on and takes it from another: which one, and why.
+// Drawn again on every change to the form.
+function featuredNote(type, existing, model, formEl) {
+  const max = featuredMax(type);
+  const field = max && formEl.querySelector('.field[data-path="featured"]');
+  if (!field) return () => {};
+  const note = h('p', { class: 'fd-note', role: 'status' });
+  return () => {
+    const leaving = featuredLeaving(type, existing, model);
+    if (!leaving.length) {
+      note.remove();
+      return;
+    }
+    // the others marked: those that stay, and those that leave
+    const marked = max - 1 + leaving.length;
+    const many = leaving.length > 1;
+    const names = new Intl.ListFormat('pt-BR').format(leaving.map((it) => `“${store.titleOf(type, it)}”`));
+    note.textContent = `Já são ${marked} em destaque. Ao salvar, ${names} ${many ? 'saem' : 'sai'} do destaque, por ${many ? 'serem as mais antigas' : 'ser a mais antiga'} delas.`;
+    if (!note.isConnected) field.append(note);
+  };
+}
+
 function itemEditor(type, id, query) {
   setTab(type);
   const t = COLLECTIONS[type];
@@ -1067,6 +1103,7 @@ function itemEditor(type, id, query) {
   };
   const pv = previewPane({ getData: previewData, getRoute: () => `${type}/${previewId}` });
   let shell;
+  let drawFeatured = () => {};
   const dirty = () => JSON.stringify(normalize(t.fields, model)) !== original;
   const ctx = {
     model,
@@ -1075,6 +1112,7 @@ function itemEditor(type, id, query) {
     altHint: (field) => (field.slot === 'retrato' && model.name ? `Retrato de ${model.name}` : field.slot === 'flyer' && model.title ? `Flyer de ${model.title}` : ''),
     changed: () => {
       pv.update();
+      drawFeatured();
       const d = dirty();
       shell.setState(d ? 'Alterações não salvas' : existing && store.itemStatus(type, existing.id) ? 'Rascunho salvo, falta publicar' : '', d ? 'dirty' : '');
       try {
@@ -1085,6 +1123,8 @@ function itemEditor(type, id, query) {
   };
   const form = buildForm(t.fields, ctx);
   followFields(form.el, pv, model, t.fields);
+  drawFeatured = featuredNote(type, existing, model, form.el);
+  drawFeatured();
   const status = existing ? store.itemStatus(type, existing.id) : 'add';
   const published = existing && store.findBase(type, existing.id);
   const save = async () => {
@@ -1100,7 +1140,10 @@ function itemEditor(type, id, query) {
       toast('Confira os campos marcados em vermelho.', 'error');
       return;
     }
+    // the one the note named loses its Destaque, counted before this one is in
+    const leaving = featuredLeaving(type, existing, item);
     const savedId = store.saveItem(type, item, existing ? existing.id : null);
+    for (const other of leaving) store.saveItem(type, { ...other, featured: false }, other.id);
     await store.pruneStaged();
     try { localStorage.removeItem(formKey(routeKey)); } catch { /* ignore */ }
     app.guard = null;

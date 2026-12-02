@@ -222,6 +222,8 @@ input:focus,textarea:focus{outline:0;border-color:var(--k);box-shadow:0 0 0 4px 
 .switch input:checked+.track::after{transform:translateX(20px)}
 .switch input:focus-visible+.track{outline:3px solid var(--r);outline-offset:2px}
 .switch .lbl{text-transform:none;letter-spacing:0;font-size:15px;color:var(--k)}
+/* under a switch on in at most a few items (the interviews' Destaque): which one leaves */
+.fd-note{margin-top:12px;padding:12px 16px;border-radius:14px;background:#fff1cc;color:#5c4100;font-size:14px;line-height:1.45}
 .list{display:flex;flex-direction:column;gap:8px}
 .list-row{display:flex;gap:8px;align-items:center}
 .row-tools{display:flex;gap:4px;flex:0 0 auto}

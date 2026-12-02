@@ -333,6 +333,10 @@ main{position:relative;z-index:2}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .cards .card{width:auto;height:auto;min-height:520px}
 .cards .card .ph{flex:0 0 auto;aspect-ratio:4/4.2}
+/* the Backstage page's featured interviews, one under the other, the photo changing sides */
+.bs-feats{display:flex;flex-direction:column;gap:clamp(70px,8vw,120px);margin-bottom:clamp(60px,7vw,100px)}
+.bs-feat.flip{grid-template-columns:1fr 1.2fr}
+.bs-feat.flip>:first-child{order:2}
 
 /* NEWS */
 .news-head-r{display:flex;align-items:center;gap:24px}
@@ -950,6 +954,9 @@ a:hover .pile .p3,a:focus-visible .pile .p3{transform:rotate(10deg) translate(11
   .fgrid{grid-template-columns:1fr 1fr}
   .fgrid>div:first-child{grid-column:1/-1}
   .phero-grid{grid-template-columns:1fr}
+  /* the featured interviews in one column, each with its text first */
+  .bs-feat.flip{grid-template-columns:1fr}
+  .bs-feat.flip>:first-child{order:0}
   .ficha>div{grid-template-columns:1fr;gap:4px}
   .services{grid-template-columns:1fr}
   /* the Contrate cards on the home page: a row to swipe, like the Backstage */

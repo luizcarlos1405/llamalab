@@ -61,7 +61,7 @@ or taller, and on phones, the stage is as it always was.
 
 ## The home page's Backstage strip
 
-The interviews, up to 8: the featured one first, the white card, then the newest (`backstagePanel()` in
+The interviews, up to 8: the newest featured one first, the white card, then the newest (`backstagePanel()` in
 [`src/render/pages.js`](src/render/pages.js)). On computers the strip pins while its track runs sideways with the
 scroll: once it pins, the track waits a quarter of a screen, runs 3.8 px for each px scrolled, however many cards
 there are, and waits again at the end. So the section is as tall as that takes, the screen, the two waits and the
@@ -354,6 +354,13 @@ Páginas) and **Admin**.
   them (published plus drafts), and the item's own. A new one goes in through the "Outra área" box, which suggests
   the starting list's others (`AREAS` in [`src/schema.js`](src/schema.js)); typing one that's there already
   ("musica") marks it. An area nobody uses any more leaves the chips by itself, back to the box's suggestions.
+- **Destaque** (interviews): up to 3 marked open the Backstage page, one under the other, newest first, the photo
+  changing sides (`interviewsPage()` in [`src/render/pages.js`](src/render/pages.js)); with none marked, the newest.
+  The newest marked also opens the home page's strip. "Já passou por aqui" lists the others, and counts every
+  interview. Turning the switch on while 3 others are marked names, under it, the one that leaves: the oldest of
+  them in the list's order, never this one. Saving takes it out too, so both changes wait in the Painel, each with
+  its own Desfazer. It counts what the admin has, published plus drafts (`max` on the field in the schema,
+  `featuredLeaving()` in `src/admin/app.js`).
 - **The form and the preview point at each other** (`src/admin/spotlight.js`). The field in focus rings its places
   in the preview, with its name, and the preview scrolls there unless one is in sight; in a long text the ring
   follows the paragraph the cursor is in. A field with no place on the page says why instead (empty, or where it
