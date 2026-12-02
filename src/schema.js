@@ -174,7 +174,7 @@ export const COLLECTIONS = {
       { key: 'name', label: 'Nome', type: 'text', required: true, maxLength: 60, hint: 'Pessoa, banda ou coletivo.' },
       { key: 'role', label: 'O que faz', type: 'text', maxLength: 160, placeholder: 'Cantora e compositora' },
       AREA_FIELD,
-      { key: 'date', label: 'Data', type: 'date', required: true, default: 'today', hint: 'Quando o perfil entrou no site. Os mais recentes aparecem na capa.', offPage: 'não aparece no perfil. Os perfis mais recentes aparecem na capa.' },
+      { key: 'date', label: 'Data', type: 'date', required: true, default: 'today', hint: 'Quando o perfil entrou no site. Não aparece no site: fica só de registro.', offPage: 'não aparece no site: fica só de registro de quando o perfil entrou.' },
       { key: 'photo', label: 'Retrato', type: 'image', slot: 'retrato' },
       { key: 'summary', label: 'Resumo', type: 'textarea', maxLength: 300, hint: 'Aparece nos cards e nas prévias de link.', offPage: 'aparece nos cards e nas prévias de link. Nesta página, só quando é diferente do começo do texto.' },
       { key: 'body', label: 'Perfil', type: 'markdown', hint: 'Formação, área de atuação, principais trabalhos.' },

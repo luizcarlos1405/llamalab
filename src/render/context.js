@@ -14,9 +14,8 @@ export function createContext(data, opts) {
   const past = events.filter((ev) => !isUpcoming(ev, today)).reverse();
   const news = [...(data.noticias || [])].sort(COLLECTIONS.noticias.sort);
   const interviews = [...(data.entrevistas || [])].sort(COLLECTIONS.entrevistas.sort);
-  // the catalog in its order (alphabetical); the newest profiles first, for the home page
+  // the catalog in its order (alphabetical)
   const artists = [...(data.artistas || [])].sort(COLLECTIONS.artistas.sort);
-  const artistsNew = [...artists].sort((a, b) => String(b.date).localeCompare(String(a.date)) || COLLECTIONS.artistas.sort(a, b));
   // the albums, newest first, each with photos; and which event each one covers
   const albums = [...(data.fotos || [])].filter((a) => (a.photos || []).length).sort(COLLECTIONS.fotos.sort);
   const albumOf = new Map(albums.filter((a) => a.event).map((a) => [a.event, a]));
@@ -33,7 +32,6 @@ export function createContext(data, opts) {
     interviews,
     ivNumber,
     artists,
-    artistsNew,
     albums,
     albumOf,
     siteUrl: String(opts.siteUrl || '').replace(/\/+$/, ''),

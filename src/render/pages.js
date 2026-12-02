@@ -109,28 +109,24 @@ function agendaPanel(P) {
 </section>`;
 }
 
-// Backstage: the interviews (the featured one first), then the newest artists, and at the end
-// of the track a way into each list.
+// Backstage: the interviews only, up to 8 (the artists have their own page): the featured one
+// first, the white card, then the newest. At the end of the track, the way into the list.
+const BACKSTAGE_MOST = 8;
 function backstagePanel(P) {
-  if (!P.interviews.length && !P.artists.length) return '';
+  if (!P.interviews.length) return '';
   const feat = P.interviews.find((it) => it.featured) || P.interviews[0];
-  const others = P.interviews.filter((it) => it !== feat).slice(0, 4);
-  const artists = P.artistsNew.slice(0, 5);
-  const lists = [
-    P.interviews.length && ['Entrevistas', 'Todas as entrevistas', 'backstage/'],
-    P.artists.length && ['Artistas', 'Todos os artistas', 'artistas/'],
-  ].filter(Boolean);
+  const others = P.interviews.filter((it) => it !== feat).slice(0, BACKSTAGE_MOST - 1);
+  const all = P.href('backstage/');
   return `<section class="panel dark backstage" id="backstage">
   <div class="pin">
     <div class="bs-head">
       <div><h2 class="h2 outline" data-split>${split('Backstage')}</h2></div>
-      <div class="bs-side" data-r><p class="bs-sub"${mark(P, 'backstage.text')}>${esc((P.site.backstage || {}).text || BACKSTAGE_TEXT)}</p><p class="bs-links">${lists.map(([name, , href]) => `<a class="link" href="${P.href(href)}">${name} →</a>`).join('')}</p></div>
+      <div class="bs-side" data-r><p class="bs-sub"${mark(P, 'backstage.text')}>${esc((P.site.backstage || {}).text || BACKSTAGE_TEXT)}</p><p class="bs-links"><a class="link" href="${all}">Todas as entrevistas →</a></p></div>
     </div>
     <div class="track" id="track">
-      ${feat ? card(P, feat, { feat: true }) : ''}
+      ${card(P, feat, { feat: true })}
       ${others.map((it) => card(P, it)).join('\n      ')}
-      ${artists.map((it) => card(P, it, { artist: true })).join('\n      ')}
-      <div class="card ends">${lists.map(([, label, href]) => `<a href="${P.href(href)}"><h3>${label}</h3><span class="big" aria-hidden="true">→</span></a>`).join('')}</div>
+      <div class="card ends"><a href="${all}"><h3>Todas as entrevistas</h3><span class="big" aria-hidden="true">→</span></a></div>
     </div>
     <div class="bar"><i id="bar"></i></div>
   </div>
