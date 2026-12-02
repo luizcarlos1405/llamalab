@@ -521,7 +521,9 @@ input:focus,textarea:focus{outline:0;border-color:var(--k);box-shadow:0 0 0 4px 
   .p-period{order:1}.p-line{order:2}.p-out{order:3}.p-events{order:4}.p-caption{order:5}
   .post-slides{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   .top{flex-wrap:wrap;border-radius:26px;padding:10px 10px 10px 16px}
-  .tabs{order:3;width:100%;overflow-x:auto}
+  /* it scrolls sideways, without a scrollbar, also on a computer */
+  .tabs{order:3;width:100%;overflow-x:auto;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
   .tabs a{white-space:nowrap}
 }
 @media (max-width:640px){
