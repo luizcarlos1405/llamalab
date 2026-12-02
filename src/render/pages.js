@@ -502,7 +502,7 @@ export function interviewsPage(P) {
   const main = `${pageHero(P, { crumbs: [['Backstage']], title: 'Backstage', titleClass: 'outline', lead: 'Papo reto com quem faz a cultura de Dourados acontecer: música, rap, teatro, circo, artes visuais e o que mais vier.' })}
 <section class="panel light sec"><div class="wrap">
   ${featHtml}
-  ${rest.length ? `<div class="more-head"><h2 class="h2 xs">Arquivo <span style="color:#888">· ${rest.length + 1}</span></h2></div>${chips(categoriesOf(rest, 'area'), 'Filtrar por área')}<div class="cards">${rest.map((it, i) => card(P, it, { reveal: true, i })).join('')}</div>` : ''}
+  ${rest.length ? `<div class="more-head"><h2 class="h2 xs">Já passou por aqui <span style="color:#888">· ${rest.length + 1}</span></h2></div>${chips(categoriesOf(rest, 'area'), 'Filtrar por área')}<div class="cards">${rest.map((it, i) => card(P, it, { reveal: true, i })).join('')}</div>` : ''}
 </div></section>`;
   return layout(P, { title: 'Backstage', description: 'Backstage da LLama Lab: entrevistas com artistas, bandas e produtores da cena cultural de Dourados.', current: 'entrevistas', main, edit: 'entrevistas' });
 }
