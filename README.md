@@ -187,7 +187,9 @@ save the photos and post them on Instagram. Albums stay on the site for good, li
   - `PHOTOS.mark` in [`src/config.js`](src/config.js) puts a small LLama Lab mark and the photographer's credit in
     a corner of the saved JPEG. Off for now; the files in the bucket never change either way.
 - **On the event's page:** "Ver as 40 fotos" leads its buttons, and a strip of the first photos sits before "Mais
-  rolês". In the agenda's "Já rolou", an event with an album shows its photo count, in red.
+  rolês", its last tile counting the rest ("+35"). Smaller screens show fewer photos, and the count follows: the page
+  comes with a computer's, and `site.js` counts it again from the photos in sight (`countStrips()`). In the agenda's
+  "Já rolou", an event with an album shows its photo count, in red.
 - **Sizes:** each photo is saved 1080 px wide at most (what Instagram shows; a 2:3 portrait goes to 1620 px tall),
   about 100 to 300 KB as WebP, plus a small copy (440 px tall) for the rows: about 6 to 15 MB an album.
 - **In the admin:** the Fotos tab. Picking the event from the agenda fills in the album's name, date, place and type.

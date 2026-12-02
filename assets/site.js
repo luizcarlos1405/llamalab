@@ -466,6 +466,19 @@
   const viewerOpen = () => Boolean(vw.el && !vw.el.hidden);
   const escHtml = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
+  /* "+35", the album's photos a strip leaves out (an event's page): smaller screens show fewer of
+     them (site.css), so it's counted here from the ones in sight, and again when the window
+     changes size. The page comes with the count for a computer's screen. */
+  function countStrips() {
+    $$('.strip[data-photos]').forEach((strip) => {
+      const b = $('.more b', strip);
+      if (!b) return;
+      const seen = $$(':scope > a:not(.more)', strip).filter((a) => a.getClientRects().length).length;
+      const text = `+${Number(strip.dataset.photos) - seen}`;
+      if (b.textContent !== text) b.textContent = text;
+    });
+  }
+
   // The album on the page: its photos open the viewer; "Baixar todas" makes a .zip of them as
   // JPEGs, on computers.
   function setupAlbum() {
@@ -572,6 +585,7 @@
     // a page swapped in (the radio's): the viewer belonged to the old one
     if (viewerOpen()) closeViewer({ fromHistory: true });
     setupAlbum();
+    countStrips();
 
     /* events that already ended (the daily rebuild also moves them) */
     $$('[data-until]').forEach((el) => {
@@ -1051,6 +1065,7 @@
   };
   addEventListener('scroll', wake, { passive: true });
   addEventListener('resize', wake);
+  addEventListener('resize', countStrips);
   d.addEventListener('pointermove', wake, { passive: true });
   wake();
 

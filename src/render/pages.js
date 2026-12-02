@@ -323,13 +323,15 @@ export function eventPage(P, ev) {
   });
 }
 
-// The event's album on its page: its first photos, and the rest behind a "+35".
+// The event's album on its page: its first photos, and the rest behind a "+35". Smaller screens
+// show fewer of them (site.css), and site.js counts the "+35" again from the ones in sight
+// (data-photos: all the album's).
 function eventPhotos(P, a) {
   const shown = a.photos.slice(0, 5);
   const more = a.photos.length - shown.length;
   const ig = instagramOf(a.instagram);
   return `<div class="ev-photos" data-r><div class="more-head"><h2 class="h2 xs">Fotos do rolê</h2><a class="link" href="${albumUrl(P, a)}">Ver as ${esc(photoCount(a))} →</a></div>
-  <div class="strip">${shown.map((p, i) => `<a href="${albumUrl(P, a)}#foto-${i + 1}" aria-label="Foto ${i + 1} de ${a.photos.length}"><img src="${esc(P.src(p.thumb))}" alt="" width="${p.w}" height="${p.h}" loading="lazy" decoding="async"></a>`).join('')}${more > 0 ? `<a class="more" href="${albumUrl(P, a)}"><b>+${more}</b><span>${a.photographer ? `Fotos: ${esc(a.photographer)}` : ig ? `@${esc(ig.handle)}` : 'Ver todas'}</span><i aria-hidden="true">→</i></a>` : ''}</div></div>`;
+  <div class="strip" data-photos="${a.photos.length}">${shown.map((p, i) => `<a href="${albumUrl(P, a)}#foto-${i + 1}" aria-label="Foto ${i + 1} de ${a.photos.length}"><img src="${esc(P.src(p.thumb))}" alt="" width="${p.w}" height="${p.h}" loading="lazy" decoding="async"></a>`).join('')}${more > 0 ? `<a class="more" href="${albumUrl(P, a)}"><b>+${more}</b><span>${a.photographer ? `Fotos: ${esc(a.photographer)}` : ig ? `@${esc(ig.handle)}` : 'Ver todas'}</span><i aria-hidden="true">→</i></a>` : ''}</div></div>`;
 }
 
 /* ================= FOTOS (event coverage, at /fotos/) ================= */
