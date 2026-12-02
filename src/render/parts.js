@@ -28,11 +28,12 @@ export function mark(P, ...paths) {
   return P.preview ? ` data-f="${esc(paths.join(' '))}"` : '';
 }
 
-// Link for "send us your event" / "I want to be interviewed": WhatsApp with a
-// ready-made message, falling back to e-mail, then to the Contrate page.
+// Link for "send us your event" / "I want to be interviewed" / "talk to us" (the top
+// button, 'top'): WhatsApp with a ready-made message, falling back to e-mail, then to
+// the Contrate page.
 export function rolêLink(P, which = 'event') {
-  const { cta = {}, contact = {} } = P.site;
-  const message = which === 'interview' ? cta.interviewMessage : cta.eventMessage;
+  const { cta = {}, contact = {}, top = {} } = P.site;
+  const message = { event: cta.eventMessage, interview: cta.interviewMessage, top: top.message }[which];
   return waLink(contact.whatsapp, message) || (contact.email ? `mailto:${contact.email}` : P.href('contrate/'));
 }
 
@@ -49,15 +50,18 @@ const installButton = (attrs = '') => `<button class="btn btn-ghost btn-sm insta
 
 export function nav(P, current = '') {
   const links = NAV.map((n) => `<a href="${P.href(n.href)}"${n.key === current ? ' aria-current="page"' : ''}>${n.label}</a>`).join('');
+  // the top button, white in the nav and red at the bottom of the phone menu: one text, one message
+  const top = P.site.top || {};
+  const talk = (cls) => `<a class="btn ${cls}" href="${esc(rolêLink(P, 'top'))}" target="_blank" rel="noopener"${mark(P, 'top.label', 'top.message')}>${esc(top.label || 'Fale com a LLama')} <span class="arr">→</span></a>`;
   return `<header class="nav" id="nav">
   <a class="brand" href="${P.href('')}" aria-label="LLama Lab — capa">${lockup}</a>
   <nav class="nav-links" aria-label="Seções">${links}</nav>
-  <div class="nav-cta">${radioStations(P).length ? somControl : '<span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>'}<a class="btn btn-solid" href="${esc(rolêLink(P))}" target="_blank" rel="noopener"${mark(P, 'cta.eventLabel', 'cta.eventMessage')}>${esc((P.site.cta || {}).eventLabel || 'Divulgue seu evento')} <span class="arr">→</span></a><button class="burger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button></div>
+  <div class="nav-cta">${radioStations(P).length ? somControl : '<span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>'}${talk('btn-solid')}<button class="burger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button></div>
 </header>
 <div class="menu" id="menu" hidden>
   <div class="menu-top"><a href="${P.href('')}" aria-label="LLama Lab — capa">${lockup}</a><button class="close" type="button" aria-label="Fechar menu">×</button></div>
   <nav aria-label="Menu">${links}</nav>
-  <a class="btn btn-red" href="${esc(rolêLink(P))}" target="_blank" rel="noopener">${esc((P.site.cta || {}).eventLabel || 'Divulgue seu evento')} <span class="arr">→</span></a>
+  ${talk('btn-red')}
   <div class="menu-app" data-install hidden><p><b>Leve o LLama Lab no celular.</b>A agenda abre direto da tela inicial, até sem internet.</p>${installButton()}</div>
 </div>`;
 }

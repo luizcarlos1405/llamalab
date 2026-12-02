@@ -75,8 +75,8 @@ img{max-width:100%}
 .menu nav a{font:400 clamp(48px,13.4vw,96px)/1 var(--disp);text-transform:uppercase;padding:2px 0;transition:color .2s,transform .4s var(--ease)}
 .menu nav a:hover,.menu nav a[aria-current]{color:var(--r);transform:translateX(8px)}
 .menu .btn{align-self:flex-start}
-/* "Divulgue seu evento" sits at the bottom, within the thumb's reach; the invitation to
-   install, when there is one, right under it */
+/* the top button ("Fale com a LLama") sits at the bottom, within the thumb's reach; the
+   invitation to install, when there is one, right under it */
 .menu>.btn{margin-top:auto}
 .menu>.btn~.menu-app{margin-top:16px}
 

@@ -217,6 +217,14 @@ export const SINGLETONS = {
     label: 'Capa e contatos',
     fields: [
       {
+        key: 'top', label: 'Botão do topo', type: 'group',
+        hint: 'Fica no topo de todas as páginas e, no celular, embaixo do menu. Abre o WhatsApp com a mensagem pronta.',
+        fields: [
+          { key: 'label', label: 'Texto do botão', type: 'text', maxLength: 20, placeholder: 'Fale com a LLama' },
+          { key: 'message', label: 'Mensagem pronta do WhatsApp', type: 'textarea', maxLength: 200, placeholder: 'Oi, LLama! Vim pelo site e queria falar sobre: ' },
+        ],
+      },
+      {
         key: 'hero', label: 'Abertura da capa', type: 'group',
         fields: [
           { key: 'eyebrow', label: 'Linha de cima', type: 'text', maxLength: 50, placeholder: 'Agenda cultural · Dourados–MS' },
