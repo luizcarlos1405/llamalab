@@ -576,6 +576,29 @@
     "author": "Kati Duarte"
   },
   {
+    "id": "pizza-noise",
+    "name": "PIZZA NOISE",
+    "role": "Projeto de discotecagem rock",
+    "area": "Música",
+    "date": "2026-12-02",
+    "photo": {
+      "src": "images/artistas/pizza-noise-b83x.webp",
+      "alt": "Retrato de PIZZA NOISE",
+      "w": 335,
+      "h": 419
+    },
+    "summary": "",
+    "body": "Dupla de discotecagem formada por André Samambaia e João Paulo Bernal, ativa desde 2014 em Campo Grande, Mato Grosso do Sul.\n\nSeus sets são focados em vinil, passando por rock, indie, synth-pop, electro, city-pop e darkwave.",
+    "video": "",
+    "links": [
+      {
+        "label": "Instagram",
+        "url": "https://www.instagram.com/pizza_noise/"
+      }
+    ],
+    "author": ""
+  },
+  {
     "id": "safira-efemera",
     "name": "Safira Efêmera",
     "role": "Artista Visual, Grafiteira e Muralista",
