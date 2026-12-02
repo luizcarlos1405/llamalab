@@ -113,7 +113,7 @@ function backstagePanel(P) {
   return `<section class="panel dark backstage" id="backstage">
   <div class="pin">
     <div class="bs-head">
-      <div><p class="eyebrow">${lists.map(([name]) => name).join(' e ')}</p><h2 class="h2 outline" data-split>${split('Backstage')}</h2></div>
+      <div><h2 class="h2 outline" data-split>${split('Backstage')}</h2></div>
       <div class="bs-side" data-r><p class="bs-sub"${mark(P, 'backstage.text')}>${esc((P.site.backstage || {}).text || BACKSTAGE_TEXT)}</p><p class="bs-links">${lists.map(([name, , href]) => `<a class="link" href="${P.href(href)}">${name} →</a>`).join('')}</p></div>
     </div>
     <div class="track" id="track">
@@ -499,7 +499,7 @@ export function interviewsPage(P) {
     </div>
     <a href="${interviewUrl(P, feat)}" class="media-glow" aria-label="${esc(`${interviewNo(P, feat)} · ${feat.title}`)}"><div class="media cover">${feat.photo ? img(P, feat.photo) : ''}<span class="num">${esc(interviewNo(P, feat))}</span></div></a>
   </div>` : `<div class="empty"><p class="h3">Nenhuma entrevista por enquanto.</p><a class="btn btn-k" href="${esc(rolêLink(P, 'interview'))}" target="_blank" rel="noopener">Quero dar entrevista <span class="arr">→</span></a></div>`;
-  const main = `${pageHero(P, { crumbs: [['Backstage']], eyebrow: 'Entrevistas', title: 'Backstage', titleClass: 'outline', lead: 'Papo reto com quem faz a cultura de Dourados acontecer: música, rap, teatro, circo, artes visuais e o que mais vier.' })}
+  const main = `${pageHero(P, { crumbs: [['Backstage']], title: 'Backstage', titleClass: 'outline', lead: 'Papo reto com quem faz a cultura de Dourados acontecer: música, rap, teatro, circo, artes visuais e o que mais vier.' })}
 <section class="panel light sec"><div class="wrap">
   ${featHtml}
   ${rest.length ? `<div class="more-head"><h2 class="h2 xs">Arquivo <span style="color:#888">· ${rest.length + 1}</span></h2></div>${chips(categoriesOf(rest, 'area'), 'Filtrar por área')}<div class="cards">${rest.map((it, i) => card(P, it, { reveal: true, i })).join('')}</div>` : ''}
