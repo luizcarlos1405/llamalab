@@ -443,6 +443,29 @@
     "author": "Kati Duarte"
   },
   {
+    "id": "safira-efemera",
+    "name": "Safira Efêmera",
+    "role": "Artista Visual, Grafiteira e Muralista",
+    "area": "Artes visuais",
+    "date": "2026-12-01",
+    "photo": {
+      "src": "images/artistas/safira-efemera-uyf0.webp",
+      "alt": "Retrato de Safira Efêmera",
+      "w": 960,
+      "h": 1200
+    },
+    "summary": "",
+    "body": "Safira Efêmera é artista visual sul-mato-grossense que trabalha com pintura em tela e grafite. Sua pesquisa investiga a interseção entre arte urbana, identidade e expressão emocional, atravessada por vivências pessoais e questões de pertencimento. Vive atualmente o início de sua transição de gênero, processo que impacta diretamente sua produção, marcada por autodescoberta, reconstrução e liberdade.",
+    "video": "",
+    "links": [
+      {
+        "label": "Instagram",
+        "url": "https://www.instagram.com/solefemera/"
+      }
+    ],
+    "author": ""
+  },
+  {
     "id": "soulra",
     "name": "Soulra",
     "role": "Rapper, Compositora e Designer de moda",
