@@ -99,11 +99,11 @@ export const COLLECTIONS = {
   entrevistas: {
     name: 'entrevistas',
     file: 'data/entrevistas.json',
-    label: 'Entrevistas',
+    label: 'Backstage',
     singular: 'entrevista',
     newLabel: 'Nova entrevista',
     about: 'Matérias em que a gente conversa com a pessoa (artista, músico, produtor cultural…) e conta a história dela com mais fôlego: fotos da trajetória e o ponto de vista dela, num jeito mais jornalístico. Um perfil curto vai em Artistas.',
-    route: 'entrevistas',
+    route: 'backstage', // the pages' address; the admin's routes and the files keep the name
     imageDir: 'images/entrevistas',
     titleKey: 'title',
     idFrom: (item) => item.title || item.name,
@@ -147,7 +147,7 @@ export const COLLECTIONS = {
     label: 'Artistas',
     singular: 'artista',
     newLabel: 'Novo artista',
-    about: 'Um perfil de cada artista, com o básico: formação, área de atuação, principais trabalhos e redes sociais. É o catálogo dos artistas locais; as conversas mais longas vão em Entrevistas.',
+    about: 'Um perfil de cada artista, com o básico: formação, área de atuação, principais trabalhos e redes sociais. É o catálogo dos artistas locais; as conversas mais longas vão no Backstage.',
     allLabel: 'Todos',
     route: 'artistas',
     imageDir: 'images/artistas',

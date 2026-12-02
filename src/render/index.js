@@ -21,18 +21,12 @@ export function renderSite(data, opts) {
   }
   page('radar-cultural/index.html', newsListPage);
   for (const n of ctx.news) page(`radar-cultural/${n.id}/index.html`, (P) => newsPage(P, n));
-  // The section's address before it was called Radar Cultural (24/11/2026): GitHub Pages can't
-  // redirect, so a page there sends visitors on. No news was published under the old address.
-  files.push({ path: 'noticias/index.html', html: redirectPage(ctx, 'noticias/', 'radar-cultural/', 'Radar Cultural'), redirect: true });
-  page('entrevistas/index.html', interviewsPage);
-  for (const it of ctx.interviews) page(`entrevistas/${it.id}/index.html`, (P) => interviewPage(P, it));
+  // The interviews, in the Backstage. They were at /entrevistas/ until 02/12/2026, before the
+  // site went public, so nothing sends visitors on from there.
+  page('backstage/index.html', interviewsPage);
+  for (const it of ctx.interviews) page(`backstage/${it.id}/index.html`, (P) => interviewPage(P, it));
   page('artistas/index.html', artistsPage);
   for (const it of ctx.artists) page(`artistas/${it.id}/index.html`, (P) => artistPage(P, it));
-  // The profiles were interviews until 24/11/2026: their old addresses send visitors on.
-  const interviewIds = new Set(ctx.interviews.map((it) => it.id));
-  for (const it of ctx.artists.filter((a) => !interviewIds.has(a.id))) {
-    files.push({ path: `entrevistas/${it.id}/index.html`, html: redirectPage(ctx, `entrevistas/${it.id}/`, `artistas/${it.id}/`, it.name), redirect: true });
-  }
   page('fotos/index.html', photosPage);
   for (const a of ctx.albums) page(`fotos/${a.id}/index.html`, (P) => albumPage(P, a));
   page('sobre/index.html', sobrePage);
@@ -81,14 +75,16 @@ function manifests(ctx) {
     theme_color: '#0a0a0a',
     categories: ['entertainment', 'music', 'news'],
     icons: [icon(192), icon(512), icon(512, 'maskable')],
-    shortcuts: [shortcut('Agenda', 'agenda/'), shortcut('Entrevistas', 'entrevistas/')],
+    shortcuts: [shortcut('Agenda', 'agenda/'), shortcut('Backstage', 'backstage/')],
   };
   return [{ path: 'manifest.webmanifest', html: `${JSON.stringify(site, null, 2)}\n` }];
 }
 
 // One page for the admin's live preview. `route` is "home", "agenda",
 // "agenda/<id>", "noticias", "noticias/<id>", "entrevistas", "entrevistas/<id>", "artistas",
-// "artistas/<id>", "fotos", "fotos/<id>", "sobre" or "contrate". Returns null for unknown ids.
+// "artistas/<id>", "fotos", "fotos/<id>", "sobre" or "contrate": the admin's names, not the
+// pages' addresses (the Radar's are at radar-cultural/, the interviews' at backstage/). Returns
+// null for unknown ids.
 export function renderPreview(data, opts, route) {
   const ctx = createContext(data, { ...opts, preview: true });
   const [type, id] = String(route || 'home').split('/');
@@ -126,29 +122,9 @@ export function renderPreview(data, opts, route) {
   }
 }
 
-// A page at `from` that only sends visitors to `to` (both folders, from the site's root).
-// Relative, like every link of the site, so it survives a change of domain.
-function redirectPage(ctx, from, to, title) {
-  const rel = `${'../'.repeat(from.split('/').filter(Boolean).length)}${to}`;
-  return `<!doctype html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<title>${esc(title)} — ${esc(SITE.name)}</title>
-<meta name="robots" content="noindex">
-<link rel="canonical" href="${esc(`${ctx.siteUrl}/${to}`)}">
-<meta http-equiv="refresh" content="0; url=${esc(rel)}">
-</head>
-<body>
-<p><a href="${esc(rel)}">${esc(title)}</a></p>
-</body>
-</html>
-`;
-}
-
 function sitemap(ctx, files) {
   const urls = files
-    .filter((f) => f.path.endsWith('index.html') && !f.redirect)
+    .filter((f) => f.path.endsWith('index.html'))
     .map((f) => `${ctx.siteUrl}/${f.path.replace(/index\.html$/, '')}`);
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -164,7 +140,7 @@ function rfc822(iso) {
 function feed(ctx) {
   const items = [
     ...ctx.news.map((n) => ({ title: n.title, path: `radar-cultural/${n.id}/`, date: n.date, text: n.summary || stripMarkdown(n.body), cat: n.kicker || 'Radar Cultural' })),
-    ...ctx.interviews.map((it) => ({ title: it.title, path: `entrevistas/${it.id}/`, date: it.date, text: it.summary || it.role, cat: 'Entrevistas' })),
+    ...ctx.interviews.map((it) => ({ title: it.title, path: `backstage/${it.id}/`, date: it.date, text: it.summary || it.role, cat: 'Backstage' })),
   ].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 40);
   return `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0">

@@ -9,7 +9,7 @@ import { IMAGE_SLOTS, PHOTOS } from '../config.js';
 export const NAV = [
   { href: 'agenda/', label: 'Agenda', key: 'agenda' },
   { href: 'radar-cultural/', label: 'Radar Cultural', key: 'noticias' },
-  { href: 'entrevistas/', label: 'Entrevistas', key: 'entrevistas' },
+  { href: 'backstage/', label: 'Backstage', key: 'entrevistas' },
   { href: 'artistas/', label: 'Artistas', key: 'artistas' },
   { href: 'fotos/', label: 'Fotos', key: 'fotos' },
   { href: 'sobre/', label: 'Sobre', key: 'sobre' },
@@ -330,8 +330,10 @@ export function calendarList(P, upcoming) {
 
 /* ---------- interviews ---------- */
 
+// The interviews live in the Backstage, at /backstage/ (inside, the data, the images and the
+// admin keep the name "entrevistas").
 export function interviewUrl(P, it) {
-  return P.href(`entrevistas/${it.id}/`);
+  return P.href(`backstage/${it.id}/`);
 }
 
 export function interviewNo(P, it) {

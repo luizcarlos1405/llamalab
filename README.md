@@ -23,8 +23,9 @@ data/*.json  ──>  scripts/build.mjs  ──>  _site/  ──>  GitHub Pages
   `entrevistas.json`, `artistas.json` and `fotos.json` (the albums; arrays of items), plus `site.json` (the top button, home page, ribbons, the lines under the agenda and beside the Backstage, the footer's call to action and text, contacts, the radio's stations), `sobre.json` and
   `contrate.json` (also the home page's last section: the services' names as cards, each going to its description on the Contrate page). Fields are defined once in [`src/schema.js`](src/schema.js), which drives the admin forms, the
   validation and the build. Long texts use the small Markdown subset in [`src/markdown.js`](src/markdown.js).
-  Entrevistas are the team's longer, journalistic pieces about someone; Artistas is a catalog of short profiles
-  (background, area, main works, social links). Each type's admin list says which goes where.
+  Entrevistas are the team's longer, journalistic pieces about someone, in the section the site and the admin call
+  Backstage (at `/backstage/`; the data, the images and the admin's routes keep `entrevistas`); Artistas is a catalog
+  of short profiles (background, area, main works, social links). Each type's admin list says which goes where.
 - **Images** live in Cloudflare R2 (see [Images in Cloudflare R2](#images-in-cloudflare-r2)), as WebP, under the same
   paths the data uses (`images/<type>/…`). The admin resizes every upload to the largest box it's shown in on
   the site, times 2 for sharp phone screens, before sending it (`IMAGE_SLOTS` in [`src/config.js`](src/config.js)).
@@ -323,7 +324,7 @@ While a token is saved, the public pages show a red pencil button in the corner.
   its own with the site's, and when the site's is newer it asks the editor to reload first; the drafts stay. An admin
   from before a change may not know a new content type or field, and would drop it: on 24/11/2026 one from before
   Artistas removed the artists' photos.
-- **Agenda, Radar Cultural, Entrevistas, Artistas, Fotos** list, search, filter, create, duplicate (events), edit and remove items.
+- **Agenda, Radar Cultural, Backstage (the interviews), Artistas, Fotos** list, search, filter, create, duplicate (events), edit and remove items.
   The editor shows a live preview of the real page, at desktop or phone width.
 - **The form and the preview point at each other** (`src/admin/spotlight.js`). The field in focus rings its places
   in the preview, with its name, and the preview scrolls there unless one is in sight; in a long text the ring

@@ -254,7 +254,7 @@ const TABS = [
   ['', 'Painel'],
   ['agenda', 'Agenda'],
   ['noticias', 'Radar Cultural'],
-  ['entrevistas', 'Entrevistas'],
+  ['entrevistas', 'Backstage'],
   ['artistas', 'Artistas'],
   ['fotos', 'Fotos'],
   ['paginas', 'Páginas'],

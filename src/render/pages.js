@@ -67,7 +67,7 @@ export function homePage(P) {
     </div>
     <div class="hero-r">
       ${h.text ? `<p class="lead"${mark(P, 'hero.text')}>${esc(h.text)}</p>` : ''}
-      <div class="btns"><a class="btn btn-solid" href="${P.href('agenda/')}">Ver agenda <span class="arr">→</span></a><a class="btn btn-ghost" href="${P.href('entrevistas/')}">Entrevistas</a></div>
+      <div class="btns"><a class="btn btn-solid" href="${P.href('agenda/')}">Ver agenda <span class="arr">→</span></a><a class="btn btn-ghost" href="${P.href('backstage/')}">Backstage</a></div>
     </div>
     <div class="hero-llama"><div class="rise"><div class="glow"></div><div class="sway">${llama('')}</div></div></div>
     ${ribbons(r.top, r.bottom, P)}
@@ -107,7 +107,7 @@ function backstagePanel(P) {
   const others = P.interviews.filter((it) => it !== feat).slice(0, 4);
   const artists = P.artistsNew.slice(0, 5);
   const lists = [
-    P.interviews.length && ['Entrevistas', 'Todas as entrevistas', 'entrevistas/'],
+    P.interviews.length && ['Entrevistas', 'Todas as entrevistas', 'backstage/'],
     P.artists.length && ['Artistas', 'Todos os artistas', 'artistas/'],
   ].filter(Boolean);
   return `<section class="panel dark backstage" id="backstage">
@@ -485,7 +485,7 @@ export function newsPage(P, n) {
   return layout(P, { title: n.title, description: n.summary || stripMarkdown(n.body), image: n.image, type: 'article', current: 'noticias', main, head: jsonLd(ld), edit: `noticias/${n.id}` });
 }
 
-/* ================= ENTREVISTAS ================= */
+/* ================= BACKSTAGE (the interviews, at /backstage/) ================= */
 
 export function interviewsPage(P) {
   const feat = P.interviews.find((it) => it.featured) || P.interviews[0];
@@ -499,12 +499,12 @@ export function interviewsPage(P) {
     </div>
     <a href="${interviewUrl(P, feat)}" class="media-glow" aria-label="${esc(`${interviewNo(P, feat)} · ${feat.title}`)}"><div class="media cover">${feat.photo ? img(P, feat.photo) : ''}<span class="num">${esc(interviewNo(P, feat))}</span></div></a>
   </div>` : `<div class="empty"><p class="h3">Nenhuma entrevista por enquanto.</p><a class="btn btn-k" href="${esc(rolêLink(P, 'interview'))}" target="_blank" rel="noopener">Quero dar entrevista <span class="arr">→</span></a></div>`;
-  const main = `${pageHero(P, { crumbs: [['Entrevistas']], eyebrow: 'Entrevistas', title: 'Backstage', titleClass: 'outline', lead: 'Papo reto com quem faz a cultura de Dourados acontecer: música, rap, teatro, circo, artes visuais e o que mais vier.' })}
+  const main = `${pageHero(P, { crumbs: [['Backstage']], eyebrow: 'Entrevistas', title: 'Backstage', titleClass: 'outline', lead: 'Papo reto com quem faz a cultura de Dourados acontecer: música, rap, teatro, circo, artes visuais e o que mais vier.' })}
 <section class="panel light sec"><div class="wrap">
   ${featHtml}
   ${rest.length ? `<div class="more-head"><h2 class="h2 xs">Arquivo <span style="color:#888">· ${rest.length + 1}</span></h2></div>${chips(categoriesOf(rest, 'area'), 'Filtrar por área')}<div class="cards">${rest.map((it, i) => card(P, it, { reveal: true, i })).join('')}</div>` : ''}
 </div></section>`;
-  return layout(P, { title: 'Entrevistas', description: 'Entrevistas e perfis de artistas, bandas e produtores da cena cultural de Dourados.', current: 'entrevistas', main, edit: 'entrevistas' });
+  return layout(P, { title: 'Backstage', description: 'Backstage da LLama Lab: entrevistas com artistas, bandas e produtores da cena cultural de Dourados.', current: 'entrevistas', main, edit: 'entrevistas' });
 }
 
 export function interviewPage(P, it) {
@@ -518,7 +518,7 @@ export function interviewPage(P, it) {
   ${stage()}
   <div class="phero-in phero-grid">
     <div>
-      ${breadcrumbs(P, [['Entrevistas', P.href('entrevistas/')], [it.name || excerpt(it.title, 30), '', it.name ? 'name' : 'title']])}
+      ${breadcrumbs(P, [['Backstage', P.href('backstage/')], [it.name || excerpt(it.title, 30), '', it.name ? 'name' : 'title']])}
       <div class="tags">${interviewNo(P, it) ? `<span class="tag r">${esc(interviewNo(P, it))}</span>` : ''}${it.area ? `<span class="tag"${mark(P, 'area')}>${esc(it.area)}</span>` : ''}</div>
       <h1 class="h2 ${titleSize(it.title, 24, 50)}" data-split${mark(P, 'title')}>${split(it.title)}</h1>
       ${it.role ? `<p class="lead" data-r style="--d:150ms;margin-top:22px"${mark(P, 'role', 'name')}>${esc(it.name)}${it.name ? ' — ' : ''}${esc(it.role)}</p>` : ''}
@@ -539,9 +539,9 @@ export function interviewPage(P, it) {
       ${vid ? `<div class="video"${mark(P, 'video')}><a class="yt" href="https://www.youtube.com/watch?v=${vid}" data-yt="${vid}" target="_blank" rel="noopener" aria-label="Ver o vídeo: ${esc(it.title)}"><img src="https://i.ytimg.com/vi/${vid}/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="yt-play" aria-hidden="true"></span></a></div>` : it.video ? `<p class="linkrow"${mark(P, 'video')}><a class="btn btn-k" href="${esc(it.video)}" target="_blank" rel="noopener">Assistir ao vídeo <span class="arr">→</span></a></p>` : ''}
       ${(it.links || []).length ? `<div class="linkrow"${mark(P, 'links')}>${it.links.map((l, i) => `<a class="btn ${i ? 'btn-ghost' : 'btn-k'} btn-sm" href="${esc(l.url)}" target="_blank" rel="noopener"${mark(P, `links.${i}.label`, `links.${i}.url`)}>${esc(l.label)} <span class="arr">↗</span></a>`).join('')}</div>` : ''}
     </div>
-    <aside class="aside">${shareBox(P, it.title, P.canonical)}<div class="box k"><b>Backstage</b><a href="${P.href('entrevistas/')}">Todas as entrevistas →</a></div></aside>
+    <aside class="aside">${shareBox(P, it.title, P.canonical)}<div class="box k"><b>Backstage</b><a href="${P.href('backstage/')}">Todas as entrevistas →</a></div></aside>
   </div>
-  ${others.length ? `<div class="wrap" style="margin-top:clamp(70px,8vw,120px)"><div class="more-head"><h2 class="h2 xs">Mais entrevistas</h2><a class="link" href="${P.href('entrevistas/')}">Ver todas →</a></div><div class="cards">${others.map((x, i) => card(P, x, { reveal: true, i })).join('')}</div></div>` : ''}
+  ${others.length ? `<div class="wrap" style="margin-top:clamp(70px,8vw,120px)"><div class="more-head"><h2 class="h2 xs">Mais do Backstage</h2><a class="link" href="${P.href('backstage/')}">Ver todas →</a></div><div class="cards">${others.map((x, i) => card(P, x, { reveal: true, i })).join('')}</div></div>` : ''}
 </section>`;
   return layout(P, { title: it.title, description: it.summary || it.role || stripMarkdown(it.body), image: it.photo, type: 'article', current: 'entrevistas', main, edit: `entrevistas/${it.id}` });
 }
