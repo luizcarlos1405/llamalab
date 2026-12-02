@@ -537,6 +537,14 @@ function featuredInterviews(P) {
   return marked.length ? marked.slice(0, FEATURED_MOST) : P.interviews.slice(0, 1);
 }
 
+// Under a featured quote: who said it, and the interview's title. When the title already starts
+// with the name ("Raique Moura, o menino que…"), only the title, whatever the case, accents
+// and punctuation.
+function quoteBy(it) {
+  const starts = `${slugify(it.title, 200)}-`.startsWith(`${slugify(it.name, 200)}-`);
+  return [it.name && !(it.title && starts) ? it.name : '', it.title].filter(Boolean).join(' — ');
+}
+
 // One of them: its number and areas, the quote and who said it (or the title), the summary,
 // the way in and the photo, which `flip` puts on the left.
 function featuredBlock(P, it, flip) {
@@ -544,7 +552,7 @@ function featuredBlock(P, it, flip) {
   return `<div class="phero-grid bs-feat${flip ? ' flip' : ''}">
     <div>
       <p class="eyebrow">${esc([interviewNo(P, it), it.area].filter(Boolean).join(' · '))} · Em destaque</p>
-      ${it.quote ? `<p class="quote-big" data-r style="margin-top:18px">“${quoteHtml(it.quote, it.highlight)}”</p><p class="byline" style="color:#6b6b6b">${esc(it.name)} — ${esc(it.title)}</p>` : `<h2 class="h2 s" data-r>${esc(it.title)}</h2>`}
+      ${it.quote ? `<p class="quote-big" data-r style="margin-top:18px">“${quoteHtml(it.quote, it.highlight)}”</p><p class="byline" style="color:#6b6b6b">${esc(quoteBy(it))}</p>` : `<h2 class="h2 s" data-r>${esc(it.title)}</h2>`}
       ${it.summary ? `<p class="lead" style="margin-top:22px;max-width:620px">${esc(excerpt(it.summary, 260))}</p>` : ''}
       <div class="btns" style="margin-top:28px"><a class="btn btn-k" href="${url}">Ler a entrevista <span class="arr">→</span></a></div>
     </div>
