@@ -543,6 +543,31 @@
     });
   }
 
+  /* The Backstage strip on the home page pins while its track runs sideways (site.css). Once it
+     pins, the track waits a quarter of a screen, then runs 3.8 px for each px scrolled, however
+     long it is, and waits again at the end: the section is as tall as that takes (the screen,
+     the two waits and the run). With the run alone over a fixed height, a longer track ran
+     faster, and the first card left as soon as it showed. On phones the track is a row to
+     swipe, and the section keeps site.css's height. Measured when a page mounts (so a swapped
+     page scrolls back to the right place) and when the window changes size. */
+  const PIN = { pause: 0.25, pace: 3.8 };
+  function measureTrack() {
+    const { bs, track } = page;
+    page.trackSize = `${innerWidth}x${innerHeight}`;
+    if (innerWidth <= 760) {
+      bs.style.height = '';
+      page.pinned = null;
+      return;
+    }
+    // the pinned column's height, 100vh: on tablets it stays put while the address bar comes and goes
+    const pin = $('.pin', bs);
+    const screen = pin ? pin.offsetHeight : innerHeight;
+    const run = Math.max(0, track.scrollWidth - innerWidth);
+    const pause = run ? screen * PIN.pause : 0;
+    bs.style.height = `${Math.round(screen + 2 * pause + run / PIN.pace)}px`;
+    page.pinned = { run, pause };
+  }
+
   function mount() {
     // a page swapped in (the radio's): the viewer belonged to the old one
     if (viewerOpen()) closeViewer({ fromHistory: true });
@@ -897,6 +922,7 @@
       closeFab,
     };
     if (tps.length) measure();
+    if (page.bs && page.track) measureTrack();
     offlineNote();
   }
 
@@ -991,13 +1017,16 @@
         });
       }
     }
-    if (bs && track && innerWidth > 760) {
-      const r = bs.getBoundingClientRect();
-      const total = bs.offsetHeight - vh;
-      const p = Math.min(1, Math.max(0, -r.top / total));
-      const max = track.scrollWidth - innerWidth;
-      track.style.transform = `translate3d(${(-p * Math.max(0, max)).toFixed(1)}px,0,0)`;
-      if (bar) bar.style.transform = `scaleX(${p.toFixed(4)})`;
+    if (bs && track) {
+      if (page.trackSize !== `${innerWidth}x${vh}`) measureTrack();
+      if (page.pinned) {
+        const { run, pause } = page.pinned;
+        const span = run / PIN.pace;
+        // how far the track has run, 0 to 1 (all of it when the screen holds it whole)
+        const p = span ? Math.min(1, Math.max(0, (-bs.getBoundingClientRect().top - pause) / span)) : 1;
+        track.style.transform = `translate3d(${(-p * run).toFixed(1)}px,0,0)`;
+        if (bar) bar.style.transform = `scaleX(${p.toFixed(4)})`;
+      }
     }
     if (rings.length && !RM) {
       // a slow turn, faster while scrolling; in lite mode only while scrolling

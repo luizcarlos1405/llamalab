@@ -59,6 +59,15 @@ centres, while the light and the ribbons still run edge to edge. The ribbons are
 and repeat their phrase as many times as their length needs (`data-n`, read by `site.js`). At 16:10
 or taller, and on phones, the stage is as it always was.
 
+## The home page's Backstage strip
+
+The interviews, up to 8: the featured one first, the white card, then the newest (`backstagePanel()` in
+[`src/render/pages.js`](src/render/pages.js)). On computers the strip pins while its track runs sideways with the
+scroll: once it pins, the track waits a quarter of a screen, runs 3.8 px for each px scrolled, however many cards
+there are, and waits again at the end. So the section is as tall as that takes, the screen, the two waits and the
+run, which [`assets/site.js`](assets/site.js) sets (`PIN` and `measureTrack()`) when the page opens and when the
+window changes size. On phones the track is a row to swipe, and the section keeps its own height.
+
 ## The round button
 
 The red button at the end of every page runs its text around a circle (**Botão redondo** in Capa e
