@@ -623,6 +623,29 @@
     "author": "Kati Duarte"
   },
   {
+    "id": "trupior",
+    "name": "TruPior",
+    "role": "",
+    "area": "",
+    "date": "2026-12-02",
+    "photo": {
+      "src": "images/artistas/747030100-18101792405148659-201557496264-yy3w.webp",
+      "alt": "",
+      "w": 960,
+      "h": 1200
+    },
+    "summary": "",
+    "body": "Formada por Nilci Maciel, Lucrécia Prieto e Ludmila Lopes, é uma companhia de teatro e palhaçaria circense de Dourados (MS), atuante na cena cultural local e em festivais pelo Brasil.\n\nTrabalha com teatro de rua, palhaçaria e circo, com montagens como Fuzarca e Pipócket Pernalhaça. Participou da 4ª Mostra de Palhaços e Circo de Dourados, de programações locais como o Dourados Brilha e a Feira Badauê, além de levar o espetáculo *Fuzarca* ao 8º Festival Matias de Teatro de Rua, no Acre, em novembro de 2026.\n\nTambém marca presença em articulações da cultura local, como o Fórum Permanente de Cultura de Dourados.",
+    "video": "",
+    "links": [
+      {
+        "label": "Instagram",
+        "url": "https://www.instagram.com/trupiorr/"
+      }
+    ],
+    "author": ""
+  },
+  {
     "id": "xupakabras",
     "name": "Xupakabras",
     "role": "Banda de roque paulera",
