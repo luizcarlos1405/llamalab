@@ -113,7 +113,12 @@ export const COLLECTIONS = {
       { key: 'name', label: 'Quem', type: 'text', required: true, maxLength: 60, hint: 'Pessoa, banda ou coletivo.' },
       { key: 'role', label: 'O que faz', type: 'text', maxLength: 160, placeholder: 'Cantora e compositora' },
       { key: 'area', label: 'Área', type: 'text', suggestions: AREAS, maxLength: 24 },
-      { key: 'date', label: 'Data', type: 'date', required: true, default: 'today' },
+      // the pages show no date (the Radar keeps its own), but it orders and numbers the interviews
+      {
+        key: 'date', label: 'Data', type: 'date', required: true, default: 'today',
+        hint: 'Não aparece no site, mas define a ordem em que as entrevistas aparecem: a mais nova vem primeiro. Também dá o número de cada uma (Nº 01 é a mais antiga).',
+        offPage: 'não aparece no site, mas define a ordem em que as entrevistas aparecem: a mais nova vem primeiro.',
+      },
       { key: 'photo', label: 'Retrato', type: 'image', slot: 'retrato' },
       { key: 'quote', label: 'Frase em destaque', type: 'textarea', maxLength: 160, hint: 'Aparece grande, entre aspas.' },
       { key: 'highlight', label: 'Palavra marcada na frase', type: 'text', maxLength: 30, hint: 'Opcional. Uma palavra da frase, pintada de vermelho.', offPage: 'só aparece quando é uma palavra da frase em destaque.' },

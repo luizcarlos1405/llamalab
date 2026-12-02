@@ -522,7 +522,7 @@ export function interviewPage(P, it) {
       <div class="tags">${interviewNo(P, it) ? `<span class="tag r">${esc(interviewNo(P, it))}</span>` : ''}${it.area ? `<span class="tag"${mark(P, 'area')}>${esc(it.area)}</span>` : ''}</div>
       <h1 class="h2 ${titleSize(it.title, 24, 50)}" data-split${mark(P, 'title')}>${split(it.title)}</h1>
       ${it.role ? `<p class="lead" data-r style="--d:150ms;margin-top:22px"${mark(P, 'role', 'name')}>${esc(it.name)}${it.name ? ' — ' : ''}${esc(it.role)}</p>` : ''}
-      <p class="byline"${mark(P, ...(it.author ? ['author', 'date'] : ['date']))}>${[it.author && `por ${esc(it.author)}`, esc(fmtLong(it.date))].filter(Boolean).join(' · ')}</p>
+      ${it.author ? `<p class="byline"${mark(P, 'author')}>por ${esc(it.author)}</p>` : ''}
     </div>
     ${it.photo && it.photo.src ? `<div class="media-glow" data-r style="--d:200ms"${mark(P, 'photo')}><div class="media cover">${img(P, it.photo, { eager: true })}<span class="num">${esc(interviewNo(P, it))}</span></div></div>` : ''}
   </div>
@@ -559,7 +559,7 @@ export function artistsPage(P) {
 }
 
 // An artist's profile: an interview's page, without what only interviews have. The role alone
-// under the name, and the author without a date.
+// under the name.
 export function artistPage(P, it) {
   const showLede = it.summary && !sameStart(it.summary, it.body);
   const vid = youtubeId(it.video);
