@@ -349,6 +349,29 @@
     "author": "Kati Duarte"
   },
   {
+    "id": "leo-mareco",
+    "name": "Leo Mareco",
+    "role": "Artista visual e arte-educador",
+    "area": "Artes visuais",
+    "date": "2026-12-02",
+    "photo": {
+      "src": "images/artistas/leo-mareco-yggy.webp",
+      "alt": "Retrato de Leo Mareco",
+      "w": 670,
+      "h": 838
+    },
+    "summary": "",
+    "body": "Artista visual e arte-educador de Campo Grande, Mato Grosso do Sul, conhecido principalmente por suas intervenções urbanas em lambe-lambe. Formado em Artes Visuais pela Universidade Federal de Mato Grosso do Sul (UFMS), também atua como professor na rede municipal de ensino.\n\nComeçou na cena urbana por volta de 2013, passando pela pichação e pelo grafite antes de se aprofundar nas artes visuais e adotar o lambe-lambe como linguagem central.\n\nSuas obras abordam crítica social, questões políticas, cultura negra, infância preta, afrofuturismo, trabalho informal e a relação com o espaço urbano e suas contradições. Participa de exposições, murais e oficinas em Mato Grosso do Sul (como Campo Grande, Corumbá e Bonito) e ganhou projeção nacional ao ter sua obra *\"As Crianças Pretas\"* exibida na novela *Três Graças*, da TV Globo, em 2026.",
+    "video": "",
+    "links": [
+      {
+        "label": "Instagram",
+        "url": "https://www.instagram.com/marecoleo/"
+      }
+    ],
+    "author": ""
+  },
+  {
     "id": "lumace",
     "name": "Lumacê",
     "role": "Cantora, compositora, multi-instrumentista e educadora musical",
