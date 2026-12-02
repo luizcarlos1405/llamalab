@@ -55,6 +55,17 @@ centres, while the light and the ribbons still run edge to edge. The ribbons are
 and repeat their phrase as many times as their length needs (`data-n`, read by `site.js`). At 16:10
 or taller, and on phones, the stage is as it always was.
 
+## The round button
+
+The red button at the end of every page runs its text around a circle (**Botão redondo** in Capa e
+contatos; `turns()` in [`src/render/parts.js`](src/render/parts.js)). Whatever the text, it goes round
+as many times as fit at the old letters (12.5 units), at least once, and the letters then grow to
+fill those turns, up to 18.5. Between one turn and two (texts of 20 to 27 letters) neither fits
+exactly, and the text takes the count that changes the spacing least. `textLength` on the path
+closes the circle; Firefox ignores it there, so `closeRings()` in [`assets/site.js`](assets/site.js)
+spreads the letters by hand, measured on a straight copy of the text (on the curve, Firefox only
+counts the letters that fit). The field takes up to 40 letters, which keeps them at 12.5 or more.
+
 ## Motion on slower phones
 
 The stage (beams, grain, the swaying llama, the flowing ribbons) is built to move without

@@ -262,7 +262,10 @@ export const SINGLETONS = {
           { key: 'line2', label: 'Linha 2', type: 'text', maxLength: 24, placeholder: 'rolando?' },
           { key: 'highlight', label: 'Linha 3, em vermelho', type: 'text', maxLength: 24, placeholder: 'A gente espalha.' },
           { key: 'text', label: 'Texto', type: 'textarea', maxLength: 260 },
-          { key: 'eventLabel', label: 'Botão redondo', type: 'text', maxLength: 26, placeholder: 'Divulgue seu evento' },
+          {
+            key: 'eventLabel', label: 'Botão redondo', type: 'text', maxLength: 40, placeholder: 'Coloque seu evento na agenda',
+            hint: 'Gira em volta do botão, no fim de todas as páginas. O tamanho da letra se ajusta ao texto, e um texto curto dá mais de uma volta. Abre o WhatsApp com a mensagem pronta de evento, logo abaixo.',
+          },
           { key: 'eventMessage', label: 'Mensagem pronta do WhatsApp (evento)', type: 'textarea', maxLength: 200 },
           { key: 'interviewLabel', label: 'Link de entrevista', type: 'text', maxLength: 30, placeholder: 'Quero dar entrevista' },
           { key: 'interviewMessage', label: 'Mensagem pronta do WhatsApp (entrevista)', type: 'textarea', maxLength: 200, offPage: 'vai pronta no WhatsApp de quem toca no link de entrevista, que só aparece com um texto em "Link de entrevista".' },

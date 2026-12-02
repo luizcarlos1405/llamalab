@@ -516,6 +516,33 @@
     }
   }
 
+  /* The round button's text closes its circle: parts.js stretches it with textLength, which
+     Firefox ignores on a textPath. So the letters are spread here, in every browser (where
+     textLength works, it then has nothing left to do): the space the text is short of, or
+     over, shared between them. Measured on a straight, hidden copy at the stylesheet's
+     spacing: on the curve, Firefox only counts the letters that fit. */
+  function closeRings() {
+    $$('.mt textPath[textLength]').forEach((tp) => {
+      const text = tp.parentNode;
+      const copy = text.cloneNode(false);
+      copy.style.letterSpacing = '';
+      copy.setAttribute('visibility', 'hidden');
+      copy.textContent = tp.textContent;
+      text.after(copy);
+      try {
+        const have = copy.getComputedTextLength();
+        const n = copy.getNumberOfChars();
+        if (!have || !n) return; // not drawn: the stylesheet's spacing stays
+        const spacing = parseFloat(getComputedStyle(copy).letterSpacing) || 0;
+        text.style.letterSpacing = `${spacing + (Number(tp.getAttribute('textLength')) - have) / n}px`;
+      } catch {
+        /* not drawn */
+      } finally {
+        copy.remove();
+      }
+    });
+  }
+
   function mount() {
     // a page swapped in (the radio's): the viewer belonged to the old one
     if (viewerOpen()) closeViewer({ fromHistory: true });
@@ -647,6 +674,7 @@
     }).filter(Boolean);
 
     /* magnetic button */
+    closeRings();
     $$('.magnet').forEach((mag) => {
       mag.addEventListener('pointermove', (e) => {
         const r = mag.getBoundingClientRect();
@@ -872,9 +900,14 @@
   }
 
   mount();
+  // the text on curves is measured again once the fonts are in
+  const remeasure = () => {
+    if (page.tps.length) page.measure();
+    closeRings();
+  };
   if (d.fonts) {
-    d.fonts.ready.then(() => page.tps.length && page.measure());
-    d.fonts.addEventListener('loadingdone', () => page.tps.length && page.measure());
+    d.fonts.ready.then(remeasure);
+    d.fonts.addEventListener('loadingdone', remeasure);
   }
   // the ribbons' letters change size at the phone breakpoint (site.css), e.g. when a phone turns
   matchMedia('(max-width: 760px)').addEventListener('change', () => page.tps.length && page.measure());

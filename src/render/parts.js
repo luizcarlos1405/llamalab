@@ -169,6 +169,32 @@ export function breadcrumbs(P, items) {
 // This is what it said before it was, and what it says if it's ever left empty.
 const FOOTER_TEXT = 'Laboratório criativo de divulgação cultural. Agenda, entrevistas e notícias de quem faz a cultura acontecer em Dourados — MS.';
 
+// The round button's text, around its circle. Whatever the editors write, it goes round as
+// many times as fit at the old letters (12.5, about 11.5 units a letter with their spacing),
+// at least once; then the letters grow to fill those turns, up to 18.5, and textLength
+// spreads what's left so the circle closes exactly (Firefox ignores it on a path, so
+// closeRings() in site.js spreads the letters too). Between one turn and two (texts of 20 to
+// 27 letters) neither fits exactly, and the text takes the count that changes the old spacing
+// least. The admin's field takes up to 40 letters, which keeps them at 12.5 or more.
+const RING = 2 * Math.PI * 84; // the circle the text runs on, in the SVG's units (200 a side)
+function turns(label) {
+  const unit = `${label} • `;
+  const at = (loops) => {
+    const size = Math.min(18.5, Math.max(12.5, RING / (unit.length * loops * 0.92)));
+    // how far the spacing moves from the old one (0.92 of the letter size, a letter with its space)
+    return { unit, loops, size: Math.round(size * 10) / 10, off: Math.abs(RING / (unit.length * loops * size) - 0.92) };
+  };
+  const few = Math.max(1, Math.floor(RING / (unit.length * 11.5)));
+  const [a, b] = [at(few), at(few + 1)];
+  return b.off < a.off ? b : a;
+}
+
+// The letter size goes in a style: site.css's rule for the text would win over an attribute.
+function roundText(label) {
+  const { unit, loops, size } = turns(label);
+  return `<svg class="mt" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="mc" d="M100 100m-84 0a84 84 0 1 1 168 0a84 84 0 1 1-168 0"/></defs><text style="font-size:${size}px"><textPath href="#mc" textLength="${RING.toFixed(1)}" lengthAdjust="spacing">${esc(unit.repeat(loops))}</textPath></text></svg>`;
+}
+
 export function footer(P, { withCta = true } = {}) {
   const c = P.site.contact || {};
   const cta = P.site.cta || {};
@@ -179,13 +205,13 @@ export function footer(P, { withCta = true } = {}) {
     c.spotify && ['Spotify', c.spotify, 'contact.spotify'],
   ].filter(Boolean);
   const year = (parseDate(P.today) || { y: new Date().getFullYear() }).y;
-  const label = cta.eventLabel || 'Divulgue seu evento';
+  const label = cta.eventLabel || 'Coloque seu evento na agenda';
   const ctaHtml = withCta ? `<div class="cta">
     <h2 class="h-cta"><span data-split${mark(P, 'cta.line1')}>${split(cta.line1 || 'Tem um rolê')}</span><br><span data-split${mark(P, 'cta.line2')}>${split(cta.line2 || 'rolando?', 120)}</span><br><span class="red" data-split${mark(P, 'cta.highlight')}>${split(cta.highlight || 'A gente espalha.', 240)}</span></h2>
     <div class="cta-row">
       <p data-r${mark(P, 'cta.text')}>${esc(cta.text || '')}</p>
       <div class="side">
-        <a class="magnet" href="${esc(rolêLink(P))}" target="_blank" rel="noopener"${mark(P, 'cta.eventLabel', 'cta.eventMessage')}><span class="sr">${esc(label)}</span><svg class="mt" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="mc" d="M100 100m-84 0a84 84 0 1 1 168 0a84 84 0 1 1-168 0"/></defs><text><textPath href="#mc">${esc(label)} • ${esc(label)} • </textPath></text></svg><span class="ma" aria-hidden="true">→</span></a>
+        <a class="magnet" href="${esc(rolêLink(P))}" target="_blank" rel="noopener"${mark(P, 'cta.eventLabel', 'cta.eventMessage')}><span class="sr">${esc(label)}</span>${roundText(label)}<span class="ma" aria-hidden="true">→</span></a>
         ${cta.interviewLabel ? `<a class="link" href="${esc(rolêLink(P, 'interview'))}" target="_blank" rel="noopener"${mark(P, 'cta.interviewLabel', 'cta.interviewMessage')}>${esc(cta.interviewLabel)} →</a>` : ''}
       </div>
     </div>
