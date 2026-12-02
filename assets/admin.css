@@ -152,7 +152,9 @@ h2{font:400 clamp(26px,2.4vw,34px)/1 var(--disp);text-transform:uppercase}
 .item-thumb{flex:0 0 auto;width:64px;height:64px;border-radius:16px;overflow:hidden;background:var(--p);display:grid;place-items:center;font-size:24px;color:#bbb}
 .item-thumb img{width:100%;height:100%;object-fit:cover}
 .item-text{flex:1;min-width:0}
-.item-text h3{font:400 clamp(22px,2vw,28px)/1 var(--disp);text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* the padding gives the accents (1.11em above the baseline) and the Ç's tail (.31em below) room
+   inside what overflow:hidden keeps; the negative margins keep the rows as they are */
+.item-text h3{font:400 clamp(22px,2vw,28px)/1.08 var(--disp);text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:.16em 0 .2em;margin:-.16em 0 -.2em}
 .item-text p{font-size:14px;color:#777;margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 a.item-main:hover h3{color:var(--r)}
 .item-actions{display:flex;gap:6px;padding-right:8px;flex:0 0 auto}
@@ -526,6 +528,9 @@ input:focus,textarea:focus{outline:0;border-color:var(--k);box-shadow:0 0 0 4px 
   .view{border-radius:26px;padding:18px}
   .item{flex-wrap:wrap}
   .item-main{gap:12px}
+  .item-main .badges{align-self:flex-start}
+  /* the whole title, on as many lines as it needs, a word longer than the line broken */
+  .item-text h3{white-space:normal;overflow-wrap:anywhere}
   .item-date{width:auto}
   .item-actions{width:100%;padding:0 8px 12px;justify-content:flex-end}
   .page-grid{grid-template-columns:1fr}
