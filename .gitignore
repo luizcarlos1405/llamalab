@@ -3,6 +3,7 @@ _site/
 node_modules/
 
 # Local project files that stay out of the public repository
+.local/
 COST.md
 tools/
 designs/
