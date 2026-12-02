@@ -922,7 +922,7 @@ function listView(type) {
   const saved = sessionStorage.getItem(`filter:${type}`) || (type === 'agenda' ? 'up' : 'all');
   let filter = saved;
   let query = '';
-  const search = h('input', { type: 'search', placeholder: `Buscar ${t.label.toLowerCase()}…`, 'aria-label': 'Buscar', oninput: () => { query = norm(search.value); draw(); } });
+  const search = h('input', { type: 'search', placeholder: t.searchLabel || `Buscar ${t.label.toLowerCase()}…`, 'aria-label': 'Buscar', oninput: () => { query = norm(search.value); draw(); } });
   const filters = type === 'agenda'
     ? [['up', 'Próximos'], ['past', 'Já rolou'], ['all', 'Todos'], ['changed', 'Com alterações']]
     : [['all', t.allLabel || 'Todas'], ...(t.fields.some((f) => f.key === 'featured') ? [['feat', 'Destaques']] : []), ['changed', 'Com alterações']];

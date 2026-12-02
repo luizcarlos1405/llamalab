@@ -117,6 +117,7 @@ export const COLLECTIONS = {
     label: 'Backstage',
     singular: 'entrevista',
     newLabel: 'Nova entrevista',
+    searchLabel: 'Buscar entrevistas…', // the list's search box; the others say "Buscar <label>…"
     about: 'Matérias em que a gente conversa com a pessoa (artista, músico, produtor cultural…) e conta a história dela com mais fôlego: fotos da trajetória e o ponto de vista dela, num jeito mais jornalístico. Um perfil curto vai em Artistas.',
     route: 'backstage', // the pages' address; the admin's routes and the files keep the name
     imageDir: 'images/entrevistas',
