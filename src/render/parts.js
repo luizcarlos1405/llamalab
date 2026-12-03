@@ -178,7 +178,9 @@ const FOOTER_TEXT = 'Laboratório criativo de divulgação cultural. Agenda, ent
 // least. The admin's field takes up to 40 letters, which keeps them at 12.5 or more.
 const RING = 2 * Math.PI * 84; // the circle the text runs on, in the SVG's units (200 a side)
 function turns(label) {
-  const unit = `${label} • `;
+  // No-break spaces around the dot: SVG drops a text's last plain space, which left no space
+  // after the dot where the text meets its start ("AGENDA •COLOQUE").
+  const unit = `${label}\u00a0•\u00a0`;
   const at = (loops) => {
     const size = Math.min(18.5, Math.max(12.5, RING / (unit.length * loops * 0.92)));
     // how far the spacing moves from the old one (0.92 of the letter size, a letter with its space)
