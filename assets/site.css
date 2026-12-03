@@ -811,7 +811,8 @@ a:hover .pile .p3,a:focus-visible .pile .p3{transform:rotate(10deg) translate(11
 .fo-side{display:flex;flex-direction:column;align-items:flex-start;gap:16px;max-width:420px}
 .fo-side .link{margin-left:0}
 .fo-strip a{aspect-ratio:4/5;background:#1e1e1e}
-.fo-strip .more{background:var(--r);color:var(--w)}
+/* --r2, the red white text reads on (4.6:1; the label is small) */
+.fo-strip .more{background:var(--r2);color:var(--w)}
 .fo-strip .more b{color:var(--w)}
 .fo-strip .more i{background:var(--k);color:var(--w)}
 .fo-strip .more:hover i{background:var(--w);color:var(--k)}
