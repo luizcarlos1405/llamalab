@@ -464,6 +464,29 @@
     "author": "Kati Duarte"
   },
   {
+    "id": "kintz",
+    "name": "Kintz",
+    "role": "Arista Visual e Muralista",
+    "area": "Artes visuais",
+    "date": "2026-12-03",
+    "photo": {
+      "src": "images/artistas/500834168-17863460085406131-496082199807-og9z.webp",
+      "alt": "",
+      "w": 675,
+      "h": 844
+    },
+    "summary": "",
+    "body": "Artista visual e grafiteira independente de Dourados (MS), reconhecida por sua atuação na cena de arte urbana e cultura de rua no interior do estado.\n\nCom mais de cinco anos de produção artística, Kint tem sua base ligada à cultura de rua e ao graffiti, atuando na ocupação e revitalização de espaços públicos em Dourados. Além dos muros, expande seu trabalho para outras vertentes das artes visuais, produzindo murais, pinturas em tela, artes digitais e customização de roupas.\n\nSua produção é frequentemente destacada como parte da resistência cultural no interior de Mato Grosso do Sul, dando visibilidade à cena artística produzida fora da capital.",
+    "video": "",
+    "links": [
+      {
+        "label": "Instagram",
+        "url": "https://www.instagram.com/artezzrevel/"
+      }
+    ],
+    "author": ""
+  },
+  {
     "id": "leo-mareco",
     "name": "Leo Mareco",
     "role": "Artista visual e arte-educador",
