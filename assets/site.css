@@ -335,6 +335,10 @@ main{position:relative;z-index:2}
 .cards .card .ph{flex:0 0 auto;aspect-ratio:4/4.2}
 /* the Backstage page's featured interviews, one under the other, the photo changing sides */
 .bs-feats{display:flex;flex-direction:column;gap:clamp(70px,8vw,120px);margin-bottom:clamp(60px,7vw,100px)}
+/* the featured photos' glow is wider than each photo (.media-glow::before) and stuck out of the
+   window, making the page wider than it: the section clips it sideways, at the window's edges, so
+   the glow and the shadow still fade into the gutters, and spill above and below */
+.bs-list{overflow-x:clip}
 .bs-feat.flip{grid-template-columns:1fr 1.2fr}
 .bs-feat.flip>:first-child{order:2}
 

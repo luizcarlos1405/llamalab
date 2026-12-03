@@ -579,7 +579,7 @@ export function interviewsPage(P) {
     : `<div class="empty"><p class="h3">Nenhuma entrevista por enquanto.</p><a class="btn btn-k" href="${esc(rolêLink(P, 'interview'))}" target="_blank" rel="noopener">Quero dar entrevista <span class="arr">→</span></a></div>`;
   // the others, and a count of the whole Backstage, the featured ones included
   const main = `${pageHero(P, { crumbs: [['Backstage']], title: 'Backstage', titleClass: 'outline', lead: leadOf(P, 'pagina-backstage'), f: { lead: 'lead' } })}
-<section class="panel light sec"><div class="wrap">
+<section class="panel light sec bs-list"><div class="wrap">
   ${featHtml}
   ${rest.length ? `<div class="more-head"><h2 class="h2 xs">Já passou por aqui <span style="color:#888">· ${P.interviews.length}</span></h2></div>${areaChips(rest)}<div class="cards">${rest.map((it, i) => card(P, it, { reveal: true, i })).join('')}</div>` : ''}
 </div></section>`;
