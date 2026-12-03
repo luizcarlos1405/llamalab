@@ -671,7 +671,10 @@ export function commitSummary() {
   let title = parts.length ? `Atualiza ${parts.join('; ')}` : img.added.length || gone ? 'Atualiza imagens' : 'Atualiza o site';
   if (title.length > 72) title = `Atualiza ${list.length} itens do site`;
   const sign = { add: '+', edit: '~', remove: '-' };
-  const lines = list.map((c) => `${sign[c.kind]} ${TYPES[c.type].label}: ${c.title}${c.fields ? ` (${c.fields.join(', ')})` : ''}`);
+  // a section page's texts under "Páginas", where the admin has them, apart from that section's
+  // items ("~ Páginas: Agenda (…)", not "~ Agenda: Agenda (…)" among the events)
+  const where = (c) => (SINGLETONS[c.type] && SINGLETONS[c.type].collection ? 'Páginas' : TYPES[c.type].label);
+  const lines = list.map((c) => `${sign[c.kind]} ${where(c)}: ${c.title}${c.fields ? ` (${c.fields.join(', ')})` : ''}`);
   if (img.added.length) lines.push(`+ ${img.added.length} ${img.added.length > 1 ? 'imagens novas' : 'imagem nova'}`);
   if (gone) lines.push(`- ${gone} ${gone > 1 ? 'imagens sem uso' : 'imagem sem uso'}`);
   return { title, body: lines.join('\n') };
