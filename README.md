@@ -187,8 +187,9 @@ save the photos and post them on Instagram. Albums stay on the site for good, li
   - `PHOTOS.mark` in [`src/config.js`](src/config.js) puts a small LLama Lab mark and the photographer's credit in
     a corner of the saved JPEG. Off for now; the files in the bucket never change either way.
 - **On the home page:** between the Radar and Contrate, on black, the latest album: its cover and four photos spread
-  through it (shots in a row look alike), each opening the album on it, a red tile counting the rest ("+74"), and
-  under them the album's name, day and place (`photosPanel()` in [`src/render/pages.js`](src/render/pages.js)). The
+  through it (shots in a row look alike), each opening the album on it, a red tile counting the rest ("+74") with
+  who took them (the photographer, else the album's Instagram, as on the event's page), and under them the album's
+  name, day and place (`photosPanel()` in [`src/render/pages.js`](src/render/pages.js)). The
   text beside the title is the team's (Capa e contatos → Fotos na capa). With no album, the strip isn't there.
 - **On the event's page:** "Ver as 40 fotos" leads its buttons, and a strip of the first photos sits before "Mais
   rolês", its last tile counting the rest ("+35"). Smaller screens show fewer photos (the home page's strip keeps its

@@ -166,6 +166,7 @@ function photosPanel(P) {
   const shown = [...new Set([top, ...[0, 1, 2, 3].map((i) => rest[Math.floor((i * rest.length) / 4)])])].filter(Boolean);
   const more = a.photos.length - shown.length;
   const url = albumUrl(P, a);
+  const ig = instagramOf(a.instagram);
   const p = parseDate(a.date);
   const photo = (x) => {
     const n = a.photos.indexOf(x) + 1;
@@ -176,7 +177,7 @@ function photosPanel(P) {
     <div><p class="eyebrow">Cobertura dos rolês</p><h2 class="h2 outline" data-split>${split('Fotos')}</h2></div>
     <div class="fo-side" data-r><p class="fo-sub"${mark(P, 'fotos.text')}>${esc((P.site.fotos || {}).text || PHOTOS_TEXT)}</p><a class="link" href="${P.href('fotos/')}">Ver todas as fotos →</a></div>
   </div>
-  <div class="strip fo-strip" data-photos="${a.photos.length}">${shown.map(photo).join('')}${more > 0 ? `<a class="more" href="${url}"><b>+${more}</b><span>${a.photographer ? `Fotos: ${esc(a.photographer)}` : 'Ver todas'}</span><i aria-hidden="true">→</i></a>` : ''}</div>
+  <div class="strip fo-strip" data-photos="${a.photos.length}">${shown.map(photo).join('')}${more > 0 ? `<a class="more" href="${url}"><b>+${more}</b><span>${a.photographer ? `Fotos: ${esc(a.photographer)}` : ig ? `@${esc(ig.handle)}` : 'Ver todas'}</span><i aria-hidden="true">→</i></a>` : ''}</div>
   <p class="fo-cap"><a href="${url}"><b>${esc(a.title)}</b>${p ? ` · ${esc(WEEKDAYS[weekday(a.date)].split('-')[0])} ${p.d}/${p.m}` : ''}${a.venue ? ` · ${esc(a.venue)}` : ''}</a></p>
 </section>`;
 }
