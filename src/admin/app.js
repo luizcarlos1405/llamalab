@@ -330,8 +330,14 @@ function pendingCount() {
   return img.added.length + img.removed.length + img.dropped.length;
 }
 
+// The tab of the screen in view, marked and in sight: up to 900 px the row scrolls sideways,
+// without a scrollbar, and the last tabs start out of it. Only the row moves ("nearest": the
+// header is always in view, so the page doesn't).
 function setTab(key) {
-  app.root.querySelectorAll('.tabs a').forEach((a) => a.classList.toggle('on', a.dataset.tab === key));
+  for (const a of app.root.querySelectorAll('.tabs a')) {
+    a.classList.toggle('on', a.dataset.tab === key);
+    if (a.dataset.tab === key) a.scrollIntoView({ inline: 'nearest', block: 'nearest' });
+  }
 }
 
 async function renameEditor() {
