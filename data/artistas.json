@@ -579,6 +579,29 @@
     "author": "Kati Duarte"
   },
   {
+    "id": "menor-ddos",
+    "name": "Menor DDos",
+    "role": "Músico de rap e hip-hop",
+    "area": "Música",
+    "date": "2026-12-03",
+    "photo": {
+      "src": "images/artistas/menor-ddos-ka17.webp",
+      "alt": "Retrato de Menor DDos",
+      "w": 884,
+      "h": 1105
+    },
+    "summary": "",
+    "body": "Menor DDS é um artista independente de Dourados (MS) que atua na cena musical e audiovisual do rap e ao hip-hop.\n\nLançou o EP/álbum \"Quase Amor\", com show de estreia em 16 de outubro de 2026 no Espaço Casulo, em Dourados. Inspirado em experiências pessoais, o trabalho traz faixas de lovesong que falam sobre relacionamentos, amor, rotina, escolhas individuais e diferenças entre relações tóxicas e não tóxicas diante da correria do dia a dia e conta com participações de artistas locais, como Soulra, Serena, Lumacê e João Camaleão.\n\nMenor DDos também participa de ações culturais na cidade, incluindo iniciativas ligadas à cultura hip-hop nas escolas.",
+    "video": "",
+    "links": [
+      {
+        "label": "Instagram",
+        "url": "https://www.instagram.com/menordds_oficial/"
+      }
+    ],
+    "author": ""
+  },
+  {
     "id": "miliano",
     "name": "Miliano",
     "role": "Rapper e Freestyler",
