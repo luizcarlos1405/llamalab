@@ -153,20 +153,30 @@ function newsPanel(P) {
 </section>`;
 }
 
+// A photo strip's end tile, the way into the whole album: "+35", the photos the strip leaves out,
+// or "Ver o álbum" when it shows them all, and who took them (the photographer, else the album's
+// Instagram, else "Ver todas"). Smaller screens show fewer photos (site.css), and site.js counts
+// again from the ones in sight, so the tile is there whenever a width can hide one: `fewest` is
+// the fewest photos a width shows. The page comes with a computer's count.
+function stripEnd(P, a, shown, fewest) {
+  const more = a.photos.length - shown;
+  if (more <= 0 && shown <= fewest) return '';
+  const ig = instagramOf(a.instagram);
+  const by = a.photographer ? `Fotos: ${esc(a.photographer)}` : ig ? `@${esc(ig.handle)}` : '';
+  return `<a class="more${more > 0 ? '' : ' whole'}" href="${albumUrl(P, a)}"><b>${more > 0 ? `+${more}` : 'Ver o álbum'}</b><span${by ? '' : ' class="all"'}>${by || 'Ver todas'}</span><i aria-hidden="true">→</i></a>`;
+}
+
 // Fotos: the latest album, on black between the Radar and Contrate (both light), and the way to
 // all of them; with no album it isn't there. Its cover, then photos spread through the album
-// (shots in a row look alike), each opening the album on it, and the rest behind a "+35". On
-// phones all five show, in two rows of three; on tablets fewer, and site.js counts the "+35"
-// again (data-photos, as on the event's page).
+// (shots in a row look alike), each opening the album on it, and the rest behind a "+35"
+// (stripEnd()). On phones all five show, in two rows of three; on tablets three.
 function photosPanel(P) {
   const a = P.albums[0];
   if (!a) return '';
   const top = albumCover(a);
   const rest = a.photos.filter((x) => x !== top);
   const shown = [...new Set([top, ...[0, 1, 2, 3].map((i) => rest[Math.floor((i * rest.length) / 4)])])].filter(Boolean);
-  const more = a.photos.length - shown.length;
   const url = albumUrl(P, a);
-  const ig = instagramOf(a.instagram);
   const p = parseDate(a.date);
   const photo = (x) => {
     const n = a.photos.indexOf(x) + 1;
@@ -177,7 +187,7 @@ function photosPanel(P) {
     <div><p class="eyebrow">Cobertura dos rolês</p><h2 class="h2 outline" data-split>${split('Fotos')}</h2></div>
     <div class="fo-side" data-r><p class="fo-sub"${mark(P, 'fotos.text')}>${esc((P.site.fotos || {}).text || PHOTOS_TEXT)}</p><a class="link" href="${P.href('fotos/')}">Ver todas as fotos →</a></div>
   </div>
-  <div class="strip fo-strip" data-photos="${a.photos.length}">${shown.map(photo).join('')}${more > 0 ? `<a class="more" href="${url}"><b>+${more}</b><span>${a.photographer ? `Fotos: ${esc(a.photographer)}` : ig ? `@${esc(ig.handle)}` : 'Ver todas'}</span><i aria-hidden="true">→</i></a>` : ''}</div>
+  <div class="strip fo-strip" data-photos="${a.photos.length}">${shown.map(photo).join('')}${stripEnd(P, a, shown.length, 3)}</div>
   <p class="fo-cap"><a href="${url}"><b>${esc(a.title)}</b>${p ? ` · ${esc(WEEKDAYS[weekday(a.date)].split('-')[0])} ${p.d}/${p.m}` : ''}${a.venue ? ` · ${esc(a.venue)}` : ''}</a></p>
 </section>`;
 }
@@ -356,15 +366,12 @@ export function eventPage(P, ev) {
   });
 }
 
-// The event's album on its page: its first photos, and the rest behind a "+35". Smaller screens
-// show fewer of them (site.css), and site.js counts the "+35" again from the ones in sight
-// (data-photos: all the album's).
+// The event's album on its page: its first photos, and the rest behind a "+35" (stripEnd()).
+// Tablets show three of them, phones two.
 function eventPhotos(P, a) {
   const shown = a.photos.slice(0, 5);
-  const more = a.photos.length - shown.length;
-  const ig = instagramOf(a.instagram);
   return `<div class="ev-photos" data-r><div class="more-head"><h2 class="h2 xs">Fotos do rolê</h2><a class="link" href="${albumUrl(P, a)}">Ver as ${esc(photoCount(a))} →</a></div>
-  <div class="strip" data-photos="${a.photos.length}">${shown.map((p, i) => `<a href="${albumUrl(P, a)}#foto-${i + 1}" aria-label="Foto ${i + 1} de ${a.photos.length}"><img src="${esc(P.src(p.thumb))}" alt="" width="${p.w}" height="${p.h}" loading="lazy" decoding="async"></a>`).join('')}${more > 0 ? `<a class="more" href="${albumUrl(P, a)}"><b>+${more}</b><span>${a.photographer ? `Fotos: ${esc(a.photographer)}` : ig ? `@${esc(ig.handle)}` : 'Ver todas'}</span><i aria-hidden="true">→</i></a>` : ''}</div></div>`;
+  <div class="strip" data-photos="${a.photos.length}">${shown.map((p, i) => `<a href="${albumUrl(P, a)}#foto-${i + 1}" aria-label="Foto ${i + 1} de ${a.photos.length}"><img src="${esc(P.src(p.thumb))}" alt="" width="${p.w}" height="${p.h}" loading="lazy" decoding="async"></a>`).join('')}${stripEnd(P, a, shown.length, 2)}</div></div>`;
 }
 
 /* ================= FOTOS (event coverage, at /fotos/) ================= */

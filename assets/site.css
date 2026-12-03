@@ -802,6 +802,9 @@ a:hover .pile .p3,a:focus-visible .pile .p3{transform:rotate(10deg) translate(11
 .strip .more span{font:600 13px/1.25 var(--sans)}
 .strip .more i{flex:0 0 auto;font-style:normal;align-self:flex-end;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--w);color:var(--k);transition:transform .5s var(--spring),background .3s}
 .strip .more:hover i{transform:rotate(-45deg);background:var(--r);color:var(--w)}
+/* the strip shows the whole album: "Ver o álbum", smaller, and no "Ver todas" under it */
+.strip .more.whole b{font-size:clamp(26px,2.4vw,38px);line-height:1.2;text-transform:uppercase}
+.strip .more.whole .all{display:none}
 /* ---------- the home page's Fotos strip: the latest album, on black between the Radar and Contrate ---------- */
 .fo .h2{font-size:clamp(64px,10vw,168px)}
 .fo-sub{max-width:420px;color:#bbb;font-size:18px;line-height:1.55}
@@ -864,6 +867,7 @@ a:hover .pile .p3,a:focus-visible .pile .p3{transform:rotate(10deg) translate(11
 /* Fotos on smaller screens */
 @media (max-width:1100px){
   .albs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  /* three photos, on both strips (stripEnd() in pages.js counts on it) */
   .strip{grid-template-columns:repeat(4,minmax(0,1fr))}
   .strip a:nth-child(n+4):not(.more){display:none}
   .vw-film{display:none}
@@ -885,7 +889,7 @@ a:hover .pile .p3,a:focus-visible .pile .p3{transform:rotate(10deg) translate(11
   .tagme .badge{display:none}
   .strip{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
   .strip a{border-radius:10px}
-  .strip a:nth-child(n+3):not(.more){display:none}
+  .strip a:nth-child(n+3):not(.more){display:none} /* two on the event's page (stripEnd() counts on it) */
   /* the rows hide their type on phones; the photo count stays, under the venue */
   .row.ph{grid-template-areas:"d t go" "d v go" "d ph go"}
   .row .tag.ph{display:inline-flex;grid-area:ph;justify-self:start;margin-top:6px;min-height:28px}

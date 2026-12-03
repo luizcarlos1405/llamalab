@@ -466,17 +466,20 @@
   const viewerOpen = () => Boolean(vw.el && !vw.el.hidden);
   const escHtml = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-  /* "+35", the album's photos a strip leaves out (an event's page, the home page's Fotos):
-     smaller screens show fewer of them (site.css), so it's counted here from the ones in sight,
-     and again when the window changes size. The page comes with the count for a computer's
-     screen. */
+  /* "+35", the album's photos a strip leaves out (an event's page, the home page's Fotos), or
+     "Ver o álbum" when it shows them all: smaller screens show fewer of them (site.css), so it's
+     counted here from the ones in sight, and again when the window changes size. The page comes
+     with the count for a computer's screen. */
   function countStrips() {
     $$('.strip[data-photos]').forEach((strip) => {
-      const b = $('.more b', strip);
-      if (!b) return;
+      const tile = $('.more', strip);
+      if (!tile) return;
       const seen = $$(':scope > a:not(.more)', strip).filter((a) => a.getClientRects().length).length;
-      const text = `+${Number(strip.dataset.photos) - seen}`;
+      const left = Number(strip.dataset.photos) - seen;
+      const b = $('b', tile);
+      const text = left > 0 ? `+${left}` : 'Ver o álbum';
       if (b.textContent !== text) b.textContent = text;
+      tile.classList.toggle('whole', left <= 0);
     });
   }
 

@@ -194,8 +194,9 @@ save the photos and post them on Instagram. Albums stay on the site for good, li
 - **On the event's page:** "Ver as 40 fotos" leads its buttons, and a strip of the first photos sits before "Mais
   rolês", its last tile counting the rest ("+35"). Smaller screens show fewer photos (the home page's strip keeps its
   five on phones, in two rows), and the count follows on both strips: the page comes with a computer's, and
-  `site.js` counts it again from the photos in sight (`countStrips()`). In the agenda's "Já rolou", an event with an
-  album shows its photo count, in red.
+  `site.js` counts it again from the photos in sight (`countStrips()`). The tile is there whenever a width can hide a
+  photo, even in an album of 3 or 4, and reads "Ver o álbum" when the strip shows them all (`stripEnd()` in
+  `src/render/pages.js`). In the agenda's "Já rolou", an event with an album shows its photo count, in red.
 - **Sizes:** each photo is saved 1080 px wide at most (what Instagram shows; a 2:3 portrait goes to 1620 px tall),
   about 100 to 300 KB as WebP, plus a small copy (440 px tall) for the rows: about 6 to 15 MB an album.
 - **In the admin:** the Fotos tab. Picking the event from the agenda fills in the album's name, date, place and type.
