@@ -156,6 +156,29 @@
     "author": ""
   },
   {
+    "id": "cario-green",
+    "name": "Cario Green",
+    "role": "Artista visual, muralista, DJ e Produtor Cultural",
+    "area": "Artes visuais, Música, Produção cultural",
+    "date": "2026-12-03",
+    "photo": {
+      "src": "images/artistas/cario-green-vkww.webp",
+      "alt": "Retrato de Cario Green",
+      "w": 960,
+      "h": 1200
+    },
+    "summary": "",
+    "body": "Caio Green (nome artístico de Caio Mendes) é um artista visual, muralista, grafiteiro, designer gráfico, DJ e produtor cultural com forte atuação na cena urbana de Campo Grande.\n\nNatural do interior de São Paulo (região de Ribeirão Preto) e radicado na capital sul-mato-grossense, ele deixou a carreira em agências de publicidade para se dedicar integralmente à arte e à cultura.\n\nMistura elementos do grafite, realismo, design e cultura popular, destacando-se por murais de grandes dimensões com cores vibrantes e formas orgânicas. Suas obras valorizam as raízes de Mato Grosso do Sul, retratando a fauna pantaneira (como araras-vermelhas e onças-pintadas), paisagens naturais e a cultura dos povos indígenas do estado.\n\nUtiliza recursos tecnológicos em seus processos criativos, como o uso de óculos de realidade virtual para projetar e ampliar seus desenhos em superfícies monumentais.",
+    "video": "",
+    "links": [
+      {
+        "label": "Instagram",
+        "url": "https://www.instagram.com/ocaiogreen/"
+      }
+    ],
+    "author": ""
+  },
+  {
     "id": "chimichangas",
     "name": "Chimichangas",
     "role": "Banda de rock alternativo",
