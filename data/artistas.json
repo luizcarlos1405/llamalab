@@ -653,6 +653,29 @@
     "author": ""
   },
   {
+    "id": "ludmila-lopes",
+    "name": "Ludmila Lopes",
+    "role": "Artista cênica, palhaça e arte-educadora",
+    "area": "Circo, Teatro, Produção cultural",
+    "date": "2026-12-03",
+    "photo": {
+      "src": "images/artistas/ludmila-lopes-eiqx.webp",
+      "alt": "Retrato de Ludmila Lopes",
+      "w": 960,
+      "h": 1200
+    },
+    "summary": "",
+    "body": "Artista cênica, palhaça e arte-educadora atuante na cena cultural de Dourados (MS). Sua área de atuação é o circo, teatro de rua e projetos sociais.\n\nTrabalha diretamente com a ocupação de espaços públicos e a democratização do acesso à cultura. Integra iniciativas como a Trupiorr (com espetáculos como Fuzarca) e já colaborou em projetos ao lado do Circo Le Chapeau, levando apresentações para diferentes bairros e cidades de Mato Grosso do Sul e até para festivais de rua em outros estados, como no Acre.\n\nAtua desde 2019 no Projeto Japuká (parte dos Embaixadores do Riso do Programa Múltiplas Infâncias) em Dourados. A iniciativa desenvolve atividades ligadas ao circo, corpo, escuta e território junto a crianças, incluindo ações na Escola Municipal Indígena Lacuí Roque Isnard.  Além de estar em cena, também participa da parte técnica e de produção da cultura local, tendo atuado como operadora de áudio em projetos artísticos da região",
+    "video": "",
+    "links": [
+      {
+        "label": "Instagram",
+        "url": "https://www.instagram.com/lubolada/"
+      }
+    ],
+    "author": ""
+  },
+  {
     "id": "lumace",
     "name": "Lumacê",
     "role": "Cantora, compositora, multi-instrumentista e educadora musical",
