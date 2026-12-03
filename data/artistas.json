@@ -1065,6 +1065,29 @@
     "author": "Kati Duarte"
   },
   {
+    "id": "soulsamba",
+    "name": "SoulSamba",
+    "role": "Grupo de samba",
+    "area": "Música",
+    "date": "2026-12-03",
+    "photo": {
+      "src": "images/artistas/soulsamba-pix5.webp",
+      "alt": "Retrato de SoulSamba",
+      "w": 736,
+      "h": 920
+    },
+    "summary": "",
+    "body": "Banda de samba e pagode fundada em 2019 na cidade de Dourados, Mato Grosso do Sul. O grupo se destaca na cena musical local por unir a tradição do samba raiz a influências contemporâneas e clássicos do pagode.\n\nO repertório mistura samba de raiz, sucessos do pagode dos anos 90 e releituras modernas, garantindo apresentações animadas voltadas para festas e rodas de samba.\n\nA banda é presença frequente em festivais culturais de Dourados, como o *Festival de Todos os Povos (FESTOP)* na Praça Antônio João , além de tocar em feijoadas, eventos beneficentes e casas noturnas da região.\n\nO grupo costuma participar de ações sociais, apresentações solidárias e eventos ligados à valorização da cultura popular e afro-brasileira na cidade.",
+    "video": "",
+    "links": [
+      {
+        "label": "Instagram",
+        "url": "https://www.instagram.com/gpsoulsamba/"
+      }
+    ],
+    "author": ""
+  },
+  {
     "id": "tarsila-bonelli",
     "name": "Társila Bonelli",
     "role": "",
