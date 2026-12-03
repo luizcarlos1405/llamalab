@@ -531,8 +531,9 @@ input:focus,textarea:focus{outline:0;border-color:var(--k);box-shadow:0 0 0 4px 
   .item{flex-wrap:wrap}
   .item-main{gap:12px}
   .item-main .badges{align-self:flex-start}
-  /* the whole title, on as many lines as it needs, a word longer than the line broken */
-  .item-text h3{white-space:normal;overflow-wrap:anywhere}
+  /* the whole title, on as many lines as it needs, a word longer than the line broken with a
+     hyphen where Portuguese allows one (the page is lang="pt-BR"), anywhere only as a last resort */
+  .item-text h3{white-space:normal;overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
   .item-date{width:auto}
   .item-actions{width:100%;padding:0 8px 12px;justify-content:flex-end}
   .page-grid{grid-template-columns:1fr}
