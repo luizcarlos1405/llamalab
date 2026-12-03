@@ -996,6 +996,29 @@
     "author": "Kati Duarte"
   },
   {
+    "id": "tarsila-bonelli",
+    "name": "Társila Bonelli",
+    "role": "",
+    "area": "Circo, Produção cultural, Teatro",
+    "date": "2026-12-03",
+    "photo": {
+      "src": "images/artistas/tarsila-bonelli-vsb5.webp",
+      "alt": "Retrato de Társila Bonelli",
+      "w": 600,
+      "h": 750
+    },
+    "summary": "",
+    "body": "Társila Bonelli (Társila Bonelli Calegari Paulino) é uma artista cênica, bailarina, coreógrafa, diretora, produtora e gestora cultural de Dourados (MS), fundadora e presidente do Sucata Cultural e integrante da Cia. Theastai de Artes Cênicas.\n\nÉ licenciada em Artes Cênicas pela Universidade Federal da Grande Dourados (UFGD), bacharel em Direito e pós-graduada em Dança e Consciência Corporal pela Faculdade Metrocamp (Campinas-SP) e possui formação em balé clássico pela Academia Anna Pavlowa e desenvolve pesquisas artísticas há mais de 15 anos, integrando linguagens de dança, teatro e circo.\n\nEm 2026, representou o estado de Mato Grosso do Sul no XVII Fórum Nacional de Dança.\n\nÉ sócia-fundadora, gestora e presidente do Instituto de Desenvolvimento Artístico e Social Sucata Cultural, um dos principais espaços culturais independentes de Dourados, onde atua na produção de eventos, mostras (como a *Mostra Dança em Cia*) e coordenação de oficinas de balé, circo, tecido acrobático e teatro.\n\nAtua nos palcos e nas ruas com a Cia. Theastai, destacando-se em espetáculos de acrobacia aérea, dança vertical e palhaçaria, como a personagem *Palhaça Tarzica* na peça *\"Balança, Mas Não Cai\"*.\n\nParticipa ativamente de debates e ações voltadas à profissionalização da classe artística e à implementação de políticas culturais no município, como rodas de conversa sobre a Lei da Dança em parceria com o poder público e entidades locais.",
+    "video": "",
+    "links": [
+      {
+        "label": "Instagram",
+        "url": "https://www.instagram.com/tarsilabonelli/"
+      }
+    ],
+    "author": ""
+  },
+  {
     "id": "tatiana-varela",
     "name": "Tatiana Varela",
     "role": "Diretora, Produtora, Fotógrafa, Videógrafa, Diretora de Fotografia, Animadora, Pós-produtora e Desenhadora Gráfica",
