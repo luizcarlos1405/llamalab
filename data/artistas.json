@@ -354,9 +354,14 @@
     },
     "summary": "Cantor, compositor, professor e produtor cultural nascido em Dourados (MS). Atuante na cena musical sul-mato-grossense desde o fim dos anos 1990, é vocalista da banda Dagata & Os Aluízios, considerada uma das mais longevas em atividade na cidade.",
     "body": "Cantor, compositor, professor e produtor cultural nascido em Dourados (MS). Atuante na cena musical sul-mato-grossense desde o fim dos anos 1990, é vocalista da banda Dagata & Os Aluízios, considerada uma das mais longevas em atividade na cidade. Com uma trajetória marcada pelo rock autoral e pelas influências da cultura regional, lançou álbuns que se tornaram referências da música independente do estado e também atua na promoção da cultura local, sendo idealizador do Festival de Todos os Povos (Festop).",
-    "video": "",
-    "links": [],
-    "author": "Kati Duarte"
+    "video": "https://www.youtube.com/watch?v=OrIfUMrFo40&list=RDOrIfUMrFo40&start_radio=1",
+    "links": [
+      {
+        "label": "Instagram",
+        "url": "https://www.instagram.com/dagataeals/"
+      }
+    ],
+    "author": ""
   },
   {
     "id": "giani-torres",
