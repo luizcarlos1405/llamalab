@@ -497,6 +497,24 @@
     "author": "Kati Duarte"
   },
   {
+    "id": "joao-rocha",
+    "name": "João Rocha",
+    "role": "Ator, palhaço, bailarino, acrobata, diretor teatral e produtor cultural",
+    "area": "Circo, Teatro, Produção cultural",
+    "date": "2026-12-03",
+    "photo": {
+      "src": "images/artistas/joao-rocha-44k7.webp",
+      "alt": "Retrato de João Rocha",
+      "w": 960,
+      "h": 1200
+    },
+    "summary": "",
+    "body": "Nascido em 1989 em Dourados (MS), é um multiartista brasileiro com mais de 15 anos de carreira nas artes cênicas, atuando como ator, palhaço, bailarino, acrobata, diretor teatral e produtor cultural.\n\nÉ graduado em Artes Cênicas pela Universidade Federal da Grande Dourados (UFGD), sua trajetória combina teatro, palhaçaria, balé clássico, dança contemporânea e técnicas circenses como acrobacia, trampolim acrobático, parada de mão, malabarismo e equilibrismo. Em 2024, foi o único artista de Mato Grosso do Sul selecionado para uma residência artística nacional de dois meses focada no aperfeiçoamento em trampolim acrobático e parada de mão.\n\nÉ fundador do instituto, que gerencia o Ponto de Cultura Sucata Cultural em Dourados, promovendo eventos, formação e difusão de teatro, circo e dança na região, além de ser fundador da Cia. Theastai de Artes Cênicas e possui passagens marcantes pelo Circo Le Chapeau e pela Cia. Blanche Torres de Dança, com espetáculos reconhecidos nacionalmente.\n\n**O Grande Salto** é seu primeiro espetáculo solo, que une o risco do trampolim acrobático ao humor da palhaçaria, circulando por festivais no Centro-Oeste e Norte do país.\n\n**Ensaio para o Fim do Mundo** é um espetáculo com texto, direção e atuação próprios, estreou em outubro de 2026 em Três Lagoas (MS) acompanhado de oficinas e intercâmbios culturais.\n\n**Circulação nacional:** Além de apresentações em Mato Grosso do Sul, participa frequentemente de festivais, oficinas e intercâmbios em outros estados, como Bahia e Rondônia.",
+    "video": "",
+    "links": [],
+    "author": ""
+  },
+  {
     "id": "jonavo",
     "name": "Jonavo",
     "role": "cantor, compositor e multi-instrumentista",
