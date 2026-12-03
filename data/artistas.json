@@ -1111,6 +1111,29 @@
     "author": ""
   },
   {
+    "id": "tati-toma",
+    "name": "Tati Toma",
+    "role": "Ilustradora e ceramista",
+    "area": "Artes visuais",
+    "date": "2026-12-03",
+    "photo": {
+      "src": "images/artistas/tati-toma-dhhv.webp",
+      "alt": "Retrato de Tati Toma",
+      "w": 960,
+      "h": 1200
+    },
+    "summary": "",
+    "body": "Durante o período da pandemia, ela buscou uma nova forma de expressão e reinvenção profissional. Começou explorando ilustrações e colagens até descobrir e se apaixonar pela cerâmica artesanal.\nCriou o Intento Studio em 2022 em Campo Grande, espaço onde desenvolve sua produção autoral e artesanal.\n\nSuas peças combinam funcionalidade e estética, unindo cerâmica utilitária e decorativa com ilustrações autorais e formas escultóricas.\n\nA artista define o trabalho com o barro não apenas como uma profissão, mas como um meio de conexão pessoal e expressão criativa.",
+    "video": "",
+    "links": [
+      {
+        "label": "Instagram",
+        "url": "https://www.instagram.com/tatittoma/"
+      }
+    ],
+    "author": ""
+  },
+  {
     "id": "tatiana-varela",
     "name": "Tatiana Varela",
     "role": "Diretora, Produtora, Fotógrafa, Videógrafa, Diretora de Fotografia, Animadora, Pós-produtora e Desenhadora Gráfica",
