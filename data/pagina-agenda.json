@@ -1,3 +1,13 @@
 {
-  "lead": "Shows, teatro, saraus, feiras, exposições e festivais: tudo que rola em Dourados e região, num lugar só."
+  "lead": "Shows, teatro, saraus, feiras, exposições e festivais: tudo que rola em Dourados e região, num lugar só.",
+  "highlights": {
+    "eyebrow": "Não dá pra perder",
+    "title": "Destaques do mês"
+  },
+  "invite": {
+    "title": "Seu evento aqui",
+    "text": "Quer o seu rolê nos destaques da agenda? Fala com a LLama.",
+    "button": "Fale com a LLama",
+    "message": "Oi, LLama! Quero colocar meu evento nos Destaques do mês da agenda: "
+  }
 }

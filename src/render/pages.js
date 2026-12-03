@@ -1,14 +1,14 @@
 // Every public page. Each function takes a page context (see context.js) and
 // returns a complete HTML document.
 
-import { esc, excerpt, stripMarkdown, fmtShort, fmtLong, fmtWeekdayLong, fmtTime, fmtHours, eventStop, weekday, WEEKDAYS, parseDate, monthLabel, isUpcoming, splitList, commaList, youtubeId, addDays, capitalize, waLink, slugify, MONTHS } from '../util.js';
+import { esc, excerpt, stripMarkdown, fmtShort, fmtLong, fmtWeekdayLong, fmtTime, fmtHours, eventStop, eventEnd, weekday, WEEKDAYS, WEEKDAYS_SHORT, parseDate, monthLabel, isUpcoming, splitList, commaList, youtubeId, addDays, capitalize, waLink, slugify, MONTHS, MONTHS_SHORT } from '../util.js';
 import { renderMarkdown } from '../markdown.js';
 import { SITE } from '../config.js';
 import { COLLECTIONS } from '../schema.js';
 import { layout } from './layout.js';
 import {
-  split, ribbons, stage, pageHero, breadcrumbs, img, row, posterFollower, calendar, calendarList, eventUrl, eventLine, card, interviewUrl, interviewNo,
-  quoteHtml, newsFeature, newsItem, chips, categoriesOf, shareBox, badge, rolêLink, llama, wordmark, hash,
+  split, ribbons, stage, pageHero, breadcrumbs, img, row, posterFollower, calendar, calendarList, eventUrl, eventWhere, eventLine, card, interviewUrl, interviewNo,
+  quoteHtml, newsFeature, newsItem, chips, categoriesOf, shareBox, badge, rolêLink, contactLink, llama, llamaFallback, wordmark, hash,
   albumUrl, albumCard, albumCover, photoCount, photoGrid, pile, tagMe, instagramOf, ICON_SAVE, ICON_SHARE, mark,
 } from './parts.js';
 
@@ -65,7 +65,7 @@ export function homePage(P) {
   const next = P.upcoming.find((ev) => ev.featured) || P.upcoming[0];
   const p = next && parseDate(next.date);
   const nextHtml = next
-    ? `<a class="next" href="${eventUrl(P, next)}"><b>${String(p.d).padStart(2, '0')}</b><span><small>Próximo rolê · ${esc(WEEKDAYS[weekday(next.date)].split('-')[0])}${next.time ? ` ${esc(fmtTime(next.time))}` : ''}</small><em>${esc(next.title)}</em></span></a>`
+    ? `<a class="next" href="${eventUrl(P, next)}"><b>${String(p.d).padStart(2, '0')}</b><span><small>Próximo rolê · ${esc(WEEKDAYS[weekday(next.date)].split('-')[0])}${next.time ? ` ${esc(fmtTime(next.time))}` : ''}</small><em>${esc(next.title)}</em>${next.sponsored ? '<small class="pat">Patrocinado</small>' : ''}</span></a>`
     : '';
   // In the preview, data-f-top: the stage stays put while the page slides up over it, so its
   // fields are only whole at the very top (src/admin/spotlight.js scrolls there).
@@ -215,6 +215,37 @@ function contratePanel(P) {
 
 /* ================= AGENDA ================= */
 
+// The highlights (03/12/2026): up to 5 events still to happen marked Destaque, the nearest
+// first, in a strip above the list; a paid one says so. While there are fewer than 5, the last
+// card invites others in, on WhatsApp. Without any, there's no strip. Its texts are the Agenda
+// page's (Páginas → Agenda), these when left empty. A card goes when its event ends
+// (data-until, site.js), and the strip when they all have.
+const HIGHLIGHTS_MOST = COLLECTIONS.agenda.fields.find((f) => f.key === 'featured').max;
+const HIGHLIGHTS = { eyebrow: 'Não dá pra perder', title: 'Destaques do mês' };
+const INVITE = { title: 'Seu evento aqui', text: 'Quer o seu rolê nos destaques da agenda? Fala com a LLama.', button: 'Fale com a LLama', message: 'Oi, LLama! Quero colocar meu evento nos Destaques do mês da agenda: ' };
+const or = (value, fallback) => String(value || '').trim() || fallback;
+
+function highlightsStrip(P) {
+  const list = P.upcoming.filter((ev) => ev.featured).slice(0, HIGHLIGHTS_MOST);
+  if (!list.length) return '';
+  const page = P.data['pagina-agenda'] || {};
+  const hl = page.highlights || {};
+  const inv = page.invite || {};
+  const card = (ev) => {
+    const p = parseDate(ev.date);
+    const when = [MONTHS_SHORT[p.m - 1], WEEKDAYS_SHORT[weekday(ev.date)], ev.time && fmtTime(ev.time)].filter(Boolean).join(' · ');
+    const flyer = ev.image && ev.image.src ? img(P, ev.image, { alt: ev.image.alt || `Flyer de ${ev.title}` }) : llamaFallback();
+    return `<a class="dm-card" href="${eventUrl(P, ev)}" data-until="${esc(eventEnd(ev))}"><div class="dm-img">${flyer}${ev.sponsored ? '<span class="dm-pat">Patrocinado</span>' : ''}</div><div class="dm-info"><p class="dm-d"><b>${String(p.d).padStart(2, '0')}</b><span>${esc(when)}</span></p><h3>${esc(ev.title)}</h3><p class="dm-v">${esc(eventWhere(ev) || 'Dourados')}</p></div></a>`;
+  };
+  const invite = list.length < HIGHLIGHTS_MOST
+    ? `<a class="dm-card dm-ask" href="${esc(contactLink(P, or(inv.message, INVITE.message)))}" target="_blank" rel="noopener"${mark(P, 'invite.message')}><span class="dm-ask-ic" aria-hidden="true">✺</span><p class="dm-ask-t"${mark(P, 'invite.title')}>${esc(or(inv.title, INVITE.title))}</p><p${mark(P, 'invite.text')}>${esc(or(inv.text, INVITE.text))}</p><span class="btn btn-k btn-sm"${mark(P, 'invite.button')}>${esc(or(inv.button, INVITE.button))} <span class="arr">→</span></span></a>`
+    : '';
+  return `<div class="wrap dm">
+    <div class="dm-head"><p class="eyebrow"${mark(P, 'highlights.eyebrow')}><span class="live"></span>${esc(or(hl.eyebrow, HIGHLIGHTS.eyebrow))}</p><h2${mark(P, 'highlights.title')}>${esc(or(hl.title, HIGHLIGHTS.title))}</h2></div>
+    <div class="dm-row">${list.map(card).join('')}${invite}</div>
+  </div>`;
+}
+
 export function agendaPage(P) {
   const t = parseDate(P.today);
   const months = new Map();
@@ -242,6 +273,7 @@ export function agendaPage(P) {
     f: { lead: 'lead' },
   })}
 <section class="panel light sec">
+  ${highlightsStrip(P)}
   <div class="wrap agenda-layout">
     <div class="dates-wrap">
       ${chips(categoriesOf(P.upcoming, 'category'), 'Filtrar por tipo de evento')}
@@ -297,12 +329,14 @@ export function eventPage(P, ev) {
   const where = [ev.venue, ev.address, ev.city].filter(Boolean).join(' — ');
   const mapQuery = [ev.venue, ev.address, ev.city || 'Dourados', 'MS'].filter(Boolean).join(', ');
   const acts = splitList(ev.lineup);
+  // a paid highlight's own links say so, to search engines too
+  const rel = ev.sponsored ? 'sponsored noopener' : 'noopener';
   const rows = [
     ['Quando', `${esc(whenText)}${ev.time ? ` · ${esc(fmtHours(ev))}` : ''}`, ['date', 'endDate', 'time', 'endTime']],
     where && ['Onde', `${esc(where)}${ev.venue || ev.address ? ` · <a href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(mapQuery)}" target="_blank" rel="noopener">ver no mapa ↗</a>` : ''}`, ['venue', 'address', 'city']],
     ev.price && ['Entrada', esc(ev.price), ['price']],
     acts.length && ['Atrações', esc(acts.join(' · ')), ['lineup']],
-    ev.link && ['Link', `<a href="${esc(ev.link)}" target="_blank" rel="noopener">${esc(ev.linkLabel || ev.link.replace(/^https?:\/\/(www\.)?/, '').split(/[/?#]/)[0])} ↗</a>`, ['link', 'linkLabel']],
+    ev.link && ['Link', `<a href="${esc(ev.link)}" target="_blank" rel="${rel}">${esc(ev.linkLabel || ev.link.replace(/^https?:\/\/(www\.)?/, '').split(/[/?#]/)[0])} ↗</a>`, ['link', 'linkLabel']],
   ].filter(Boolean);
   const v = hash(ev.id) % 5;
   const media = ev.image && ev.image.src
@@ -316,12 +350,12 @@ export function eventPage(P, ev) {
   <div class="phero-in phero-grid">
     <div>
       ${breadcrumbs(P, [['Agenda', P.href('agenda/')], [ev.title, '', 'title']])}
-      <div class="tags">${ev.category ? `<span class="tag"${mark(P, 'category')}>${esc(ev.category)}</span>` : ''}${ev.price ? `<span class="tag r"${mark(P, 'price')}>${esc(ev.price)}</span>` : ''}${past ? '<span class="stamp-past">Já rolou</span>' : ''}</div>
+      <div class="tags">${ev.category ? `<span class="tag"${mark(P, 'category')}>${esc(ev.category)}</span>` : ''}${ev.price ? `<span class="tag r"${mark(P, 'price')}>${esc(ev.price)}</span>` : ''}${ev.sponsored ? `<span class="tag pat"${mark(P, 'sponsored')}>Patrocinado</span>` : ''}${past ? '<span class="stamp-past">Já rolou</span>' : ''}</div>
       <h1 class="h2 ${titleSize(ev.title, 20, 40)}" data-split${mark(P, 'title')}>${split(ev.title)}</h1>
       <div class="when" data-r style="--d:150ms"${mark(P, 'date')}><b>${String(p.d).padStart(2, '0')}</b><span>${esc(MONTHS[p.m - 1])} · ${p.y}<small${mark(P, 'time', 'endTime', 'endDate')}>${esc(WEEKDAYS[weekday(ev.date)])}${ev.time ? ` · ${esc(fmtHours(ev))}` : ''}${multi ? ` · até ${esc(fmtShort(ev.endDate, false))}` : ''}</small><small${mark(P, ev.venue ? 'venue' : 'city')}>${esc(ev.venue || ev.city || '')}</small></span></div>
       <div class="btns" data-r style="--d:250ms;margin-top:30px">
         ${album ? `<a class="btn btn-red" href="${albumUrl(P, album)}">Ver as ${esc(photoCount(album))} <span class="arr">→</span></a>` : ''}
-        ${ev.link ? `<a class="btn ${album ? 'btn-ghost' : 'btn-red'}" href="${esc(ev.link)}" target="_blank" rel="noopener"${mark(P, 'link', 'linkLabel')}>${esc(ev.linkLabel || 'Mais informações')} <span class="arr">→</span></a>` : ''}
+        ${ev.link ? `<a class="btn ${album ? 'btn-ghost' : 'btn-red'}" href="${esc(ev.link)}" target="_blank" rel="${rel}"${mark(P, 'link', 'linkLabel')}>${esc(ev.linkLabel || 'Mais informações')} <span class="arr">→</span></a>` : ''}
         ${past ? '' : `<a class="btn btn-solid" href="${esc(googleCalendarLink(ev))}" target="_blank" rel="noopener">Salvar na agenda <span class="arr">→</span></a>`}
         <button class="btn btn-ghost" type="button" data-share="${esc(url)}" data-title="${esc(ev.title)}">Compartilhar</button>
       </div>

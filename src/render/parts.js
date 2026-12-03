@@ -32,8 +32,13 @@ export function mark(P, ...paths) {
 // button, 'top'): WhatsApp with a ready-made message, falling back to e-mail, then to
 // the Contrate page.
 export function rolêLink(P, which = 'event') {
-  const { cta = {}, contact = {}, top = {} } = P.site;
-  const message = { event: cta.eventMessage, interview: cta.interviewMessage, top: top.message }[which];
+  const { cta = {}, top = {} } = P.site;
+  return contactLink(P, { event: cta.eventMessage, interview: cta.interviewMessage, top: top.message }[which]);
+}
+
+// The same with any message (the invite in the Agenda's highlights).
+export function contactLink(P, message) {
+  const { contact = {} } = P.site;
   return waLink(contact.whatsapp, message) || (contact.email ? `mailto:${contact.email}` : P.href('contrate/'));
 }
 

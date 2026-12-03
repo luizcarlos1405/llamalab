@@ -9,7 +9,7 @@
 
 import { COLLECTIONS, SINGLETONS, normalize, validate } from '../schema.js';
 import { REPO, mediaUrl } from '../config.js';
-import { jsonFile, imageRefs, imageRefsAt, slugify, uniqueSlug } from '../util.js';
+import { jsonFile, imageRefs, imageRefsAt, slugify, uniqueSlug, todayISO, isUpcoming } from '../util.js';
 import { kv, images as imageStore } from './idb.js';
 import { decodeBase64Text, blobToBase64 } from './github.js';
 import * as r2 from './r2.js';
@@ -635,15 +635,20 @@ export function validateAll(data = state.working) {
       seen.add(item.id);
       for (const p of validate(t.fields, item)) problems.push({ type: name, id: item.id, title: titleOf(name, item), message: p.message });
     }
-    // A switch on in at most `max` items (the interviews' Destaque). Saving a form keeps to it,
-    // but undoing in the Painel the change that took it from another one doesn't, nor do the
-    // drafts of an outdated admin. Its link goes to the list, which badges the marked ones.
+    // A switch on in at most `max` items (the interviews' Destaque; the events', among those
+    // still to happen). Saving a form keeps to it, but undoing in the Painel the change that took
+    // it from another one doesn't, nor do the drafts of an outdated admin. Its link goes to the
+    // list, which badges the marked ones.
+    const today = todayISO();
     for (const f of t.fields.filter((x) => x.type === 'boolean' && x.max)) {
-      const on = data[name].filter((item) => item[f.key]);
+      const on = data[name].filter((item) => item[f.key] && (!f.upcoming || isUpcoming(item, today)));
       if (on.length <= f.max) continue;
       const names = new Intl.ListFormat('pt-BR').format(on.map((item) => `“${titleOf(name, item)}”`));
-      const off = ['uma', 'duas', 'três'][on.length - f.max - 1] || String(on.length - f.max);
-      problems.push({ type: name, title: t.label, message: `${f.label}: no máximo ${f.max}. Estão marcadas: ${names}. Desmarque ${off}.` });
+      const extra = on.length - f.max;
+      const message = f.upcoming
+        ? `${f.label}: no máximo ${f.max} eventos ao mesmo tempo. Estão marcados: ${names}. Desmarque ${['um', 'dois', 'três'][extra - 1] || extra}.`
+        : `${f.label}: no máximo ${f.max}. Estão marcadas: ${names}. Desmarque ${['uma', 'duas', 'três'][extra - 1] || extra}.`;
+      problems.push({ type: name, title: t.label, message });
     }
   }
   for (const [name, t] of Object.entries(SINGLETONS)) {

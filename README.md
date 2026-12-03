@@ -371,6 +371,18 @@ Páginas) and **Admin**.
   `featuredLeaving()` in `src/admin/app.js`). Undoing only the one taken out leaves 4 marked (so can an outdated
   admin's drafts): publishing then stops, naming them, until one is unmarked (`validateAll()` in
   `src/admin/store.js`).
+- **Destaque and Patrocinado** (events, 03/12/2026): up to 5 events still to happen marked Destaque fill the
+  "Destaques do mês" strip at the top of the Agenda page, the nearest first (`highlightsStrip()` in
+  [`src/render/pages.js`](src/render/pages.js)); while there are fewer than 5, its last card invites others in, on
+  WhatsApp. The nearest marked one is also the home page's "Próximo rolê". An event leaves the strip when it ends,
+  in the browser (`data-until`) until the daily rebuild. Unlike the interviews', the switch counts only events still
+  to happen and takes it from none, since some highlights are paid: turning it on while 5 others are there names
+  them under it, the paid ones said, and the event can't be saved with it on until one of them is unmarked
+  (`upcoming` on the field; `featuredFull()` in `src/admin/app.js`). Publishing stops too when more than 5 are
+  marked (an outdated admin's drafts, a date moved). Patrocinado marks a paid highlight, in money or in kind: the
+  event gets the "Patrocinado" label on its strip card, on the home page's pill and on its own page, whose links to
+  it then carry `rel="sponsored"`. A copy (Duplicar) starts with both off. The strip's texts, the invite's and its
+  WhatsApp message are the Agenda page's, in Páginas; left empty, they're the usual ones.
 - **The form and the preview point at each other** (`src/admin/spotlight.js`). The field in focus rings its places
   in the preview, with its name, and the preview scrolls there unless one is in sight; in a long text the ring
   follows the paragraph the cursor is in. A field with no place on the page says why instead (empty, or where it
@@ -383,7 +395,8 @@ Páginas) and **Admin**.
   note, or a mark names a field that's gone. It isn't part of the build, so it never stops a deploy.
 - **Páginas** has one card per page, in the order of the site's menu: Capa e contatos (the home page settings, the
   radio's stations, contacts), Agenda, Radar Cultural, Backstage, Artistas and Fotos (the text under each page's
-  title, one form per page; left empty, the page has none), Sobre and Contrate.
+  title, one form per page; left empty, the page has none; the Agenda's also has the texts of its highlights strip),
+  Sobre and Contrate.
 - **Post da agenda** (Agenda → Post para o Instagram) turns the events of a date range into the "Agenda
   cultural" carousel the team posts on Instagram (see below).
 - **Drafts** survive reloads and closing the tab: data and staged images are kept in IndexedDB, and so is a

@@ -170,6 +170,7 @@ img{max-width:100%}
 .next span{display:flex;flex-direction:column;gap:3px;font:600 15px/1.15 var(--sans);min-width:0}
 .next small{font:600 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--g)}
 .next em{font-style:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.next small.pat{align-self:flex-start;margin-top:3px;padding:4px 8px;border-radius:999px;background:var(--w);color:var(--k);font-size:10px;letter-spacing:.16em}
 .ribbons{position:absolute;z-index:5;left:0;right:0;bottom:-1px;pointer-events:none}
 /* as tall as the stage's proportions ask; the SVG covers the width and keeps its middle, which
    on a 16:10 window is exactly the 1440 units of the original ribbons (see ribbons() in parts.js) */
@@ -239,6 +240,7 @@ main{position:relative;z-index:2}
 .row .v span:last-child{color:#6b6b6b}
 .tag{justify-self:start;display:inline-flex;align-items:center;min-height:32px;padding:0 14px;border-radius:999px;border:1.5px solid currentColor;font:700 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
 .tag.r{background:var(--r2);border-color:var(--r2);color:var(--w)}
+.tag.pat{background:var(--w);color:var(--k);border-color:var(--w)}
 .go{width:56px;height:56px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;font-size:22px;transition:transform .5s var(--spring),background .3s,border-color .3s}
 .row:hover .go{transform:rotate(-45deg);background:var(--r);border-color:var(--r)}
 .row.past{opacity:.72}
@@ -266,6 +268,32 @@ main{position:relative;z-index:2}
 .agenda-foot{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:40px;flex-wrap:wrap}
 .agenda-foot p{color:#555;max-width:520px}
 .agenda-layout{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:clamp(30px,4vw,60px);align-items:start}
+/* the highlights, above the list: up to 5 cards, and the invite while there are fewer */
+.sec>.wrap.dm{margin-bottom:clamp(56px,6vw,96px)}
+.dm-head{margin-bottom:clamp(18px,2vw,26px)}
+.dm-head .eyebrow{margin-bottom:12px}
+.dm-head h2{font:400 clamp(40px,4.2vw,64px)/.9 var(--disp);text-transform:uppercase;overflow-wrap:anywhere}
+.dm-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,1.4vw,20px)}
+.dm-card{position:relative;display:flex;flex-direction:column;border-radius:22px;overflow:hidden;background:var(--k);color:var(--w);transition:transform .45s var(--spring)}
+.dm-card:hover{transform:translateY(-6px)}
+.dm-img{position:relative;aspect-ratio:4/5;background:#1e1e1e;overflow:hidden}
+.dm-img img{display:block;width:100%;height:100%;object-fit:cover;transition:scale .6s var(--ease)}
+.dm-card:hover .dm-img img{scale:1.04}
+.dm-img .sun{position:absolute;width:52%;aspect-ratio:1;border-radius:50%;background:var(--r);right:12%;top:12%}
+.dm-img .ll-fb{position:absolute;left:50%;bottom:-6%;width:48%;transform:translateX(-50%)}
+.dm-pat{position:absolute;left:12px;top:12px;padding:8px 12px;border-radius:999px;background:rgba(10,10,10,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);font:700 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--w)}
+.dm-info{flex:1;display:flex;flex-direction:column;gap:10px;padding:16px 18px 20px}
+.dm-d{display:flex;align-items:center;gap:10px}
+.dm-d b{font:400 42px/.8 var(--disp);color:var(--r)}
+.dm-d span{font:700 11px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.dm-info h3{font:400 clamp(20px,1.7vw,26px)/.95 var(--disp);text-transform:uppercase;overflow-wrap:anywhere}
+.dm-v{margin-top:auto;font:500 14px/1.3 var(--sans);color:#9a9a9a}
+.dm-ask{justify-content:center;gap:14px;padding:26px clamp(16px,1.6vw,24px);background:transparent;color:var(--k);border:1.5px dashed rgba(10,10,10,.35)}
+.dm-ask-ic{font-size:30px;line-height:1;color:var(--r)}
+.dm-ask-t{font:400 clamp(30px,2.6vw,40px)/.9 var(--disp);text-transform:uppercase;overflow-wrap:anywhere}
+.dm-ask p:not(.dm-ask-t){font-size:15px;line-height:1.4;color:#555}
+/* a long label wraps inside the card rather than out of it */
+.dm-ask .btn{align-self:flex-start;max-width:100%;margin-top:6px;white-space:normal}
 .cal{position:sticky;top:100px;border-radius:28px;background:var(--k);color:var(--w);padding:22px 22px 24px}
 .cal-h{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px}
 .cal-h b{font:400 40px/.9 var(--disp);text-transform:uppercase}
@@ -922,6 +950,10 @@ a:hover .pile .p3,a:focus-visible .pile .p3{transform:rotate(10deg) translate(11
   .burger{display:flex}
   .agenda-layout{grid-template-columns:1fr}
   .cal{position:relative;top:0;max-width:420px}
+  /* the highlights slide sideways */
+  .dm-row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1*var(--pad));padding:0 var(--pad) 4px;scroll-padding-inline:var(--pad);scrollbar-width:none}
+  .dm-row::-webkit-scrollbar{display:none}
+  .dm-card{flex:0 0 240px;scroll-snap-align:start}
   .detail{grid-template-columns:1fr}
   .aside{position:static;flex-direction:row;flex-wrap:wrap}
   .aside .box{flex:1 1 240px}

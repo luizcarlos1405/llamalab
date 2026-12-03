@@ -1033,32 +1033,48 @@ function editorShell({ back, backLabel, title, badges = [], actions = [], form, 
 // never from this one; saving does that too, so both changes wait in "Para publicar". An item
 // that already had it when the form opened leaves the others as they are. The ones that lose
 // it: one, unless drafts from an older admin marked more.
-const featuredMax = (type) => (COLLECTIONS[type].fields.find((f) => f.key === 'featured' && f.type === 'boolean') || {}).max;
+// The events' (`upcoming`: 5 at the same time, the Agenda's strip, 03/12/2026) counts only the
+// events still to happen, and takes it from none, since some are paid: the editor picks which
+// one leaves. Until then, this one can't be saved with it on.
+const featuredField = (type) => COLLECTIONS[type].fields.find((f) => f.key === 'featured' && f.type === 'boolean' && f.max);
 function featuredLeaving(type, existing, model) {
-  const max = featuredMax(type);
-  if (!max || !model.featured || (existing && existing.featured)) return [];
+  const f = featuredField(type);
+  if (!f || f.upcoming || !model.featured || (existing && existing.featured)) return [];
   const others = store.state.working[type].filter((it) => it.featured && (!existing || it.id !== existing.id));
-  return others.sort(COLLECTIONS[type].sort).slice(max - 1);
+  return others.sort(COLLECTIONS[type].sort).slice(f.max - 1);
+}
+// With `upcoming`: the others in the highlights, when there's no room for this one; else null.
+function featuredFull(type, existing, model) {
+  const f = featuredField(type);
+  const today = todayISO();
+  if (!f || !f.upcoming || !model.featured || !model.date || !isUpcoming(model, today)) return null;
+  const others = store.state.working[type].filter((it) => it.featured && isUpcoming(it, today) && (!existing || it.id !== existing.id));
+  return others.length >= f.max ? others.sort(COLLECTIONS[type].sort) : null;
 }
 
-// The note under the switch, while it's on and takes it from another: which one, and why.
-// Drawn again on every change to the form.
+// The note under the switch, while it's on and takes it from another (which one, and why), or
+// while there's no room for it (the ones there, the paid ones said). Drawn again on every
+// change to the form.
 function featuredNote(type, existing, model, formEl) {
-  const max = featuredMax(type);
-  const field = max && formEl.querySelector('.field[data-path="featured"]');
+  const f = featuredField(type);
+  const field = f && formEl.querySelector('.field[data-path="featured"]');
   if (!field) return () => {};
   const note = h('p', { class: 'fd-note', role: 'status' });
+  const list = (items, paid) => new Intl.ListFormat('pt-BR').format(items.map((it) => `“${store.titleOf(type, it)}”${paid && it.sponsored ? ' (patrocinado)' : ''}`));
   return () => {
+    const full = featuredFull(type, existing, model);
     const leaving = featuredLeaving(type, existing, model);
-    if (!leaving.length) {
+    if (full) {
+      note.textContent = `Já são ${full.length} eventos em destaque: ${list(full, true)}. Para destacar este, tire o destaque de um deles antes de salvar.`;
+    } else if (leaving.length) {
+      // the others marked: those that stay, and those that leave
+      const marked = f.max - 1 + leaving.length;
+      const many = leaving.length > 1;
+      note.textContent = `Já são ${marked} em destaque. Ao salvar, ${list(leaving)} ${many ? 'saem' : 'sai'} do destaque, por ${many ? 'serem as mais antigas' : 'ser a mais antiga'} delas.`;
+    } else {
       note.remove();
       return;
     }
-    // the others marked: those that stay, and those that leave
-    const marked = max - 1 + leaving.length;
-    const many = leaving.length > 1;
-    const names = new Intl.ListFormat('pt-BR').format(leaving.map((it) => `“${store.titleOf(type, it)}”`));
-    note.textContent = `Já são ${marked} em destaque. Ao salvar, ${names} ${many ? 'saem' : 'sai'} do destaque, por ${many ? 'serem as mais antigas' : 'ser a mais antiga'} delas.`;
     if (!note.isConnected) field.append(note);
   };
 }
@@ -1078,7 +1094,7 @@ function itemEditor(type, id, query) {
     model = clone(existing);
   } else {
     const copyOf = query.get('copia') && store.find(type, query.get('copia'));
-    model = copyOf ? { ...clone(copyOf), date: '', featured: false } : emptyItem(t.fields, todayISO());
+    model = copyOf ? { ...clone(copyOf), date: '', featured: false, sponsored: false } : emptyItem(t.fields, todayISO());
     delete model.id;
   }
   const original = JSON.stringify(normalize(t.fields, model));
@@ -1146,6 +1162,14 @@ function itemEditor(type, id, query) {
       toast('Confira os campos marcados em vermelho.', 'error');
       return;
     }
+    // no room in the events' highlights: the note under the switch says which ones are there
+    const full = featuredFull(type, existing, item);
+    if (full) {
+      const el = form.el.querySelector('.field[data-path="featured"]');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      toast(`Já são ${full.length} eventos em destaque: desligue o Destaque deste ou tire o de outro evento antes de salvar.`, 'error');
+      return;
+    }
     // the one the note named loses its Destaque, counted before this one is in
     const leaving = featuredLeaving(type, existing, item);
     const savedId = store.saveItem(type, item, existing ? existing.id : null);
@@ -1203,7 +1227,7 @@ function pagesView() {
     h('h2', null, s.label),
     h('p', null, {
       site: 'Abertura da capa, faixas, textos da agenda, do Backstage e das fotos, rodapé, contatos e redes.',
-      'pagina-agenda': 'A página Agenda: o texto embaixo do título.',
+      'pagina-agenda': 'A página Agenda: o texto embaixo do título e os da faixa dos destaques.',
       'pagina-radar-cultural': 'A página do Radar Cultural: o texto embaixo do título.',
       'pagina-backstage': 'A página Backstage: o texto embaixo do título.',
       'pagina-artistas': 'A página Artistas: o texto embaixo do título.',

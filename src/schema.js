@@ -23,7 +23,9 @@
 //
 // A boolean with `max` (the interviews' Destaque) is on in at most that many items of its
 // collection: turning it on in one more turns it off in the oldest of the others, and the
-// admin's form says so first (src/admin/app.js).
+// admin's form says so first (src/admin/app.js). With `upcoming` (the events' Destaque), only
+// the events still to happen count, and the form doesn't take it from any: it asks the editor
+// to pick which one leaves, since some of them are paid.
 //
 // A field's `offPage` is for the admin's live preview, where the field in focus lights up its
 // places on the page (src/admin/spotlight.js): when it has none there, the note says where it
@@ -84,7 +86,17 @@ export const COLLECTIONS = {
       { key: 'image', label: 'Flyer', type: 'image', slot: 'flyer', hint: 'O flyer aparece inteiro, sem corte.' },
       { key: 'link', label: 'Link de ingressos ou informações', type: 'url', placeholder: 'https://…' },
       { key: 'linkLabel', label: 'Texto do botão do link', type: 'text', maxLength: 30, placeholder: 'Comprar ingresso', offPage: 'o botão só aparece quando tem um link.' },
-      { key: 'featured', label: 'Destacar na capa', type: 'boolean', hint: 'O próximo evento destacado vira o "Próximo rolê" no topo da capa.', offPage: 'destaca o evento na capa, como o "Próximo rolê".' },
+      // the Agenda page's strip, up to 5 at the same time (03/12/2026); paid ones say so
+      {
+        key: 'featured', label: 'Destaque', type: 'boolean', max: 5, upcoming: true,
+        hint: 'Até 5 eventos ao mesmo tempo, na faixa “Destaques do mês”, no topo da Agenda, o mais próximo primeiro. Quando o evento passa, ele sai da faixa e libera a vaga. O mais próximo também vira o “Próximo rolê” no topo da capa.',
+        offPage: 'põe o evento na faixa dos destaques, no topo da Agenda, e o mais próximo vira o “Próximo rolê” da capa.',
+      },
+      {
+        key: 'sponsored', label: 'Patrocinado', type: 'boolean',
+        hint: 'Marque quando o destaque foi pago, em dinheiro ou em troca (ingressos, permuta). O evento ganha a etiqueta “Patrocinado” na faixa, no “Próximo rolê” da capa e na página dele. Destaque sem pagamento, como o de um evento beneficente, fica sem.',
+        offPage: 'ligado, o evento ganha a etiqueta “Patrocinado” aqui, na faixa dos destaques e no “Próximo rolê” da capa.',
+      },
     ],
   },
 
@@ -363,13 +375,37 @@ export const SINGLETONS = {
     ],
   },
 
+  // The Agenda page also has the strip of the highlights (03/12/2026). Its texts fall back to
+  // these placeholders when left empty.
   'pagina-agenda': {
     name: 'pagina-agenda',
     file: 'data/pagina-agenda.json',
     label: 'Agenda',
     route: 'agenda',
     collection: 'agenda',
-    fields: [PAGE_LEAD],
+    fields: [
+      PAGE_LEAD,
+      {
+        key: 'highlights', label: 'Destaques do mês', type: 'group',
+        hint: 'A faixa no topo da página, com os próximos eventos marcados como Destaque, até 5. Se um texto ficar vazio, volta o de sempre.',
+        offPage: 'a faixa só aparece quando algum evento que ainda vai rolar está marcado como Destaque.',
+        fields: [
+          { key: 'eyebrow', label: 'Linha de cima', type: 'text', maxLength: 40, placeholder: 'Não dá pra perder' },
+          { key: 'title', label: 'Título', type: 'text', maxLength: 30, placeholder: 'Destaques do mês' },
+        ],
+      },
+      {
+        key: 'invite', label: 'Convite na faixa', type: 'group',
+        hint: 'O último cartão da faixa, enquanto ela tem menos de 5 eventos. O botão abre o WhatsApp com a mensagem pronta. Se um texto ficar vazio, volta o de sempre.',
+        offPage: 'o convite só aparece na faixa dos destaques, enquanto ela tem menos de 5 eventos.',
+        fields: [
+          { key: 'title', label: 'Título', type: 'text', maxLength: 24, placeholder: 'Seu evento aqui' },
+          { key: 'text', label: 'Texto', type: 'textarea', maxLength: 120, placeholder: 'Quer o seu rolê nos destaques da agenda? Fala com a LLama.' },
+          { key: 'button', label: 'Botão', type: 'text', maxLength: 18, placeholder: 'Fale com a LLama' },
+          { key: 'message', label: 'Mensagem pronta do WhatsApp', type: 'textarea', maxLength: 200, placeholder: 'Oi, LLama! Quero colocar meu evento nos Destaques do mês da agenda: ' },
+        ],
+      },
+    ],
   },
 
   'pagina-radar-cultural': {

@@ -591,9 +591,13 @@
     setupAlbum();
     countStrips();
 
-    /* events that already ended (the daily rebuild also moves them) */
+    /* events that already ended (the daily rebuild also moves them), and the Agenda's
+       highlights once none is left */
     $$('[data-until]').forEach((el) => {
       if (el.dataset.until < today) el.remove();
+    });
+    $$('.dm').forEach((strip) => {
+      if (!$('.dm-card:not(.dm-ask)', strip)) strip.remove();
     });
 
     /* the offline page, which the service worker shows for pages this device hasn't saved */
