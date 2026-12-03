@@ -202,6 +202,29 @@
     "author": ""
   },
   {
+    "id": "codinome-winchester",
+    "name": "codinome winchester",
+    "role": "Banda de rock alternativo",
+    "area": "Música",
+    "date": "2026-12-03",
+    "photo": {
+      "src": "images/artistas/codinome-winchester-lzj4.webp",
+      "alt": "Retrato de codinome winchester",
+      "w": 768,
+      "h": 960
+    },
+    "summary": "",
+    "body": "Formada por Fillipe Saldanha (Sal) - Vocal; Paula Fregatto - Guitarra e voz; Arthur Maximilliano - Guitarra; Guilherme Napa - Bateria e voz e Gabriel Penajo - Baixo, a Codinome Winchester é uma banda de rock autoral fundada em Campo Grande (MS) que mistura influências do rock clássico e psicodélico dos anos 1970 com indie, pós-punk e blues.\n\nO grupo surgiu em 2013 a partir de apresentações em festas e eventos da Universidade Federal de Mato Grosso do Sul (UFMS), inicialmente com o nome apenas de \"Winchester\".\n\nConsolidou-se nas casas noturnas da capital sul-mato-grossense e dividiu palco com nomes como Cachorro Grande, Vanguart, Supercombo, Scalene e Far From Alaska.\n\nGanhou visibilidade fora do estado ao figurar entre as bandas mais votadas do país no concurso *Temos Vagas*, do festival Lollapalooza, e ao gravar sessões ao vivo em estúdios renomados, como a Toca do Bandido (no Rio de Janeiro) e o Estúdio Showlivre.",
+    "video": "https://www.youtube.com/watch?v=84wjRcCpBxY",
+    "links": [
+      {
+        "label": "Instagram",
+        "url": "https://www.instagram.com/codinomewinchester/"
+      }
+    ],
+    "author": ""
+  },
+  {
     "id": "damata",
     "name": "Damata",
     "role": "Muralista, desenhista, MC e produtora cultural",
