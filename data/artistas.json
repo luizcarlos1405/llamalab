@@ -862,6 +862,29 @@
     "author": "Kati Duarte"
   },
   {
+    "id": "p-v-sanches",
+    "name": "P. V. Sanches",
+    "role": "Produtor musical, guitarrista e professor de musica",
+    "area": "Música, Educador musical",
+    "date": "2026-12-03",
+    "photo": {
+      "src": "images/artistas/p-v-sanches-h623.webp",
+      "alt": "Retrato de P. V. Sanches",
+      "w": 774,
+      "h": 967
+    },
+    "summary": "",
+    "body": "PV Sanches é músico, produtor musical e professor de guitarra e violão, à frente do No PV Produções. Com uma trajetória marcada por sensibilidade artística e excelência técnica, PV tem atuado em diversos projetos como produtor, diretor musical, guitarrista e violonista.\n\nEntre seus trabalhos mais recentes estão o EP Te Amo Mas Preciso Ir Embora, da cantora Nana Coloral (2025), onde assinou produção musical, captação, mixagem, masterização e também participou como instrumentista. Também produziu a faixa Anatomia do Amor da banda Dagata e os Pé Vermeio, e colaborou com artistas como Igor Além, João Martinelli, Giani Torres e Léo Verão, tanto em estúdio quanto em apresentações ao vivo.\n\nCom um olhar atento ao detalhe e uma escuta refinada, PV Sanches transforma ideias em som com autenticidade e profissionalismo.\n\nSua experiência vai além do estúdio, com forte presença nos palcos como instrumentista ao vivo. Acompanhou artistas como André Pantera, Gref Wolf, Wall Rocha, Giani Torres, Paulinho Dourado, Anna Paula Loes, Léo Verão, Hanna Lopes, Nana Coloral e JP. Desde os 14 anos atuando profissionalmente, integrou bandas como Pé na Porta, Cara ou Coroa, Aki Jam, André Pantera e os Cor de Rosa, Anna e os 2, Dig Cookies e Roleta Russa. Foi músico residente da casa de shows Jangoo por cinco anos, consolidando sua versatilidade e domínio técnico em diferentes estilos musicais.\n\nPV também é fundador e integrante do projeto Domingão Sem Faustão, que une música e entretenimento de forma criativa. Participou da gravação do audiovisual do grupo Não Tem Hora, reforçando seu envolvimento com a cena musical independente. Com uma escuta refinada e atenção aos detalhes, PV Sanches segue transformando ideias em som com autenticidade, profissionalismo e respeito ao processo criativo de cada artista.",
+    "video": "",
+    "links": [
+      {
+        "label": "instagram",
+        "url": "https://www.instagram.com/pvsanches/"
+      }
+    ],
+    "author": ""
+  },
+  {
     "id": "parresio",
     "name": "Parrésio",
     "role": "Rapper, Grafiteiro, Editor de vídeo e Artista Visual",
