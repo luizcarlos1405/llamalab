@@ -1,5 +1,28 @@
 [
   {
+    "id": "alice-hellman",
+    "name": "Alice Hellman",
+    "role": "",
+    "area": "",
+    "date": "2026-12-03",
+    "photo": {
+      "src": "images/artistas/alice-hellman-6l3g.webp",
+      "alt": "Retrato de Alice Hellman",
+      "w": 828,
+      "h": 1035
+    },
+    "summary": "",
+    "body": "É uma artista plástica, muralista e musicista sul-mato-grossense, reconhecida nacional e internacionalmente por suas obras de arte urbana, pinturas em tela e projetos ligados à natureza e cultura regional.\n\nComeçou a pintar aos seis anos de idade, assinando sua primeira tela em 1997, após ser incentivada pela mãe a fazer aulas de pintura e musicoterapia e é formada em Artes Visuais pela Universidade Federal de Mato Grosso do Sul (UFMS). Teve seu primeiro contato com o grafite em 2011, durante a faculdade, e logo passou a se destacar em concursos de pintura mural em Campo Grande.",
+    "video": "",
+    "links": [
+      {
+        "label": "Instagram",
+        "url": "https://www.instagram.com/alicehellmann/"
+      }
+    ],
+    "author": ""
+  },
+  {
     "id": "ana-paula-lopes",
     "name": "Ana Paula Lopes",
     "role": "Cantora de Samba e MPB",
@@ -640,6 +663,29 @@
       {
         "label": "Instagram",
         "url": "https://www.instagram.com/pizza_noise/"
+      }
+    ],
+    "author": ""
+  },
+  {
+    "id": "rafael-mareco",
+    "name": "Rafael Mareco",
+    "role": "Artista visual, grafiteiro, cenógrafo, diretor de arte",
+    "area": "Artes visuais, Cenografia, Teatro",
+    "date": "2026-12-03",
+    "photo": {
+      "src": "images/artistas/rafael-mareco-ro5c.webp",
+      "alt": "Retrato de Rafael Mareco",
+      "w": 358,
+      "h": 447
+    },
+    "summary": "",
+    "body": "Estudou Artes Visuais na UFMS e começou a se aprofundar no grafite por volta dos 16 anos. Participou do coletivo Mundo Doido (MD) e também desenvolve trabalho no Studio Mareco.\n\nÉ conhecido por painéis e fachadas coloridas espalhados por Campo Grande, como o mural na Avenida Hiroshima, a homenagem aos 125 anos da capital na Orla Morena e intervenções em estabelecimentos como o Laricas Cultural e o The Bar. Em sua estética, une personagens, simbolismos e reflexões sobre sonhos, propósito e transformação pessoal, mesclando cor e narrativa visual.\n\nAlém das artes visuais, atua como cenógrafo, diretor de arte e ator, tendo iniciado no teatro com a Cia Assimétrica, atuado no Programa Vocacional e assinado direção de arte e cenografia em montagens como A Menina e o Fim.",
+    "video": "",
+    "links": [
+      {
+        "label": "Instagram",
+        "url": "https://www.instagram.com/rafaelmareco/"
       }
     ],
     "author": ""
