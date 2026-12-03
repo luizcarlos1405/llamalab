@@ -556,15 +556,16 @@ function quoteBy(it) {
 }
 
 // One of them: its number and areas, the quote and who said it (or the title), the summary,
-// the way in and the photo, which `flip` puts on the left.
+// the way in and the photo, which `flip` puts on the left. Who said it is the block's heading,
+// with a byline's look; the button says which interview it opens, for a screen reader.
 function featuredBlock(P, it, flip) {
   const url = interviewUrl(P, it);
   return `<div class="phero-grid bs-feat${flip ? ' flip' : ''}">
     <div>
       <p class="eyebrow">${esc([interviewNo(P, it), it.area].filter(Boolean).join(' · '))} · Em destaque</p>
-      ${it.quote ? `<p class="quote-big" data-r style="margin-top:18px">“${quoteHtml(it.quote, it.highlight)}”</p><p class="byline" style="color:#6b6b6b">${esc(quoteBy(it))}</p>` : `<h2 class="h2 s" data-r>${esc(it.title)}</h2>`}
+      ${it.quote ? `<p class="quote-big" data-r style="margin-top:18px">“${quoteHtml(it.quote, it.highlight)}”</p><h2 class="byline" style="color:#6b6b6b">${esc(quoteBy(it))}</h2>` : `<h2 class="h2 s" data-r>${esc(it.title)}</h2>`}
       ${it.summary ? `<p class="lead" style="margin-top:22px;max-width:620px">${esc(excerpt(it.summary, 260))}</p>` : ''}
-      <div class="btns" style="margin-top:28px"><a class="btn btn-k" href="${url}">Ler a entrevista <span class="arr">→</span></a></div>
+      <div class="btns" style="margin-top:28px"><a class="btn btn-k" href="${url}" aria-label="${esc(`Ler a entrevista: ${it.title}`)}">Ler a entrevista <span class="arr">→</span></a></div>
     </div>
     <a href="${url}" class="media-glow" aria-label="${esc(`${interviewNo(P, it)} · ${it.title}`)}"><div class="media cover">${it.photo ? img(P, it.photo) : ''}<span class="num">${esc(interviewNo(P, it))}</span></div></a>
   </div>`;
