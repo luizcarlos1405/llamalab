@@ -256,7 +256,7 @@ export const SINGLETONS = {
         key: 'top', label: 'Botão do topo', type: 'group',
         hint: 'Fica no topo de todas as páginas e, no celular, embaixo do menu. Abre o WhatsApp com a mensagem pronta.',
         fields: [
-          { key: 'label', label: 'Texto do botão', type: 'text', maxLength: 20, placeholder: 'Fale com a LLama' },
+          { key: 'label', label: 'Texto do botão', type: 'text', maxLength: 18, placeholder: 'Fale com a LLama' },
           { key: 'message', label: 'Mensagem pronta do WhatsApp', type: 'textarea', maxLength: 200, placeholder: 'Oi, LLama! Vim pelo site e queria falar sobre: ' },
         ],
       },
