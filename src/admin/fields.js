@@ -520,7 +520,8 @@ function areasField(field, id, get, set) {
   const buttons = new Map();
   const listId = nextId();
   const options = h('datalist', { id: listId });
-  const input = h('input', { id, type: 'text', placeholder: 'Outra área', 'aria-label': 'Outra área', list: listId, maxlength: field.maxLength, autocomplete: 'off', spellcheck: 'true' });
+  // no maxlength: the box takes several areas at once, and the limit is each one's (addTyped())
+  const input = h('input', { id, type: 'text', placeholder: 'Outra área', 'aria-label': 'Outra área', list: listId, autocomplete: 'off', spellcheck: 'true' });
   const addBtn = h('button', { type: 'button', class: 'btn btn-ghost btn-sm', onclick: () => addTyped() }, 'Adicionar');
   const count = h('span', { class: 'count' });
 
@@ -556,25 +557,42 @@ function areasField(field, id, get, set) {
     set(list.join(', '));
     draw();
   };
-  // what's in the box: an area, or several with commas; each one marked, while there's room
+  // the field's message under it (validate()'s) for an area too long to go in, which the box
+  // keeps, to be shortened; it goes once what's in the box fits, unless the form put another
+  const tooLong = (name) => Boolean(field.maxLength) && name.length > field.maxLength;
+  const longMessage = `${field.label}: cada uma com no máximo ${field.maxLength} caracteres.`;
+  const showError = (on) => {
+    const el = input.closest('.field');
+    const err = el && el.querySelector(':scope > .err');
+    if (!err || (!on && (err.hidden || err.textContent !== longMessage))) return;
+    el.classList.toggle('invalid', on);
+    err.textContent = longMessage;
+    err.hidden = !on;
+  };
+  // what's in the box: an area, or several with commas; each one marked, while there's room.
+  // Only what gets marked joins the chips.
   const addTyped = () => {
     const typed = commaList(input.value.replace(/\s+/g, ' '));
-    input.value = '';
+    const long = typed.filter(tooLong);
+    input.value = long.join(', ');
+    showError(long.length > 0);
     const left = [];
     let last = null;
-    for (const name of typed) {
+    for (const name of typed.filter((a) => !tooLong(a))) {
       const k = key(name);
-      if (!pool.has(k)) pool.set(k, (field.suggestions || []).find((s) => key(s) === k) || name);
+      const known = pool.get(k) || (field.suggestions || []).find((s) => key(s) === k) || name;
       const list = marked();
       if (list.some((a) => key(a) === k)) last = k;
       else if (list.length < max) {
-        set([...list, pool.get(k)].join(', '));
+        if (!pool.has(k)) pool.set(k, known);
+        set([...list, known].join(', '));
         last = k;
-      } else left.push(pool.get(k));
+      } else left.push(known);
     }
     draw();
-    if (left.length) toast(`São até ${max} áreas: ${new Intl.ListFormat('pt-BR').format(left)} ${left.length > 1 ? 'ficaram desmarcadas' : 'ficou desmarcada'}.`);
-    // the box again, for one more; when that was the last one there's room for, its chip
+    if (left.length) toast(`São até ${max} áreas: ${new Intl.ListFormat('pt-BR').format(left)} ${left.length > 1 ? 'ficaram de fora' : 'ficou de fora'}.`);
+    // the box again, for one more (or to shorten one); when that was the last one there's room
+    // for, its chip
     const next = input.disabled ? buttons.get(last) : input;
     if (next) next.focus();
   };
@@ -582,6 +600,9 @@ function areasField(field, id, get, set) {
     if (e.key !== 'Enter') return;
     e.preventDefault();
     addTyped();
+  });
+  input.addEventListener('input', () => {
+    if (!commaList(input.value).some(tooLong)) showError(false);
   });
   draw();
   return { controls: [group, h('div', { class: 'area-add' }, input, options, addBtn)], count };
