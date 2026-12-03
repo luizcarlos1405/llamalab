@@ -142,7 +142,11 @@ function adopt(remote) {
   state.loadedAt = new Date().toISOString();
 }
 
-// Loads what's published and replays the saved drafts on top of it.
+// Loads what's published and replays the saved drafts on top of it, also when nothing was
+// published since they were saved: an outdated admin (the one the service worker still had,
+// after a deploy) saves its drafts without the fields it doesn't know, and replayed, those keep
+// their published value instead of coming back empty, as edits nobody made. Drafts this admin
+// saved on this same version come back as they were.
 export async function init(gh) {
   const remote = await loadRemote(gh);
   const draft = await kv.get('draft');
@@ -150,8 +154,6 @@ export async function init(gh) {
   state.conflicts = [];
   if (!draft || !draft.working) {
     state.working = clone(remote.data);
-  } else if (draft.headSha === remote.headSha) {
-    state.working = normalizeData(draft.working);
   } else {
     const { result, conflicts } = merge(normalizeData(draft.base), normalizeData(draft.working), remote.data);
     state.working = result;
@@ -178,10 +180,13 @@ export async function initOffline() {
 
 // When the connection comes back: loads what's published now and replays the drafts on it,
 // like init(), but without reloading the staged images (the forms on screen show them).
-// Returns the conflicts found, if someone else changed the same items meanwhile.
+// Returns the conflicts found, if someone else changed the same items meanwhile. Nothing
+// published meanwhile leaves them as they are, unless the admin started without internet from
+// drafts an outdated admin saved: their published version, as that admin read it, lacks what
+// it didn't know, so they're replayed too (init()).
 export async function refresh(gh) {
   const remote = await loadRemote(gh);
-  if (remote.headSha === state.headSha) {
+  if (remote.headSha === state.headSha && eq(state.base, remote.data)) {
     adopt(remote);
     await persist(false);
     return [];
@@ -189,17 +194,22 @@ export async function refresh(gh) {
   const { result, conflicts } = merge(state.base, state.working, remote.data);
   adopt(remote);
   state.working = result;
-  // A conflict found again takes the version published now, which "Usar a publicada" puts back,
-  // and keeps the rest (where a moved item came from: this merge sees it where it is now). It
-  // stays the same object, so a dialog that's already open still resolves it.
+  addConflicts(conflicts);
+  changed();
+  return conflicts;
+}
+
+// Conflicts found when drafts are replayed again. One found again takes the version published
+// now, which "Usar a publicada" puts back, and keeps the rest (where a moved item came from:
+// this merge sees it where it is now). It stays the same object, so a dialog that's already
+// open still resolves it.
+function addConflicts(conflicts) {
   const key = (c) => `${c.type}/${c.id || c.key}`;
   const waiting = new Map(state.conflicts.map((c) => [key(c), c]));
   for (const c of conflicts) {
     if (waiting.has(key(c))) Object.assign(waiting.get(key(c)), { title: c.title, mine: c.mine, theirs: c.theirs });
   }
   state.conflicts = [...state.conflicts, ...conflicts.filter((c) => !waiting.has(key(c)))];
-  changed();
-  return conflicts;
 }
 
 async function loadStaged() {
@@ -224,12 +234,17 @@ async function markUploaded(path) {
   if (rec) await imageStore.set(path, { ...rec, uploaded: true });
 }
 
-// Re-reads the drafts another tab saved. Images that tab published (their records are gone)
-// stop being staged here too. Returns whether it published meanwhile: then what's published
-// has to be loaded again (app.js does), or this tab would take its images for unused.
+// Re-reads the drafts another tab saved, replayed on what's published as init() does: that tab
+// may run an outdated admin. Images that tab published (their records are gone) stop being
+// staged here too. Returns whether it published meanwhile: then what's published has to be
+// loaded again (app.js does), or this tab would take its images for unused.
 export async function reloadDrafts() {
   const draft = await kv.get('draft');
-  if (draft && draft.headSha === state.headSha) state.working = normalizeData(draft.working);
+  if (draft && draft.headSha === state.headSha) {
+    const { result, conflicts } = merge(normalizeData(draft.base), normalizeData(draft.working), state.base);
+    state.working = result;
+    addConflicts(conflicts);
+  }
   const keys = new Set(await imageStore.keys());
   for (const [path, rec] of [...state.staged]) {
     if (keys.has(path)) continue;
@@ -664,7 +679,9 @@ export async function publish(gh, { message, author, onStep = () => {} }) {
     onStep('Conferindo a versão publicada…');
     const remote = await loadRemote(gh);
     let final = state.working;
-    if (remote.headSha !== state.headSha) {
+    // someone else published meanwhile, or the drafts are still on this version as an outdated
+    // admin read it (see refresh()): they're replayed on what's published
+    if (remote.headSha !== state.headSha || !eq(state.base, remote.data)) {
       const { result, conflicts } = merge(state.base, state.working, remote.data);
       adopt(remote);
       state.working = result;

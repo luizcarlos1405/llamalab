@@ -343,7 +343,9 @@ Páginas) and **Admin**.
   (a hash of its page, modules and styles; content alone doesn't change it). Before publishing, the admin compares
   its own with the site's, and when the site's is newer it asks the editor to reload first; the drafts stay. An admin
   from before a change may not know a new content type or field, and would drop it: on 24/11/2026 one from before
-  Artistas removed the artists' photos.
+  Artistas removed the artists' photos. Its drafts lack what it doesn't know, too, so the admin that opens them next
+  (after the reload, in another tab, or back online) replays them on what's published, as it does when someone else
+  published meanwhile, even at the same commit: those fields keep their published value, and its real edits stay.
 - **Agenda, Radar Cultural, Backstage (the interviews), Artistas, Fotos** list, search, filter, create, duplicate (events), edit and remove items.
   The editor shows a live preview of the real page, at desktop or phone width.
 - **Áreas** (artists and interviews): up to 3 each. On the site each area is a tag on the item's page and a filter on
