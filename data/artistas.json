@@ -487,6 +487,29 @@
     "author": ""
   },
   {
+    "id": "lu-aku",
+    "name": "Lu Aku",
+    "role": "",
+    "area": "",
+    "date": "2026-12-03",
+    "photo": {
+      "src": "images/artistas/lu-aku-k0bb.webp",
+      "alt": "Retrato de Lu Aku",
+      "w": 960,
+      "h": 1200
+    },
+    "summary": "",
+    "body": "Lu Aku é uma artista plástica e ceramista de Dourados (MS), conhecida por criar peças autorais em barro com forte ligação à natureza, ao universo feminino e à cultura local.\n\nTrabalha com texturas, formas e cores variadas, incorporando elementos naturais como folhas coletadas no Cerrado e outros materiais para compor criações delicadas e expressivas. Atua há anos na cerâmica autoral, produzindo desde peças decorativas e utilitárias até acessórios como colares.\n\nJá apresentou trabalhos em Dourados, como a exposição *\"Entre Folhas\"* (2020), e participou de ações culturais e solidárias na região, como o *Festival Mba'e Porã* em apoio aos povos Guarani-Kaiowá",
+    "video": "",
+    "links": [
+      {
+        "label": "Instagram",
+        "url": "https://www.instagram.com/lu.aku/"
+      }
+    ],
+    "author": ""
+  },
+  {
     "id": "lumace",
     "name": "Lumacê",
     "role": "Cantora, compositora, multi-instrumentista e educadora musical",
