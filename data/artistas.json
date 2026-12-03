@@ -248,6 +248,29 @@
     "author": ""
   },
   {
+    "id": "dj-danilo-capile",
+    "name": "DJ Danilo Capilé",
+    "role": "DJ, Diretor e Produtor Cultural",
+    "area": "Música, Produção cultural, DJ",
+    "date": "2026-12-03",
+    "photo": {
+      "src": "images/artistas/dj-danilo-capile-2kaw.webp",
+      "alt": "Retrato de DJ Danilo Capilé",
+      "w": 960,
+      "h": 1200
+    },
+    "summary": "",
+    "body": "Pprodutor cultural, diretor e DJ de Dourados (MS), conhecido principalmente por seu trabalho de resgate e valorização da cultura flashback, disco music e Hip Hop na região.\n\nÉ o criador e coordenador dessa iniciativa voltada à música retrô das décadas de 1970, 1980 e 1990. Sob sua produção, o projeto promove eventos na cidade (como o *Paquera Gold Times*) reunindo diversos DJs locais para reviver a cena das antigas pistas de dança.\n\nAtua como diretor em documentários sobre a memória musical douradense, incluindo obras financiadas por leis de incentivo cultural (como a Política Nacional Aldir Blanc):\n\n- *Documentário \"Gold Times\" (2025):* Codirigido ao lado do rapper Jean Ribeiro, resgata a era da *disco music*, a moda retrô e a história das casas noturnas da cidade.\n- *História do Hip Hop em Dourados (2024):* Dirigiu o filme que retrata a trajetória do movimento na cidade desde os anos 1990, destacando pontos históricos como a antiga boate Kallwash.\n\nTambém atua na área educativa ministrando oficinas de DJ focadas na cultura *flashback* em Dourados e municípios vizinhos, como Douradina.",
+    "video": "",
+    "links": [
+      {
+        "label": "Instagram",
+        "url": "https://www.instagram.com/daniloocapileoficial/"
+      }
+    ],
+    "author": ""
+  },
+  {
     "id": "dj-julim",
     "name": "DJ Julim",
     "role": "DJ de brasilidades",
