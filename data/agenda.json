@@ -22,7 +22,8 @@
     },
     "link": "",
     "linkLabel": "",
-    "featured": false
+    "featured": false,
+    "sponsored": false
   },
   {
     "id": "feijoada-de-ogum-2026-2026-06-27",
@@ -47,7 +48,8 @@
     },
     "link": "",
     "linkLabel": "",
-    "featured": false
+    "featured": false,
+    "sponsored": false
   },
   {
     "id": "4-parada-lgbtqiapn-2026-06-27",
@@ -72,7 +74,8 @@
     },
     "link": "",
     "linkLabel": "",
-    "featured": false
+    "featured": false,
+    "sponsored": false
   },
   {
     "id": "1-ano-da-fissura-2026-06-27",
@@ -97,7 +100,8 @@
     },
     "link": "",
     "linkLabel": "",
-    "featured": false
+    "featured": false,
+    "sponsored": false
   },
   {
     "id": "baile-da-nega-2026-11-19",
@@ -117,7 +121,8 @@
     "image": null,
     "link": "",
     "linkLabel": "",
-    "featured": false
+    "featured": false,
+    "sponsored": false
   },
   {
     "id": "quinta-maluca-2026-11-19",
@@ -137,7 +142,8 @@
     "image": null,
     "link": "",
     "linkLabel": "",
-    "featured": false
+    "featured": false,
+    "sponsored": false
   },
   {
     "id": "hajj-2026-11-20",
@@ -157,7 +163,8 @@
     "image": null,
     "link": "",
     "linkLabel": "",
-    "featured": false
+    "featured": false,
+    "sponsored": false
   },
   {
     "id": "baile-de-mascaras-2026-11-21",
@@ -177,7 +184,8 @@
     "image": null,
     "link": "",
     "linkLabel": "",
-    "featured": false
+    "featured": false,
+    "sponsored": false
   },
   {
     "id": "mundo-encantado-2026-11-21",
@@ -197,7 +205,8 @@
     "image": null,
     "link": "",
     "linkLabel": "",
-    "featured": false
+    "featured": false,
+    "sponsored": false
   },
   {
     "id": "avesso-2-edicao-2026-11-27",
@@ -222,7 +231,8 @@
     },
     "link": "https://www.instagram.com/vip_producoes67/",
     "linkLabel": "Mais informações",
-    "featured": false
+    "featured": false,
+    "sponsored": false
   },
   {
     "id": "brechozada-2026-11-28",
@@ -247,7 +257,8 @@
     },
     "link": "https://www.instagram.com/p/Dfm5QzXlVgg/?img_index=1",
     "linkLabel": "Mais informações",
-    "featured": false
+    "featured": false,
+    "sponsored": false
   },
   {
     "id": "feira-caminhos-da-arte-2026-11-28",
@@ -272,7 +283,8 @@
     },
     "link": "https://www.instagram.com/p/DfuvkYoljM5/?img_index=1",
     "linkLabel": "Mais informações",
-    "featured": false
+    "featured": false,
+    "sponsored": false
   },
   {
     "id": "misturadin-2026-11-28",
@@ -297,7 +309,8 @@
     },
     "link": "https://www.instagram.com/p/DfVfHKEvZ9w/",
     "linkLabel": "Mais informações",
-    "featured": false
+    "featured": false,
+    "sponsored": false
   },
   {
     "id": "garimpo-coletivo-2026-12-05",
@@ -322,7 +335,8 @@
     },
     "link": "https://www.instagram.com/p/Df3AujmhofK/",
     "linkLabel": "Mais informações",
-    "featured": false
+    "featured": false,
+    "sponsored": false
   },
   {
     "id": "eita-pega-2026-12-06",
@@ -347,7 +361,8 @@
     },
     "link": "https://lets.events/e/06-12-eita-pega-llama-lab/",
     "linkLabel": "Comprar ingresso",
-    "featured": true
+    "featured": true,
+    "sponsored": false
   },
   {
     "id": "my-chemical-romance-2026-12-11",
@@ -372,7 +387,8 @@
     },
     "link": "https://www.instagram.com/p/DflJXLViTk2/",
     "linkLabel": "Mais informações",
-    "featured": false
+    "featured": false,
+    "sponsored": false
   },
   {
     "id": "entre-amigos-2026-12-12",
@@ -397,7 +413,8 @@
     },
     "link": "https://www.instagram.com/p/Dfs54-phVQl/",
     "linkLabel": "Mais informações",
-    "featured": false
+    "featured": false,
+    "sponsored": false
   },
   {
     "id": "3-edicao-do-forro-de-esquina-2026-12-13",
@@ -422,7 +439,8 @@
     },
     "link": "https://www.instagram.com/p/DgFxnv7h9mR/",
     "linkLabel": "Mais Informações",
-    "featured": false
+    "featured": false,
+    "sponsored": false
   },
   {
     "id": "frequency-2026-12-19",
@@ -447,7 +465,8 @@
     },
     "link": "https://www.instagram.com/p/DgIW7OTpa8y/",
     "linkLabel": "Mais Informações",
-    "featured": false
+    "featured": false,
+    "sponsored": false
   },
   {
     "id": "fresh-ink-festival-2026-12-19",
@@ -472,6 +491,7 @@
     },
     "link": "",
     "linkLabel": "",
-    "featured": false
+    "featured": false,
+    "sponsored": false
   }
 ]
