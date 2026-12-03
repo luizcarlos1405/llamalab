@@ -451,6 +451,29 @@
     "author": "Kati Duarte"
   },
   {
+    "id": "jonavo",
+    "name": "Jonavo",
+    "role": "cantor, compositor e multi-instrumentista",
+    "area": "Música, Audiovisual",
+    "date": "2026-12-03",
+    "photo": {
+      "src": "images/artistas/jonavo-71vy.webp",
+      "alt": "Retrato de Jonavo",
+      "w": 960,
+      "h": 1200
+    },
+    "summary": "",
+    "body": "Jonavo é um cantor, compositor e multi-instrumentista nascido em Campo Grande, Mato Grosso do Sul, conhecido por misturar folk, rock, MPB e influências das raízes sul-mato-grossenses (como o sertanejo e o chamamé) em um som autoral e acústico.\n\nLançou seu primeiro álbum, *Jonavo & Barulho Zen*, em 2011, produzido por Arthur Maia. Em seguida, mudou-se para São Paulo, onde ajudou a impulsionar a cena folk independente. Une o comportamento do rock e o violão/bandolim folk às vivências do Centro-Oeste, transitando também por blues, pop e música regional.\n\nJá dividiu palcos e trabalhos com nomes como Renato Teixeira, Almir Sater, Zeca Baleiro, Zé Geraldo e Jota Quest.\n\nIdealizou o festival e documentário *Folk+Brasil* e integrou o projeto itinerante *Folk na Kombi*, fez turnês pelos Estados Unidos, Canadá e Europa, incluindo datas em cidades americanas como Nova York, Boston e Chicago, além de experiências ligadas ao Rock in Rio.\n\nTambém desenvolveu o projeto audiovisual Revoada Acústica, que é também um álbum ao vivo com 17 faixas autorais que reúne participações como Renato Teixeira, Paola Karime, Lauro Pirata e DJ Itamar.",
+    "video": "https://www.youtube.com/watch?v=r9up1kvj60U&list=RDr9up1kvj60U&start_radio=1",
+    "links": [
+      {
+        "label": "Instagram",
+        "url": "https://www.instagram.com/jonavo/"
+      }
+    ],
+    "author": ""
+  },
+  {
     "id": "juanito-borges",
     "name": "Juanito Borges",
     "role": "Baterista Profissional",
