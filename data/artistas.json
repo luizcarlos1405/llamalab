@@ -156,6 +156,29 @@
     "author": ""
   },
   {
+    "id": "damata",
+    "name": "Damata",
+    "role": "Muralista, desenhista, MC e produtora cultural",
+    "area": "Artes visuais, Produção cultural",
+    "date": "2026-12-03",
+    "photo": {
+      "src": "images/artistas/damata-y9tu.webp",
+      "alt": "Retrato de Damata",
+      "w": 960,
+      "h": 1200
+    },
+    "summary": "",
+    "body": "Maria Carolina Ferreira de Sousa é uma multiartista, produtora cultural e gestora ambiental de Dourados (MS) que integra pautas socioambientais e a valorização dos povos originários às artes visuais e urbanas.\n\nIniciou sua trajetória artística em 2017. Sua produção abrange muralismo (grafite), desenho analógico, arte digital, fotografia, performance, maquiagem artística, discotecagem e rima/poesia como MC.\n\nGraduada em Gestão Ambiental, Damata une sua pesquisa acadêmica em restauração socioambiental participativa ao seu trabalho criativo. Suas obras retratam principalmente mulheres, povos originários de Mato Grosso do Sul, além da fauna e flora brasileiras.\n\nAlém de artista, atua à frente da Corante Produções, uma produtora cultural em Dourados voltada às artes visuais.",
+    "video": "",
+    "links": [
+      {
+        "label": "Instagram",
+        "url": "https://www.instagram.com/da.mataa/"
+      }
+    ],
+    "author": ""
+  },
+  {
     "id": "deb-koala",
     "name": "Deb Koala",
     "role": "Artista Visual, Tatuadora, Grafiteira e artesã",
