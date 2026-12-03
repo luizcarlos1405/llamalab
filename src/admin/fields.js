@@ -570,7 +570,8 @@ function areasField(field, id, get, set) {
     err.hidden = !on;
   };
   // what's in the box: an area, or several with commas; each one marked, while there's room.
-  // Only what gets marked joins the chips.
+  // Only what gets marked joins the chips. One there already (in use or suggested) keeps its
+  // spelling; a new one starts with a capital ("teatro de rua" → "Teatro de rua").
   const addTyped = () => {
     const typed = commaList(input.value.replace(/\s+/g, ' '));
     const long = typed.filter(tooLong);
@@ -580,7 +581,7 @@ function areasField(field, id, get, set) {
     let last = null;
     for (const name of typed.filter((a) => !tooLong(a))) {
       const k = key(name);
-      const known = pool.get(k) || (field.suggestions || []).find((s) => key(s) === k) || name;
+      const known = pool.get(k) || (field.suggestions || []).find((s) => key(s) === k) || name.charAt(0).toLocaleUpperCase('pt-BR') + name.slice(1);
       const list = marked();
       if (list.some((a) => key(a) === k)) last = k;
       else if (list.length < max) {
