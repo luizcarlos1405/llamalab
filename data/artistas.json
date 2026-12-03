@@ -317,6 +317,29 @@
     "author": ""
   },
   {
+    "id": "eliane-fraulob",
+    "name": "Eliane Fraulob",
+    "role": "Artista Visual e Tatuadora",
+    "area": "Artes visuais",
+    "date": "2026-12-03",
+    "photo": {
+      "src": "images/artistas/eliane-fraulob-y39x.webp",
+      "alt": "Retrato de Eliane Fraulob",
+      "w": 960,
+      "h": 1200
+    },
+    "summary": "",
+    "body": "Artista visual e tatuadora formada em Arquitetura e Urbanismo pela Universidade Federal de Mato Grosso do Sul (UFMS).\n\nTrabalha com artes visuais contemporâneas e tatuagem, e integra o Programa de Ateliês do Largo das Artes no Rio de Janeiro.\n\nDefine parte de sua produção como um \"abstrato experimental\", transitando entre o figurativo e o abstrato, com criações que dialogam com elementos naturais, paisagens fantasiosas e reflexões sobre natureza e condicionamentos contemporâneos, utilizando suportes como papel, tela, escultura e tatuagem.\n\nJá teve obras exibidas em galerias de cidades como Campo Grande, Bonito, Corumbá, Rio de Janeiro e São Paulo.",
+    "video": "",
+    "links": [
+      {
+        "label": "Instagram",
+        "url": "https://www.instagram.com/elianefraulob/"
+      }
+    ],
+    "author": ""
+  },
+  {
     "id": "fabricio-borges",
     "name": "Fabrício Borges",
     "role": "Diretor, Fotógrafo e Diretor de fotografia",
