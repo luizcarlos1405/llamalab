@@ -340,6 +340,29 @@
     "author": ""
   },
   {
+    "id": "emmanuel-marinho",
+    "name": "Emmanuel Marinho",
+    "role": "Poeta, ator, escritor, músico e educador ",
+    "area": "Poesia, Música, Literatura",
+    "date": "2026-12-03",
+    "photo": {
+      "src": "images/artistas/emmanuel-marinho-fe6o.webp",
+      "alt": "Retrato de Emmanuel Marinho",
+      "w": 424,
+      "h": 530
+    },
+    "summary": "",
+    "body": "Poeta, ator, escritor, músico e educador sul-mato-grossense, considerado uma das maiores referências culturais do estado. Formado em Psicologia e pós-graduado em Artes Cênicas pela UFRJ, ele mistura lirismo, humor e engajamento social ao abordar temas como terra, amor, desigualdade e identidade cultural.\n\nTeve os primeiros contatos com a poesia na infância, com a mãe professora e a avó declamadora. Começou a escrever na adolescência, em meados dos anos 1970, ganhando destaque com o poema *Índia Velha*.\n\nPublicou obras como *Ópera 3* (1980), *Cantos de Terra* (1982), *Jardim das Violetras* (1983), *Margem de Papel* (1994), *Satilírico* (1995), *Caixa de Poemas* (1997), *Caixa das Delícias* (2003) e *Encantares* (2015).\n\nUne palavra, interpretação e música em espetáculos solo (como *Margem de Papel*, *O Encantador de Palavras* e *Satilírico*) e no disco *Teré*, com parcerias de nomes como Itamar Assumpção e Alzira Espíndola. Também atuou como educador e coordenador de cultura da UFGD (2006–2011) e integra a Academia Sul-Mato-Grossense de Letras (cadeira nº 33).\n\nRecebeu prêmios como o Marçal de Souza e o Funarte de Circulação Literária, levando sua arte para diferentes regiões do Brasil e do exterior.",
+    "video": "",
+    "links": [
+      {
+        "label": "Instagram",
+        "url": "https://www.instagram.com/poeta_emmanuel/"
+      }
+    ],
+    "author": ""
+  },
+  {
     "id": "fabricio-borges",
     "name": "Fabrício Borges",
     "role": "Diretor, Fotógrafo e Diretor de fotografia",
