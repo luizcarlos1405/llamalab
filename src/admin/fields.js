@@ -538,6 +538,8 @@ function areasField(field, id, get, set) {
     const on = new Set(marked().map(key));
     const full = on.size >= max;
     count.textContent = `${on.size}/${max}`;
+    // red over the limit, like the letter counters (more than 3 come from data made elsewhere)
+    count.classList.toggle('over', on.size > max);
     for (const k of pool.keys()) chipFor(k);
     for (const [k, chip] of buttons) {
       chip.classList.toggle('on', on.has(k));
