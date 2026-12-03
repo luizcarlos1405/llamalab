@@ -27,6 +27,10 @@
 // the events still to happen count, and the form doesn't take it from any: it asks the editor
 // to pick which one leaves, since some of them are paid.
 //
+// `choice` (a news item's region) is one of `options`, [key, name] pairs, or none: the key, or
+// ''. The admin shows them as chips, one at a time. A text field with `region` (an event's
+// city) says under it which of the city filter's places it goes in (src/places.js).
+//
 // A field's `offPage` is for the admin's live preview, where the field in focus lights up its
 // places on the page (src/admin/spotlight.js): when it has none there, the note says where it
 // shows instead. On a group, it covers the group's fields.
@@ -40,6 +44,7 @@
 
 import { SPOTIFY_PLAYLIST, commaList } from './util.js';
 import { PHOTOS } from './config.js';
+import { MS_CITIES, REGIONS } from './places.js';
 
 const EVENT_TYPES = ['Show', 'Festa', 'Festival', 'Teatro', 'Sarau', 'Exposição', 'Feira', 'Oficina', 'Cinema', 'Dança', 'Circo', 'Literatura', 'Encontro'];
 const NEWS_KICKERS = ['Cena', 'Editais', 'Festivais', 'Formação', 'Música', 'Teatro', 'Artes visuais', 'Literatura', 'Cinema', 'Políticas culturais'];
@@ -75,7 +80,8 @@ export const COLLECTIONS = {
       { key: 'endDate', label: 'Termina em', type: 'date', group: 'Quando', hint: 'Só para eventos de mais de um dia, como festivais e exposições.' },
       { key: 'venue', label: 'Local', type: 'text', maxLength: 60, placeholder: 'Galpão 7', group: 'Onde' },
       { key: 'address', label: 'Endereço', type: 'text', maxLength: 120, placeholder: 'Rua, número, bairro', group: 'Onde' },
-      { key: 'city', label: 'Cidade', type: 'text', default: 'Dourados', maxLength: 40, group: 'Onde' },
+      // its place in the agenda's city filter comes from it (regionOf(), src/places.js)
+      { key: 'city', label: 'Cidade', type: 'text', default: 'Dourados', maxLength: 40, group: 'Onde', suggestions: MS_CITIES, region: true },
       { key: 'price', label: 'Entrada', type: 'text', maxLength: 30, placeholder: 'Grátis, R$ 20…' },
       { key: 'lineup', label: 'Atrações', type: 'text', maxLength: 140, hint: 'Separe com vírgulas. Aparece no cartaz.', placeholder: 'Ferrugem Elétrica, Os Tereré' },
       {
@@ -115,6 +121,12 @@ export const COLLECTIONS = {
     fields: [
       { key: 'title', label: 'Título', type: 'text', required: true, maxLength: 120 },
       { key: 'kicker', label: 'Editoria', type: 'text', suggestions: NEWS_KICKERS, maxLength: 24, placeholder: 'Cena, Editais…' },
+      // the Radar page's city filter (03/12/2026)
+      {
+        key: 'region', label: 'Região', type: 'choice', options: REGIONS,
+        hint: 'Em qual filtro do Radar a notícia aparece. Toque de novo para tirar: sem região, ela aparece só em “Tudo”, como uma notícia do estado todo.',
+        offPage: 'põe a notícia num filtro da página do Radar Cultural. Os filtros aparecem quando as notícias estão em pelo menos duas regiões.',
+      },
       { key: 'date', label: 'Data', type: 'date', required: true, default: 'today' },
       { key: 'summary', label: 'Resumo', type: 'textarea', maxLength: 300, hint: 'Uma ou duas frases. Aparece na capa e nas prévias de link.', offPage: 'aparece na capa e nas prévias de link. Nesta página, só quando é diferente do começo do texto.' },
       { key: 'image', label: 'Foto', type: 'image', slot: 'noticia' },
@@ -572,6 +584,7 @@ export function validate(fields, value, path = '') {
       if (field.maxLength && list.some((a) => a.length > field.maxLength)) problems.push({ path: p, field, message: `${field.label}: cada uma com no máximo ${field.maxLength} caracteres.` });
     }
     if (field.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) problems.push({ path: p, field, message: `${field.label}: e-mail inválido.` });
+    if (field.type === 'choice' && !field.options.some(([key]) => key === v)) problems.push({ path: p, field, message: `${field.label}: escolha uma das opções.` });
     if (field.type === 'strings' && field.maxLength) {
       v.forEach((s, i) => {
         if (String(s).length > field.maxLength) problems.push({ path: `${p}.${i}`, field, message: `${field.itemLabel || field.label} ${i + 1}: no máximo ${field.maxLength} caracteres.` });

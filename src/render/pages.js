@@ -5,6 +5,7 @@ import { esc, excerpt, stripMarkdown, fmtShort, fmtLong, fmtWeekdayLong, fmtTime
 import { renderMarkdown } from '../markdown.js';
 import { SITE } from '../config.js';
 import { COLLECTIONS } from '../schema.js';
+import { REGIONS, regionOf } from '../places.js';
 import { layout } from './layout.js';
 import {
   split, ribbons, stage, pageHero, breadcrumbs, img, row, posterFollower, calendar, calendarList, eventUrl, eventWhere, eventLine, card, interviewUrl, interviewNo,
@@ -246,6 +247,18 @@ function highlightsStrip(P) {
   </div>`;
 }
 
+// The list's filters: the events' types and, once they're in two places or more, their
+// cities' (src/places.js, the team's four, 03/12/2026). With both, each is a row with its name,
+// and an event shows when it fits both; nothing that fits both says so.
+function agendaFilters(P) {
+  const types = chips(categoriesOf(P.upcoming, 'category'), 'Filtrar por tipo de evento');
+  const places = REGIONS.filter(([k]) => P.upcoming.some((ev) => regionOf(ev.city) === k));
+  const cities = chips(places, 'Filtrar por cidade', { all: 'Todas', key: 'region' });
+  if (!types || !cities) return types || cities;
+  return `<div class="flt"><div class="flt-row"><span class="flt-l">Tipo</span>${types}</div><div class="flt-row"><span class="flt-l">Cidade</span>${cities}</div></div>
+      <div class="empty flt-none" hidden><p class="h3">Nenhum rolê com esses filtros.</p><p>Tente outro tipo ou outra cidade.</p></div>`;
+}
+
 export function agendaPage(P) {
   const t = parseDate(P.today);
   const months = new Map();
@@ -276,7 +289,7 @@ export function agendaPage(P) {
   ${highlightsStrip(P)}
   <div class="wrap agenda-layout">
     <div class="dates-wrap">
-      ${chips(categoriesOf(P.upcoming, 'category'), 'Filtrar por tipo de evento')}
+      ${agendaFilters(P)}
       ${blocks || empty}
       ${past}
       ${posterFollower()}
@@ -525,14 +538,22 @@ export function albumPage(P, a) {
 
 /* ================= RADAR CULTURAL (the news, at /radar-cultural/) ================= */
 
+// The Radar's city filter (03/12/2026): once the news are in two places or more (their field
+// Região), a row of them above the page. A place picked shows its news as cards, in place of the
+// page (data-unfiltered, data-filtered: site.js); "Tudo" brings the page back. A news item
+// without a place shows only there.
 export function newsListPage(P) {
   const lead = P.news.find((n) => n.featured) || P.news[0];
   const rest = P.news.filter((n) => n !== lead);
   const side = rest.slice(0, 3);
   const more = rest.slice(3);
+  const placed = P.news.filter((n) => n.region);
+  const places = chips(REGIONS.filter(([k]) => placed.some((n) => n.region === k)), 'Filtrar por cidade', { key: 'region' });
+  const swap = places ? ' data-unfiltered' : '';
   const content = P.news.length
-    ? `<div class="news-grid">${newsFeature(P, lead, { fresh: lead.date >= addDays(P.today, -7), tag: 'h2' })}<div class="nl">${side.map((n, i) => newsItem(P, n, i)).join('')}</div></div>
-      ${more.length ? `<div class="ncards">${more.map((n) => newsFeature(P, n)).join('')}</div>` : ''}`
+    ? `${places ? `<div class="flt"><div class="flt-row"><span class="flt-l">Cidade</span>${places}</div></div>` : ''}<div class="news-grid"${swap}>${newsFeature(P, lead, { fresh: lead.date >= addDays(P.today, -7), tag: 'h2' })}<div class="nl">${side.map((n, i) => newsItem(P, n, i)).join('')}</div></div>
+      ${more.length ? `<div class="ncards"${swap}>${more.map((n) => newsFeature(P, n)).join('')}</div>` : ''}
+      ${places ? `<div class="ncards" data-filtered hidden>${placed.map((n) => newsFeature(P, n, { region: true })).join('')}</div>` : ''}`
     : `<div class="empty"><p class="h3">Nada no radar por enquanto.</p><p>Edital, festival, estreia, inscrições abertas: a LLama Lab conta tudo por aqui. Tem uma pauta? Manda pra gente.</p><a class="btn btn-k" href="${esc(rolêLink(P))}" target="_blank" rel="noopener">Sugerir pauta <span class="arr">→</span></a></div>`;
   const main = `${pageHero(P, { crumbs: [['Radar Cultural']], eyebrow: 'Últimas do rolê', title: 'Radar Cultural', lead: leadOf(P, 'pagina-radar-cultural'), f: { lead: 'lead' } })}
 <section class="panel light sec"><div class="wrap">${content}</div></section>`;

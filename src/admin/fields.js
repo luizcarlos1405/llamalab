@@ -8,6 +8,7 @@ import { renderMarkdown } from '../markdown.js';
 import { h, add, dialog, toast, formatBytes } from './dom.js';
 import { processImage, cropDialog, slotInfo, extFor, ACCEPT } from './images.js';
 import { IMAGE_SLOTS } from '../config.js';
+import { regionOf, REGION_NAME, REGION_WHY } from '../places.js';
 import * as store from './store.js';
 import { photosField, eventField } from './photos.js';
 
@@ -142,6 +143,8 @@ function renderField(field, path, ctx) {
       const { controls, count } = areasField(field, id, get, set);
       return wrap(field, path, controls, { id, extra: count });
     }
+    case 'choice':
+      return wrap(field, path, choiceField(field, get, set), { id });
     case 'repeater':
       return wrap(field, path, repeaterField(field, path, get, ctx), { id });
     case 'group':
@@ -160,7 +163,7 @@ function renderField(field, path, ctx) {
       const control = listId
         ? h('div', null, input, h('datalist', { id: listId }, field.suggestions.map((s) => h('option', { value: s }))))
         : input;
-      return wrap(field, path, control, { id, extra: type === 'text' ? counter(field, input) : null });
+      return wrap(field, path, field.region ? [control, ...regionNote(input)] : control, { id, extra: type === 'text' ? counter(field, input) : null });
     }
   }
 }
@@ -609,6 +612,42 @@ function areasField(field, id, get, set) {
   });
   draw();
   return { controls: [group, h('div', { class: 'area-add' }, input, options, addBtn)], count };
+}
+
+/* ---------- one of a few ---------- */
+
+// One of the field's options, or none (a news item's region): a chip each, one on at a time,
+// and another tap on it takes it off. It stores the option's key, or '' for none.
+function choiceField(field, get, set) {
+  const group = h('div', { class: 'chips', role: 'group', 'aria-label': field.label });
+  const draw = () => {
+    for (const chip of group.children) {
+      const on = chip.dataset.key === get();
+      chip.classList.toggle('on', on);
+      chip.setAttribute('aria-pressed', String(on));
+    }
+  };
+  for (const [key, name] of field.options) {
+    group.append(h('button', { type: 'button', class: 'chip', dataset: { key }, onclick: () => { set(get() === key ? '' : key); draw(); } }, name));
+  }
+  draw();
+  return group;
+}
+
+// Under an event's city, as it's typed: the place of the agenda's city filter it goes in, and
+// why, for the two that aren't a city's own name (src/places.js). No city is Dourados.
+function regionNote(input) {
+  const place = h('b');
+  const why = h('p', { class: 'hint' });
+  const draw = () => {
+    const k = regionOf(input.value);
+    place.textContent = REGION_NAME[k];
+    why.textContent = REGION_WHY[k] || '';
+    why.hidden = !REGION_WHY[k];
+  };
+  input.addEventListener('input', draw);
+  draw();
+  return [h('p', { class: 'ct-note' }, 'Filtro da agenda: ', place), why];
 }
 
 /* ---------- lists ---------- */

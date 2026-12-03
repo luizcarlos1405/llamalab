@@ -383,6 +383,16 @@ Páginas) and **Admin**.
   event gets the "Patrocinado" label on its strip card, on the home page's pill and on its own page, whose links to
   it then carry `rel="sponsored"`. A copy (Duplicar) starts with both off. The strip's texts, the invite's and its
   WhatsApp message are the Agenda page's, in Páginas; left empty, they're the usual ones.
+- **The city filters** (03/12/2026), with the team's four places: Dourados, Campo Grande, Interior do MS and
+  Nacional ([`src/places.js`](src/places.js)). An event's comes from its city: Dourados and Campo Grande are their
+  own, the other 77 cities of Mato Grosso do Sul (IBGE's list, the box's suggestions) are Interior do MS, any other
+  is Nacional; accents, capitals and a trailing "MS" don't matter, and no city is Dourados. The form says under the
+  city where the event goes. On the Agenda page the filter is a second row under the type's, once the events to come
+  are in two places or more, and an event shows when it fits both (each row with its name; on phones each slides
+  sideways). A news item has its own field, Região, one of the four or none, as chips; once the news are in two
+  places or more, the Radar Cultural page has the row, and a place picked shows its news as cards in place of the
+  page ("Tudo" brings it back; a news item without a place shows only there). The items carry their place in
+  `data-region`, which `assets/site.js` filters by along with `data-cats`.
 - **The form and the preview point at each other** (`src/admin/spotlight.js`). The field in focus rings its places
   in the preview, with its name, and the preview scrolls there unless one is in sight; in a long text the ring
   follows the paragraph the cursor is in. A field with no place on the page says why instead (empty, or where it
@@ -549,7 +559,8 @@ data/                 the content, as JSON (its images are in Cloudflare R2)
 scripts/build.mjs     static build; scripts/dev.mjs is the local server; scripts/icons.mjs draws the app icons;
                       scripts/r2.mjs looks after the bucket; scripts/check.mjs checks the admin's preview marks and
                       long texts; scripts/vendor.mjs bundles ProseMirror
-src/schema.js         content model; src/config.js holds the site settings and image sizes
+src/schema.js         content model; src/config.js holds the site settings and image sizes; src/places.js the city
+                      filters' places
 src/render/           page templates, shared by the build and the admin preview
 src/sw.js             the service worker (offline copies), completed by the build
 src/admin/            the CMS: GitHub client, drafts store, forms, image processing, the bucket (r2.js) and the

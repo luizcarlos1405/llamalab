@@ -782,22 +782,33 @@
     const firstMonth = $('.months [data-month]');
     if (firstMonth) firstMonth.click();
 
-    /* filters (event types, the areas of artists and interviews): an item carries every one of
-       its own in data-cats, and shows under each */
+    /* filters (event types, the areas of artists and interviews, the agenda's and the Radar's
+       cities): an item carries its own in data-cats (every one, and shows under each), or in
+       data-<key> for a group with a data-key (data-region). With two groups (the agenda's type
+       and city), it shows when it fits both, and .flt-none says when nothing does. On the
+       Radar, a place picked swaps the page (data-unfiltered) for that place's cards
+       (data-filtered). */
     $$('.chips').forEach((group) => {
-      const scope = group.parentElement;
+      const scope = (group.closest('.flt') || group).parentElement;
       group.addEventListener('click', (e) => {
         const chip = e.target.closest('[data-filter]');
         if (!chip) return;
-        const key = chip.dataset.filter;
         $$('[data-filter]', group).forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
-        $$('[data-cats]', scope).forEach((el) => {
+        const picks = $$('.chips', scope)
+          .map((g) => [g.dataset.key || 'cats', ($('[data-filter][aria-pressed="true"]', g) || {}).dataset?.filter || ''])
+          .filter(([, key]) => key);
+        $$('[data-cats],[data-region]', scope).forEach((el) => {
           if (el.closest('.past-list')) return;
-          el.hidden = Boolean(key) && !el.dataset.cats.split(' ').includes(key);
+          el.hidden = picks.some(([attr, key]) => attr in el.dataset && !el.dataset[attr].split(' ').includes(key));
         });
-        $$('.month-block', scope).forEach((block) => {
+        const blocks = $$('.month-block', scope);
+        blocks.forEach((block) => {
           block.hidden = !$$('[data-cats]', block).some((el) => !el.hidden);
         });
+        const none = $('.flt-none', scope);
+        if (none) none.hidden = blocks.some((block) => !block.hidden);
+        $$('[data-unfiltered]', scope).forEach((el) => { el.hidden = picks.length > 0; });
+        $$('[data-filtered]', scope).forEach((el) => { el.hidden = !picks.length; });
       });
     });
 

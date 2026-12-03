@@ -5,6 +5,7 @@
 import { esc, fmtShort, fmtHours, WEEKDAYS_SHORT, weekday, parseDate, monthLabel, MONTHS_SHORT, excerpt, stripMarkdown, splitList, commaList, waLink, formatPhone, slugify, eventEnd, hash, spotifyPlaylistId } from '../util.js';
 import { symbols, lockup, wordmark, llama, llamaUse, ring } from './svg.js';
 import { IMAGE_SLOTS, PHOTOS } from '../config.js';
+import { regionOf } from '../places.js';
 
 export const NAV = [
   { href: 'agenda/', label: 'Agenda', key: 'agenda' },
@@ -283,7 +284,7 @@ export function row(P, ev, i = 0, { past = false, tag = 'li' } = {}) {
   const imgAttr = ev.image && ev.image.src ? ` data-img="${esc(P.src(ev.image.src))}"` : '';
   const multi = ev.endDate && ev.endDate > ev.date ? ` → ${parseDate(ev.endDate).d}/${parseDate(ev.endDate).m}` : '';
   const line = eventLine(ev);
-  return `<${tag} data-cats="${esc(cats(ev.category, 'role'))}"${until}><a class="row${past ? ' past' : ''}${album ? ' ph' : ''}" id="ev-${esc(ev.id)}" href="${eventUrl(P, ev)}" data-r style="--d:${(i % 5) * 80}ms" data-v="${v}"${imgAttr}>
+  return `<${tag} data-cats="${esc(cats(ev.category, 'role'))}" data-region="${regionOf(ev.city)}"${until}><a class="row${past ? ' past' : ''}${album ? ' ph' : ''}" id="ev-${esc(ev.id)}" href="${eventUrl(P, ev)}" data-r style="--d:${(i % 5) * 80}ms" data-v="${v}"${imgAttr}>
   <div class="d"><b>${String(p.d).padStart(2, '0')}</b><span>${MONTHS_SHORT[p.m - 1].toUpperCase()}<br>${WEEKDAYS_SHORT[weekday(ev.date)].toUpperCase()}${multi}</span></div>
   <div class="t"><h3>${esc(ev.title)}</h3>${line ? `<p>${esc(line)}</p>` : ''}</div>
   <div class="v"><span>${esc(eventWhere(ev) || 'Dourados')}</span><span>${esc(eventInfo(ev) || (past ? 'Já rolou' : ''))}</span></div>
@@ -460,8 +461,9 @@ export function newsImage(P, n, { stamp = '' } = {}) {
   return `<div class="img">${art}${stamp ? `<div class="stamp">${stamp}</div>` : ''}</div>`;
 }
 
-export function newsFeature(P, n, { fresh = false, tag = 'h3' } = {}) {
-  return `<a class="nf" href="${newsUrl(P, n)}" data-r data-cats="${esc(cats(n.kicker, 'cena'))}">
+// `region`: the card carries the news item's (the Radar's city filter)
+export function newsFeature(P, n, { fresh = false, tag = 'h3', region = false } = {}) {
+  return `<a class="nf" href="${newsUrl(P, n)}" data-r data-cats="${esc(cats(n.kicker, 'cena'))}"${region ? ` data-region="${esc(n.region)}"` : ''}>
   ${newsImage(P, n, { stamp: fresh ? 'Fresqui<br>nho' : '' })}
   <div class="meta">${n.kicker ? `<span class="tag">${esc(n.kicker)}</span>` : ''}<time datetime="${esc(n.date)}">${fmtShort(n.date)}</time></div>
   <${tag}><span class="uw">${esc(n.title)}</span></${tag}>
@@ -475,11 +477,12 @@ export function newsItem(P, n, i) {
 
 /* ---------- misc ---------- */
 
-export function chips(items, label) {
+// `key`: what the items carry the filter in, as data-<key> (site.js), when it isn't data-cats.
+export function chips(items, label, { all = 'Tudo', key = '' } = {}) {
   if (items.length < 2) return '';
-  const buttons = ['<button class="chip" type="button" data-filter="" aria-pressed="true">Tudo</button>']
-    .concat(items.map(([key, text]) => `<button class="chip" type="button" data-filter="${esc(key)}" aria-pressed="false">${esc(text)}</button>`));
-  return `<div class="chips" role="group" aria-label="${esc(label)}">${buttons.join('')}</div>`;
+  const buttons = [`<button class="chip" type="button" data-filter="" aria-pressed="true">${esc(all)}</button>`]
+    .concat(items.map(([value, text]) => `<button class="chip" type="button" data-filter="${esc(value)}" aria-pressed="false">${esc(text)}</button>`));
+  return `<div class="chips" role="group" aria-label="${esc(label)}"${key ? ` data-key="${esc(key)}"` : ''}>${buttons.join('')}</div>`;
 }
 
 // The filters of a list, as [slug, text]: every value its items have, in the order they first

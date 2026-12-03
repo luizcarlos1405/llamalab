@@ -240,6 +240,10 @@ input:focus,textarea:focus{outline:0;border-color:var(--k);box-shadow:0 0 0 4px 
 .rep-head b{font:400 18px/1 var(--disp);text-transform:uppercase}
 /* an artist's or an interview's areas: chips to mark, and the box for a new one */
 .f-areas .chips{margin:6px 0 12px}
+.f-choice .chips{margin:6px 0 12px}
+/* under an event's city: its place in the agenda's city filter */
+.ct-note{margin:10px 0 6px;font-size:14px;color:#333}
+.ct-note b{display:inline-flex;align-items:center;min-height:26px;margin-left:4px;padding:0 10px;border-radius:999px;background:var(--k);color:var(--w);font:600 12px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase}
 .area-add{display:flex;gap:8px;align-items:center}
 .area-add input{max-width:280px}
 

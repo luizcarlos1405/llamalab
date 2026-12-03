@@ -223,7 +223,14 @@ main{position:relative;z-index:2}
 .link:hover{color:var(--r)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:clamp(24px,3vw,40px)}
 /* what a filter chip leaves out (site.js sets hidden; the cards' own display would win over it) */
-[data-cats][hidden]{display:none}
+[data-cats][hidden],[data-unfiltered][hidden],[data-filtered][hidden],.flt-none[hidden]{display:none}
+/* two rows of filters, each with its name (the agenda's type and city); the Radar's city */
+.flt{display:flex;flex-direction:column;gap:12px;margin-bottom:clamp(24px,3vw,40px)}
+.flt .chips{margin-bottom:0}
+.flt-row{display:flex;align-items:center;gap:16px}
+.flt-l{flex:none;width:66px;font:600 12px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#6b6b6b}
+.flt-none{margin-bottom:clamp(24px,3vw,40px)}
+.ncards[data-filtered]{margin-top:0}
 .dates-wrap{position:relative}.dates{list-style:none;border-bottom:1.5px solid var(--k)}
 .row{position:relative;display:grid;grid-template-columns:minmax(150px,1.1fr) 3.4fr 2fr 110px 60px;align-items:center;gap:24px;padding:26px 22px;border-top:1.5px solid var(--k);isolation:isolate}
 .row::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--k);border-radius:22px;transform:scaleY(0);transform-origin:50% 100%;transition:transform .55s var(--ease),border-radius .55s var(--ease)}
@@ -268,6 +275,7 @@ main{position:relative;z-index:2}
 .agenda-foot{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:40px;flex-wrap:wrap}
 .agenda-foot p{color:#555;max-width:520px}
 .agenda-layout{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:clamp(30px,4vw,60px);align-items:start}
+.agenda-layout>.dates-wrap{min-width:0}
 /* the highlights, above the list: up to 5 cards, and the invite while there are fewer */
 .sec>.wrap.dm{margin-bottom:clamp(56px,6vw,96px)}
 .dm-head{margin-bottom:clamp(18px,2vw,26px)}
@@ -962,6 +970,12 @@ a:hover .pile .p3,a:focus-visible .pile .p3{transform:rotate(10deg) translate(11
   .ct-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:760px){
+  /* each row of filters slides sideways, its name kept */
+  .flt-row{gap:10px}
+  .flt-l{width:auto}
+  .flt-row .chips{min-width:0;flex-wrap:nowrap;overflow-x:auto;margin-right:calc(-1*var(--pad));padding-right:var(--pad);scrollbar-width:none}
+  .flt-row .chips::-webkit-scrollbar{display:none}
+  .flt-row .chip{flex:none}
   /* no blur behind the nav and the pill on phones: redoing it under a moving page is
      what makes scrolling stutter there, and the darker backgrounds look the same */
   .nav.scrolled{background:rgba(14,14,14,.94);-webkit-backdrop-filter:none;backdrop-filter:none}
