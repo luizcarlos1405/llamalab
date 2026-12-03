@@ -157,13 +157,15 @@ function newsPanel(P) {
 // or "Ver o álbum" when it shows them all, and who took them (the photographer, else the album's
 // Instagram, else "Ver todas"). Smaller screens show fewer photos (site.css), and site.js counts
 // again from the ones in sight, so the tile is there whenever a width can hide one: `fewest` is
-// the fewest photos a width shows. The page comes with a computer's count.
+// the fewest photos a width shows. The page comes with a computer's count. A screen reader says
+// the whole album ("Ver as 79 fotos de …"), as phones hide the credit and the count changes.
 function stripEnd(P, a, shown, fewest) {
   const more = a.photos.length - shown;
   if (more <= 0 && shown <= fewest) return '';
   const ig = instagramOf(a.instagram);
   const by = a.photographer ? `Fotos: ${esc(a.photographer)}` : ig ? `@${esc(ig.handle)}` : '';
-  return `<a class="more${more > 0 ? '' : ' whole'}" href="${albumUrl(P, a)}"><b>${more > 0 ? `+${more}` : 'Ver o álbum'}</b><span${by ? '' : ' class="all"'}>${by || 'Ver todas'}</span><i aria-hidden="true">→</i></a>`;
+  const name = `Ver as ${a.photos.length} fotos${a.title ? ` de ${a.title}` : ''}`;
+  return `<a class="more${more > 0 ? '' : ' whole'}" href="${albumUrl(P, a)}" aria-label="${esc(name)}"><b>${more > 0 ? `+${more}` : 'Ver o álbum'}</b><span${by ? '' : ' class="all"'}>${by || 'Ver todas'}</span><i aria-hidden="true">→</i></a>`;
 }
 
 // Fotos: the latest album, on black between the Radar and Contrate (both light), and the way to
