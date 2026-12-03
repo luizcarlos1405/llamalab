@@ -768,6 +768,29 @@
     "author": "Kati Duarte"
   },
   {
+    "id": "mc-karlos",
+    "name": "MC Karlos",
+    "role": "Rapper",
+    "area": "Música",
+    "date": "2026-12-03",
+    "photo": {
+      "src": "images/artistas/mc-karlos-4730.webp",
+      "alt": "Retrato de MC Karlos",
+      "w": 960,
+      "h": 1200
+    },
+    "summary": "",
+    "body": "Artista independente de Dourados, Mato Grosso do Sul e se define como um \"ex-roqueiro\" dedicado ao rap minimalista e experimental.\n\nApós construir uma trajetória de 20 anos na cena do rock independente sul-mato-grossense, ele abandonou o punk e o hardcore para criar um som cru, irônico e politizado.\n\nSuas faixas misturam batidas secas de *drum machine*, guitarras distorcidas e *samples*, criando uma estética *lo-fi* que foge dos padrões comerciais. Inspira-se fortemente no rap das décadas de 1980 e 1990 e em projetos como Beastie Boys e Dee Dee King (projeto paralelo de rap de Dee Dee Ramone).",
+    "video": "",
+    "links": [
+      {
+        "label": "Instagram",
+        "url": "https://www.instagram.com/mc_karl0s/"
+      }
+    ],
+    "author": ""
+  },
+  {
     "id": "menor-ddos",
     "name": "Menor DDos",
     "role": "Músico de rap e hip-hop",
