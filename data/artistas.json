@@ -857,6 +857,29 @@
     "author": ""
   },
   {
+    "id": "pretisa",
+    "name": "Pretisa",
+    "role": "MC, rapper, cantora, compositora, poetisa e produtora cultural ",
+    "area": "Música, Produção cultural, Poesia",
+    "date": "2026-12-03",
+    "photo": {
+      "src": "images/artistas/pretisa-36k6.webp",
+      "alt": "Retrato de Pretisa",
+      "w": 960,
+      "h": 1200
+    },
+    "summary": "",
+    "body": "MC, cantora, compositora, poetisa e produtora cultural sul-mato-grossense. Com base em Campo Grande (MS), destaca-se na cena independente pelo fortalecimento da cultura Hip Hop e pelo protagonismo feminino na música urbana.\n\nSeu trabalho transita principalmente pelo rap, funk e outras vertentes da cultura de rua, unindo rimas de impacto a elementos da poesia falada. Entre seus trabalhos registrados está o álbum *Cultivando a Essência*, além de faixas como *\"Vivências\"*.\n\nÉ uma das fundadoras e organizadoras da Batalha Delax, a primeira batalha feminina de MCs de Campo Grande (MS), criada para abrir espaço e dar visibilidade às mulheres no rap.\n\nIntegra o coletivo Aseita (@aseitacoletivo) e participa ativamente de projetos que valorizam a música regional e periférica, como a primeira edição do *MS na Voz* e o show manifesto *Vozes Que Não Se Calam* (realizado em parceria com a CUFA em Campo Grande).",
+    "video": "",
+    "links": [
+      {
+        "label": "Instagram",
+        "url": "https://www.instagram.com/pretisa_ofc/"
+      }
+    ],
+    "author": ""
+  },
+  {
     "id": "rafael-mareco",
     "name": "Rafael Mareco",
     "role": "Artista visual, grafiteiro, cenógrafo, diretor de arte",
