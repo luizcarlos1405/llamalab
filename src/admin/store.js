@@ -635,6 +635,16 @@ export function validateAll(data = state.working) {
       seen.add(item.id);
       for (const p of validate(t.fields, item)) problems.push({ type: name, id: item.id, title: titleOf(name, item), message: p.message });
     }
+    // A switch on in at most `max` items (the interviews' Destaque). Saving a form keeps to it,
+    // but undoing in the Painel the change that took it from another one doesn't, nor do the
+    // drafts of an outdated admin. Its link goes to the list, which badges the marked ones.
+    for (const f of t.fields.filter((x) => x.type === 'boolean' && x.max)) {
+      const on = data[name].filter((item) => item[f.key]);
+      if (on.length <= f.max) continue;
+      const names = new Intl.ListFormat('pt-BR').format(on.map((item) => `“${titleOf(name, item)}”`));
+      const off = ['uma', 'duas', 'três'][on.length - f.max - 1] || String(on.length - f.max);
+      problems.push({ type: name, title: t.label, message: `${f.label}: no máximo ${f.max}. Estão marcadas: ${names}. Desmarque ${off}.` });
+    }
   }
   for (const [name, t] of Object.entries(SINGLETONS)) {
     for (const p of validate(t.fields, data[name])) problems.push({ type: name, title: t.label, message: p.message });

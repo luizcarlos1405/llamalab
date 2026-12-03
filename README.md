@@ -362,7 +362,9 @@ Páginas) and **Admin**.
   interview. Turning the switch on while 3 others are marked names, under it, the one that leaves: the oldest of
   them in the list's order, never this one. Saving takes it out too, so both changes wait in the Painel, each with
   its own Desfazer. It counts what the admin has, published plus drafts (`max` on the field in the schema,
-  `featuredLeaving()` in `src/admin/app.js`).
+  `featuredLeaving()` in `src/admin/app.js`). Undoing only the one taken out leaves 4 marked (so can an outdated
+  admin's drafts): publishing then stops, naming them, until one is unmarked (`validateAll()` in
+  `src/admin/store.js`).
 - **The form and the preview point at each other** (`src/admin/spotlight.js`). The field in focus rings its places
   in the preview, with its name, and the preview scrolls there unless one is in sight; in a long text the ring
   follows the paragraph the cursor is in. A field with no place on the page says why instead (empty, or where it
