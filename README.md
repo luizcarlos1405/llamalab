@@ -355,7 +355,11 @@ Páginas) and **Admin**.
   still reads them. The form marks them as chips: the areas the artists and the interviews use, as the admin has
   them (published plus drafts), and the item's own. A new one goes in through the "Outra área" box, which suggests
   the starting list's others (`AREAS` in [`src/schema.js`](src/schema.js)); typing one that's there already
-  ("musica") marks it. An area nobody uses any more leaves the chips by itself, back to the box's suggestions.
+  ("musica") marks it, with its spelling, and a new one starts with a capital ("teatro de rua" → "Teatro de rua").
+  The box takes several at once, separated by commas, and marks each while there's room; a toast names those left
+  out, which don't join the chips. One over 24 characters stays in the box, under the field's message, to be
+  shortened. An area nobody uses any more leaves the chips the next time a form opens: one from the starting list
+  goes back to the box's suggestions, and one the team created is gone, to be typed again.
 - **Destaque** (interviews): up to 3 marked open the Backstage page, one under the other, newest first, the photo
   changing sides (`interviewsPage()` in [`src/render/pages.js`](src/render/pages.js)); with none marked, the newest.
   The newest marked also opens the home page's strip. "Já passou por aqui" lists the others, and counts every
