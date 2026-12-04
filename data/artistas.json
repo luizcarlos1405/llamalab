@@ -607,6 +607,29 @@
     "author": ""
   },
   {
+    "id": "laura-cyrineu",
+    "name": "Laura Cyrineu",
+    "role": "Cantora, compositora, escritora, pedagoga, fonoaudióloga e brinquedista",
+    "area": "Educador musical, Música",
+    "date": "2026-12-03",
+    "photo": {
+      "src": "images/artistas/laura-cyrineu-ip9p.webp",
+      "alt": "Retrato de Laura Cyrineu",
+      "w": 864,
+      "h": 1080
+    },
+    "summary": "",
+    "body": "Laura Cyrineu é cantora, compositora, escritora, pedagoga, fonoaudióloga e brinquedista de Dourados, no Mato Grosso do Sul, destacando-se por unir arte, educação e saúde em sua trajetória. Com formação acadêmica voltada ao desenvolvimento humano, utiliza a música e o brincar como ferramentas de expressão, aprendizagem e humanização, transitando entre criações para o público infantil, como o livro e CD *\"Cantando e aprendendo a mastigar, a ouvir, a respirar e a falar\"*  e composições reflexivas para adultos, a exemplo das faixas *\"Astral\"*, *\"Recorte\"* e *\"Eu voo\"*.\n\nNa cena cultural sul-mato-grossense, Laura ganha projeção por projetos inclusivos e de forte alcance social, com destaque para o espetáculo musical infantil *\"Ser Criança\"*, contemplado pela Política Nacional Aldir Blanc (PNAB). Acompanhada pelo *Trio de Última com Pimenta & Especiarias*, a artista leva suas canções e histórias a teatros, espaços culturais, escolas públicas, instituições de acolhimento e comunidades indígenas da região, promovendo o acesso à cultura com recursos de acessibilidade em Libras.",
+    "video": "",
+    "links": [
+      {
+        "label": "Instagram",
+        "url": "https://www.instagram.com/lauracyrineu/"
+      }
+    ],
+    "author": ""
+  },
+  {
     "id": "leo-mareco",
     "name": "Leo Mareco",
     "role": "Artista visual e arte-educador",
