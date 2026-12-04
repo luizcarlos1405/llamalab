@@ -975,6 +975,29 @@
     "author": ""
   },
   {
+    "id": "lucrecia-prieto",
+    "name": "Lucrécia Prieto",
+    "role": "Atriz, palhaça, artista circense e articuladora cultural",
+    "area": "",
+    "date": "2026-12-04",
+    "photo": {
+      "src": "images/artistas/lucrecia-prieto-lq55.webp",
+      "alt": "Retrato de Lucrécia Prieto",
+      "w": 960,
+      "h": 1200
+    },
+    "summary": "",
+    "body": "Lucrécia Prieto é uma atriz, palhaça, artista circense e articuladora cultural residente em Dourados, Mato Grosso do Sul. Como integrante do grupo **TruPior**, companhia reconhecida como Ponto de Cultura, ela dedica sua pesquisa artística ao teatro de rua, à palhaçaria clássica e à democratização do acesso às artes cênicas por meio da ocupação criativa de espaços públicos.\n\nEm cena, destaca-se no elenco do espetáculo **_Fuzarca_**, levando apresentações gratuitas a praças, escolas e bairros periféricos. Com a companhia, participa ativamente de projetos de circulação pelo interior sul-mato-grossense, como o _Circula Cultura MS_, além de representar o estado em mostras universitárias e festivais nacionais de artes cênicas, a exemplo do _Festival Matias de Teatro de Rua_, no Acre.\n\nParalelamente ao trabalho nos palcos e nas ruas, Lucrécia atua no fortalecimento das redes de cultura viva e na defesa de políticas públicas culturais, representando o Ponto de Cultura da TruPior em encontros nacionais como a *Teia Nacional Pontos de Cultura*.",
+    "video": "",
+    "links": [
+      {
+        "label": "Instagram",
+        "url": "https://www.instagram.com/lucrecii.a/"
+      }
+    ],
+    "author": ""
+  },
+  {
     "id": "ludmila-lopes",
     "name": "Ludmila Lopes",
     "role": "Artista cênica, palhaça e arte-educadora",
