@@ -814,6 +814,29 @@
     "author": ""
   },
   {
+    "id": "kunatai-yvotyju",
+    "name": "Kunatai Yvotyju",
+    "role": "Artista plástica, artesã, educadora e ativista do povo Guarani-Kaiowá",
+    "area": "Artes Plásticas",
+    "date": "2026-12-04",
+    "photo": {
+      "src": "images/artistas/kunatai-yvotyju-9xw1.webp",
+      "alt": "Retrato de Kunatai Yvotyju",
+      "w": 853,
+      "h": 1066
+    },
+    "summary": "",
+    "body": "**Kuñatai Yvotyju** (nome indígena de Aline de Souza da Silva, que significa _\"moça das flores amarelas\"_) é uma artista plástica, artesã, educadora e ativista do povo Guarani-Kaiowá, nascida na aldeia Jaguapiru, na Reserva Indígena de Dourados (MS). Sua produção visual parte do resgate e da valorização da ancestralidade por meio dos grafismos tradicionais indígenas, definidos por ela como a \"pintura da alma\", aplicados em telas, peças de vestuário, calçados e artesanatos confeccionados com sementes nativas, como as lágrimas-de-nossa-senhora.\n\nCom destaque crescente na cena da arte indígena contemporânea em Mato Grosso do Sul, já teve obras exibidas pela Galeria Macunaíma e integrou a exposição coletiva *\"Onde Dourados se faz Arte\"*, realizada no Museu da Imagem e do Som (MIS-MS). Por meio de sua poética visual, leva a estética e a cosmovisão Guarani-Kaiowá para espaços institucionais, fortalecendo a representatividade dos povos originários no circuito artístico estadual.\n\nParalelamente à criação artística, constrói uma sólida trajetória acadêmica, comunitária e de defesa dos direitos humanos. Acadêmica de Licenciatura em Educação do Campo na Universidade Federal da Grande Dourados (UFGD), integra a Comissão de Diversidade Sexual e de Gênero da OAB-MS e idealizou iniciativas culturais na aldeia, como o grupo *Nhemity Tenonderã* e o cineclube *Aratiri Porã*. Em 2024, sua atuação social e cultural foi reconhecida com o Prêmio Mulher Cidadã – Marta Guarani, concedido pela Câmara Municipal de Dourados.",
+    "video": "",
+    "links": [
+      {
+        "label": "Instagram",
+        "url": "https://www.instagram.com/kunatai_yvotyju/"
+      }
+    ],
+    "author": ""
+  },
+  {
     "id": "laura-cyrineu",
     "name": "Laura Cyrineu",
     "role": "Cantora, compositora, escritora, pedagoga, fonoaudióloga e brinquedista",
