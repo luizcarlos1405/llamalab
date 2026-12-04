@@ -837,6 +837,29 @@
     "author": ""
   },
   {
+    "id": "kayque-paiva",
+    "name": "Kayque Paiva",
+    "role": "Ator, fotógrafo e Social media",
+    "area": "Artes cênicas, Fotografia",
+    "date": "2026-12-04",
+    "photo": {
+      "src": "images/artistas/kayque-paiva-8yic.webp",
+      "alt": "Retrato de Kayque Paiva",
+      "w": 960,
+      "h": 1200
+    },
+    "summary": "",
+    "body": "Possui formação em Artes Cênicas pela Universidade Federal da Grande Dourados (UFGD). Na área acadêmica e cênica, desenvolveu pesquisas voltadas ao *teatro do objeto imagem*, investigando as possibilidades de criação e poética cênica a partir de objetos em cena.\n\nAtua como fotógrafo em projetos culturais, registrando espetáculos, performances e ações artísticas em Dourados, incluindo trabalhos ao lado de grupos e artistas da cena local, como o Núcleo Coelhos Mordem (no espetáculo *Arte na Praça*).",
+    "video": "",
+    "links": [
+      {
+        "label": "Instagram",
+        "url": "https://www.instagram.com/kayquepaiva/"
+      }
+    ],
+    "author": ""
+  },
+  {
     "id": "kintz",
     "name": "Kintz",
     "role": "Arista Visual e Muralista",
