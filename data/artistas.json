@@ -451,6 +451,29 @@
     "author": ""
   },
   {
+    "id": "hindyra",
+    "name": "Hindyra",
+    "role": "cantora, compositora e multi-instrumentista ",
+    "area": "Música",
+    "date": "2026-12-03",
+    "photo": {
+      "src": "images/artistas/hindyra-6bis.webp",
+      "alt": "Retrato de Hindyra",
+      "w": 682,
+      "h": 852
+    },
+    "summary": "",
+    "body": "Hindyra Folador é uma cantora, compositora e multi-instrumentista natural de Eldorado (MS) com forte atuação na cena musical independente de Dourados, no Mato Grosso do Sul, onde se destaca como um dos nomes versáteis da cena musical independente. Conciliando a carreira artística com a formação acadêmica em Zootecnia pela UFGD, a artista transita com naturalidade por diferentes vertentes sonoras, do blues e rock ao forró e MPB, dividindo-se entre sua trajetória solo, a banda Los Bagres e parcerias recorrentes com músicos e projetos culturais da região.\n\nCom expressão marcante nos palcos, Hindyra marca presença constante em bares, pubs e festivais sul-mato-grossenses, como o Bonito Blues, além de engajar-se em iniciativas voltadas ao protagonismo feminino na música. Um dos destaques dessa atuação é sua participação no espetáculo *\"Elas Cantam: Insurgência\"*, projeto que reúne vozes locais em um repertório autoral e interpretativo focado na resistência e na valorização das mulheres na arte.",
+    "video": "",
+    "links": [
+      {
+        "label": "Instagram",
+        "url": "https://www.instagram.com/hindyra/"
+      }
+    ],
+    "author": ""
+  },
+  {
     "id": "igor-alem",
     "name": "Igor Além",
     "role": "",
