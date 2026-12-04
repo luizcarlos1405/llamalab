@@ -548,6 +548,29 @@
     "author": ""
   },
   {
+    "id": "gabiru",
+    "name": "Gabiru",
+    "role": "",
+    "area": "Artes visuais",
+    "date": "2026-12-04",
+    "photo": {
+      "src": "images/artistas/602529529-18547810714032253-598598664228-jcg3.webp",
+      "alt": "",
+      "w": 960,
+      "h": 1200
+    },
+    "summary": "",
+    "body": "Nayara Correa, conhecida artisticamente como Gabiru, é uma artista visual nascida em 1998 na cidade de Bela Vista, Mato Grosso do Sul, na fronteira com o Paraguai, e atualmente radicada em Campo Grande. Sua produção artística investiga as intersecções entre cultura, tecnologia, fronteiras e hibridismos culturais, refletindo as vivências de sua origem fronteiriça dialogando com o cenário contemporâneo.\n\nCom uma trajetória acadêmica multidisciplinar, Nayara é bacharel em Direito pela Universidade Federal de Mato Grosso do Sul (UFMS), possui especialização em Direitos Humanos, Responsabilidade Social e Cidadania Global pela PUC-RS e cursa a graduação em Artes Visuais na própria UFMS. Essa bagagem teórica e social atravessa seu olhar criativo, que transita por diferentes linguagens, como pintura, ilustração e videoarte.\n\nNa cena cultural independente sul-mato-grossense, ela integra a Coletiva Reciclagem, incorporando materiais recicláveis em suas criações e assina produções autorais sob o projeto Gabiru World. Além de participar de exposições coletivas em espaços culturais de Campo Grande, como a mostra Florarium na Casa de Cultura, ela compartilha seus processos e obras em seu portfólio na plataforma Arttere.",
+    "video": "",
+    "links": [
+      {
+        "label": "Instagram",
+        "url": "https://www.instagram.com/gabiruworld/"
+      }
+    ],
+    "author": ""
+  },
+  {
     "id": "giani-torres",
     "name": "Giani Torres",
     "role": "Cantora, compositora e instrumentista",
