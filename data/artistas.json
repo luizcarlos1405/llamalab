@@ -1409,6 +1409,29 @@
     "author": ""
   },
   {
+    "id": "redencao",
+    "name": "Redenção",
+    "role": "Banda de rock emo",
+    "area": "Música",
+    "date": "2026-12-04",
+    "photo": {
+      "src": "images/artistas/redencao-li4l.webp",
+      "alt": "Retrato de Redenção",
+      "w": 960,
+      "h": 1200
+    },
+    "summary": "",
+    "body": "A Banda Redenção é um grupo veterano da cena rock e emo de Campo Grande, Mato Grosso do Sul, com 16 anos de trajetória, que foi iniciada por volta de 2010. Inspirada pelo movimento do rock nacional dos anos 2000 com nome que homenageia a música e o álbum homônimo da banda Fresno, a formação consolidou sua identidade conectando o público sul-mato-grossense à energia, à melancolia e à nostalgia dessa vertente musical.\n\nAo longo de mais de uma década e meia de estrada, o grupo tornou-se referência na capital pelos seus shows intensos e tributos dedicados a ícones do emo e rock brasileiro, como Fresno, NX Zero e Gloria. Essa trajetória abriu espaço para apresentações constantes nas principais casas noturnas, pubs e eventos de Campo Grande, além de permitir que a banda dividisse o palco com artistas de projeção nacional do gênero, como Mi (vocalista da banda Gloria).",
+    "video": "",
+    "links": [
+      {
+        "label": "Instagram",
+        "url": "https://www.instagram.com/redencaorock/"
+      }
+    ],
+    "author": ""
+  },
+  {
     "id": "safira-efemera",
     "name": "Safira Efêmera",
     "role": "Artista Visual, Grafiteira e Muralista",
