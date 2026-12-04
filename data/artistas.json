@@ -860,6 +860,29 @@
     "author": ""
   },
   {
+    "id": "maturados",
+    "name": "Maturados",
+    "role": "Banda de rock",
+    "area": "Música",
+    "date": "2026-12-04",
+    "photo": {
+      "src": "images/artistas/maturados-tg1c.webp",
+      "alt": "Retrato de Maturados",
+      "w": 960,
+      "h": 1200
+    },
+    "summary": "",
+    "body": "Banda focada no rock clássico e pop rock, se apresenta em bares, conveniências e casas noturnas da região.\n\nA banda marca presença no circuito independente de Dourados, realizando shows ao vivo em estabelecimentos locais.",
+    "video": "",
+    "links": [
+      {
+        "label": "Instagram",
+        "url": "https://www.instagram.com/banda_maturados/"
+      }
+    ],
+    "author": ""
+  },
+  {
     "id": "mc-anaranda",
     "name": "MC Anarandá",
     "role": "Rapper, cantora, professora, atriz e comunicadora",
