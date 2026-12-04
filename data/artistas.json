@@ -502,6 +502,29 @@
     "author": ""
   },
   {
+    "id": "fissura",
+    "name": "Fissura",
+    "role": "Banda de metal altenativo e numetal",
+    "area": "Música",
+    "date": "2026-12-04",
+    "photo": {
+      "src": "images/artistas/fissura-m7g8.webp",
+      "alt": "Retrato de Fissura",
+      "w": 960,
+      "h": 1200
+    },
+    "summary": "",
+    "body": "A Fissura é uma banda douradense de metal alternativo e nu metal formada em meados de 2025, destacando-se na cena underground e noturna de Dourados (MS) por sua sonoridade pesada e presença de palco. Voltado para as vertentes mais densas do metal moderno, o grupo conquistou espaço rapidamente entre o público apreciador da música pesada na região.\n\nCom uma identidade sonora marcada por riffs graves, dinâmicas atmosféricas e agressividade vocal, a banda dedica seu repertório ao metal alternativo e ao nu metal. Em suas apresentações, interpreta faixas de grandes referências do gênero como o clássico *\"Change\"*, do Deftones.",
+    "video": "",
+    "links": [
+      {
+        "label": "Instagram",
+        "url": "https://www.instagram.com/fissura.ms/"
+      }
+    ],
+    "author": ""
+  },
+  {
     "id": "forrodiando",
     "name": "Forródiando",
     "role": "Banda de forró pé-de-serra",
