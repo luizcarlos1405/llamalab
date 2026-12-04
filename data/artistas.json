@@ -115,6 +115,29 @@
     "author": ""
   },
   {
+    "id": "ariel-sherman",
+    "name": "Ariel Sherman",
+    "role": "Cantor, Dançarino, Coreógrafo, Ator",
+    "area": "Música, Dança, Teatro",
+    "date": "2026-12-04",
+    "photo": {
+      "src": "images/artistas/ariel-sherman-a9vx.webp",
+      "alt": "Retrato de Ariel Sherman",
+      "w": 960,
+      "h": 1200
+    },
+    "summary": "",
+    "body": "Ariel Sherman é um multiartista, dançarino, coreógrafo, cantor, ator e jornalista natural de Campo Grande (MS), reconhecido como um dos nomes mais ativos da dança e da cultura urbana em Mato Grosso do Sul. Com início de trajetória nos palcos de teatro musical, consolidou sua carreira nas danças urbanas a partir de 2014 no Espaço FNK, onde atua como bailarino, coreógrafo e professor, além de integrar companhias de destaque como os grupos Streetpop e Funk-se.\n\nNa cena da cultura *Ballroom*, exerce um papel de liderança e articulação artística. É fundador e *Father* da Casa Sherman, coletivo dedicado ao fomento do *voguing* e da expressão *Ballroom* no estado, além de integrar a tradicional *Iconic House of Revlon* (capítulo América Latina), levando a representatividade sul-mato-grossense para disputas, eventos e intercâmbios culturais dentro e fora do país.\n\nFormado em Jornalismo pela Universidade Católica Dom Bosco (UCDB), Ariel une sua formação comunicacional à pesquisa corporal, acumulando prêmios, participações como jurado em festivais e apresentações em palcos nacionais e internacionais. Seu trabalho transita de forma fluida entre o movimento, a música e as artes cênicas, fortalecendo a cena independente e a diversidade cultural na região.",
+    "video": "",
+    "links": [
+      {
+        "label": "Instagram",
+        "url": "https://www.instagram.com/a_ribs/"
+      }
+    ],
+    "author": ""
+  },
+  {
     "id": "brenda-postaue",
     "name": "Brenda Postaue",
     "role": "Arquiteta, designer de interiores e artista visual",
