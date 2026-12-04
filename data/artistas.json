@@ -23,6 +23,29 @@
     "author": ""
   },
   {
+    "id": "aline-benites",
+    "name": "Aline Benites ",
+    "role": "Artista Visual, Musicista e Produtora Cultural ",
+    "area": "Artes visuais, Produção cultural, Fotografia",
+    "date": "2026-12-04",
+    "photo": {
+      "src": "images/artistas/aline-benites-dmps.webp",
+      "alt": "Retrato de Aline Benites ",
+      "w": 853,
+      "h": 1066
+    },
+    "summary": "",
+    "body": "Aline Benites, Musicista, Fotografa, Videomaker e Produtora Cultural, unindo imagem, produção de eventos e voluntariado para fortalecer expressões artísticas marginalizadas.",
+    "video": "",
+    "links": [
+      {
+        "label": "Instagram",
+        "url": "https://www.instagram.com/benitesalinee/"
+      }
+    ],
+    "author": ""
+  },
+  {
     "id": "ana-paula-lopes",
     "name": "Ana Paula Lopes",
     "role": "Cantora de Samba e MPB",
