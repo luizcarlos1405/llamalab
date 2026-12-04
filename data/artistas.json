@@ -1502,6 +1502,29 @@
     "author": "Kati Duarte"
   },
   {
+    "id": "terra-seca",
+    "name": "Terra Seca",
+    "role": "Grupo de forró pé-de-serra",
+    "area": "Música",
+    "date": "2026-12-04",
+    "photo": {
+      "src": "images/artistas/terra-seca-1yra.webp",
+      "alt": "Retrato de Terra Seca",
+      "w": 960,
+      "h": 1200
+    },
+    "summary": "",
+    "body": "O Grupo Terra Seca é um tradicional grupo de forró pé-de-serra fundado em 1998 em Dourados (MS), sendo um dos principais pilares da preservação e difusão da cultura nordestina em Mato Grosso do Sul. Idealizado e comandado por Acelino Carvalho, o projeto nasceu a partir da união de músicos ligados ao Centro de Tradições Nordestinas (CTN) da cidade, com o propósito de manter viva a chamada \"Música Gonzaguiana\" no interior do estado.\n\nCom uma sonoridade fiel às raízes tradicionais, o grupo dedica-se a ritmos como xote, baião, xaxado e arrasta-pé. Seu repertório homenageia grandes mestres da música brasileira e nordestina, trazendo interpretações marcadas pela influência de nomes como Luiz Gonzaga, Dominguinhos, Trio Nordestino, Alceu Valença, Elba Ramalho, Zé Ramalho e Geraldo Azevedo.\n\nAo longo de mais de duas décadas de trajetória, o Grupo Terra Seca consolidou sua presença em festas populares, eventos culturais e palcos de diversas cidades sul-mato-grossense, incluindo a abertura do show de Moraes Moreira no Teatro Municipal de Dourados, em 2001. Em 2024, o grupo celebrou sua história com o lançamento de um EP comemorativo de 25 anos, reafirmando seu legado na cena musical da região.",
+    "video": "",
+    "links": [
+      {
+        "label": "Instagram",
+        "url": "https://www.instagram.com/grupo_terra_seca/"
+      }
+    ],
+    "author": ""
+  },
+  {
     "id": "thais-akemi",
     "name": "Thaís Akemi",
     "role": "Tatuadora, artesã, muralista e professora",
