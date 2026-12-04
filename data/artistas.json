@@ -271,6 +271,29 @@
     "author": ""
   },
   {
+    "id": "dimitri-pellz",
+    "name": "Dimitri Pellz",
+    "role": "Banda de rock alternativo",
+    "area": "Música",
+    "date": "2026-12-03",
+    "photo": {
+      "src": "images/artistas/567296463-18489335530072075-174311327085-wpiu.webp",
+      "alt": "",
+      "w": 960,
+      "h": 1200
+    },
+    "summary": "",
+    "body": "A Dimitri Pellz é uma banda de rock alternativo formada em 2005 em Campo Grande, no Mato Grosso do Sul, consolidada como um dos nomes mais emblemáticos e autênticos da cena underground sul-mato-grossense. Composto por Maíra Espíndola (vocal), Michelle Meza (guitarra), André Samambaia (teclado), Heitor Teixeira (baixo) e Jean Albernaz (bateria), o grupo destaca-se pela experimentação sonora e atitude performática, fundindo riffs pesados de rock, pós-punk e *new wave* com elementos da cultura fronteiriça, como a polca paraguaia.\n\nAo longo de duas décadas de história, a banda teve papel fundamental no fortalecimento da música independente local por meio do coletivo *Bigorna* e levou o rock de Mato Grosso do Sul a palcos nacionais, como o *Festival Bananada* (GO) e o *Festival Casarão* (RO). Após um período de hiato, a Dimitri Pellz retomou as atividades relançando seu álbum *\"Trepanador\"* nas plataformas digitais e celebrando seus 20 anos de trajetória com a *\"Tour Feroz\"*, série de apresentações que percorreu cidades como Campo Grande, Corumbá e Dourados.",
+    "video": "https://www.youtube.com/watch?v=ZJM7CqNXueE",
+    "links": [
+      {
+        "label": "Instagram",
+        "url": "https://www.instagram.com/dimitripellz/"
+      }
+    ],
+    "author": ""
+  },
+  {
     "id": "dj-danilo-capile",
     "name": "DJ Danilo Capilé",
     "role": "DJ, Diretor e Produtor Cultural",
