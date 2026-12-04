@@ -1455,6 +1455,29 @@
     "author": ""
   },
   {
+    "id": "sol-terena",
+    "name": "Sol Terena",
+    "role": "Artista visual, designer gráfica, artesã, ilustradora, empreendedora e ativista indígena do povo Terena",
+    "area": "Artes visuais, Designer Gráfico, Ilustração",
+    "date": "2026-12-04",
+    "photo": {
+      "src": "images/artistas/516378746-18368796370177688-326839310295-k9vw.webp",
+      "alt": "",
+      "w": 960,
+      "h": 1200
+    },
+    "summary": "",
+    "body": "Sol Terena é uma artista visual, designer gráfica, artesã, ilustradora e artivista indígena do povo Terena, nascida na Aldeia Tereré, em Sidrolândia, Mato Grosso do Sul. Sua produção estética e política articula saberes ancestrais e linguagens contemporâneas, usando a arte como ferramenta de visibilidade, afirmação identitária e defesa dos direitos dos povos originários, das mulheres indígenas e da preservação ambiental.\n\nÀ frente da marca autoral Grafismo Indígena, Sol estampa camisetas e acessórios com grafismos tradicionais e mensagens de resistência, alcançando projeção nacional e internacional, com destaque para a criação \"Lute como uma mulher indígena\", amplamente adotada na 2ª Marcha das Mulheres Indígenas, em Brasília. Como arte-educadora e pesquisadora, conduz a oficina Pigmentação da Resistência, ensinando a pintura corporal tradicional Terena com pigmentos naturais de urucum e jenipapo em escolas, aldeias e universidades, além de ilustrar livros infantis e integrar exposições em Mato Grosso do Sul.\n\nMulher indígena com deficiência, ela também atua fortemente contra o capacitismo e pela inclusão social como cofundadora do Coletivo Acessibilindígena. Com formação técnica em Biblioteconomia, integra o Conselho Estadual de Políticas Culturais de Mato Grosso do Sul (CEPC-MS) no biênio 2026–2028 e foi laureada com o Prêmio Sim à Igualdade Racial em 2023.",
+    "video": "",
+    "links": [
+      {
+        "label": "Instagram",
+        "url": "https://www.instagram.com/solterena/"
+      }
+    ],
+    "author": ""
+  },
+  {
     "id": "soulra",
     "name": "Soulra",
     "role": "Rapper, Compositora e Designer de moda",
