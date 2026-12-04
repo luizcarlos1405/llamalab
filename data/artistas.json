@@ -1064,6 +1064,29 @@
     "author": ""
   },
   {
+    "id": "projeto-kzulo",
+    "name": "Projeto Kzulo",
+    "role": "Coletivo musical colombo-brasileiro ",
+    "area": "Música",
+    "date": "2026-12-03",
+    "photo": {
+      "src": "images/artistas/projeto-kzulo-codv.webp",
+      "alt": "Retrato de Projeto Kzulo",
+      "w": 682,
+      "h": 852
+    },
+    "summary": "Coletivo musical colombo-brasileiro formado em 2017 em Campo Grande, no Mato Grosso do Sul.",
+    "body": "Coletivo musical colombo-brasileiro criado em 2017 em Campo Grande, no Mato Grosso do Sul, reconhecido por desenvolver uma sonoridade autoral chamada de \"Latino Pantaneira\". Reunindo músicos sul-mato-grossenses e colombianos, o grupo funde ritmos afro-colombianos, como cúmbia, champeta e salsa, com manifestações afro-brasileiras, como maracatu, baião e coco, além de influências de rock, funk, jazz e afrobeat, criando letras que celebram a sociobiodiversidade regional, a preservação ambiental e o intercâmbio cultural latino-americano.\n\nCom o lançamento do EP autoral *\"Braslumbia\"* e singles de forte identidade visual e sonora, a banda consolidou-se como destaque da cena independente do estado, passando por palcos de prestígio como o *Festival de Inverno de Bonito*, o *Som da Concha*, o *Estúdio Showlivre* e a *Feira Internacional da Música do Sul (FIMS)*. Além das apresentações de alta energia cênica, o Projeto Kzulo também se destaca por ações de impacto social e educativo, levando oficinas e shows gratuitos para escolas, periferias, comunidades indígenas e cidades do interior sul-mato-grossense, como Dourados, Três Lagoas e Nova Andradina.",
+    "video": "https://www.youtube.com/watch?v=yec9zLQgrbA",
+    "links": [
+      {
+        "label": "Instagram",
+        "url": "https://www.instagram.com/projetokzulo/"
+      }
+    ],
+    "author": ""
+  },
+  {
     "id": "radio-80-s",
     "name": "Rádio 80's",
     "role": "Banda de rock clássico e anos 80",
