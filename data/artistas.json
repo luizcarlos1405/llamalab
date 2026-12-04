@@ -658,6 +658,29 @@
     "author": ""
   },
   {
+    "id": "julie-kethlyn",
+    "name": "Juliê Kethlyn",
+    "role": "Cantora, compositora, performer e arte-educadora",
+    "area": "Música",
+    "date": "2026-12-04",
+    "photo": {
+      "src": "images/artistas/julie-kethlyn-1btd.webp",
+      "alt": "Retrato de Juliê Kethlyn",
+      "w": 960,
+      "h": 1200
+    },
+    "summary": "",
+    "body": "Juliê Kethlyn é uma cantora, compositora, performer e arte-educadora de  Campo Grande (MS), reconhecida por sua atuação multifacetada na cena cultural sul-mato-grossense. Na música, sua identidade sonora transita pela música brasileira contemporânea e pelo afrobeat, ganhando destaque com faixas autorais como \"Mapa do Coração\", gravada ao vivo no projeto Eu Sou MS Sessions, e \"Me Traz Paz\", canção que representou o estado na coletânea nacional Brasil Plural.\n\nSua expressão artística é profundamente conectada às artes do corpo. Graduada em Educação Física e pós-graduada em Dança e Expressão Corporal, Juliê soma mais de uma década de trajetória como professora na rede estadual de ensino (SED-MS), além de passagens por escolas, academias e companhias de dança, integrando movimento e presença cênica às suas performances nos palcos.\nParalelamente à carreira artística e docente, consolida um trabalho sólido nos bastidores da cultura. Atua como produtora cultural, coordenadora, continuísta e editora de vídeo em festivais, iniciativas socioculturais e produções cinematográficas de Mato Grosso do Sul, fortalecendo o cenário independente e o audiovisual regional.",
+    "video": "",
+    "links": [
+      {
+        "label": "Instagram",
+        "url": "https://www.instagram.com/julianvargas_art/"
+      }
+    ],
+    "author": ""
+  },
+  {
     "id": "junior-de-oliveira",
     "name": "Junior de Oliveira",
     "role": "Artista circense, produtor e gestor cultural, iluminador, sonoplasta e técnico de montagem",
