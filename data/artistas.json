@@ -607,6 +607,29 @@
     "author": "Kati Duarte"
   },
   {
+    "id": "kalelo",
+    "name": "Kalélo",
+    "role": "Cantor, compositor e multi-instrumentista",
+    "area": "Música",
+    "date": "2026-12-03",
+    "photo": {
+      "src": "images/artistas/kalelo-8mcw.webp",
+      "alt": "Retrato de Kalélo",
+      "w": 960,
+      "h": 1200
+    },
+    "summary": "",
+    "body": "Cantor, compositor e multi-instrumentista autodidata natural de Campo Grande, no Mato Grosso do Sul, reconhecido como um dos nomes mais criativos da nova cena musical independente do estado. Com uma identidade sonora marcada pela mistura de MPB, rock, samba, afrobeat, forró, maracatu e blues, o artista transforma vivências entre o Centro-Oeste e o litoral paulista em letras que refletem o cotidiano urbano, os dilemas da juventude e conexões espirituais.\n\nApós iniciar sua trajetória profissional em 2014 e ganhar projeção estadual à frente da banda *Projeto Kzulo*, com a qual lançou o EP *\"BRASLUMBIA\"* , Kalélo consolidou sua carreira solo com shows de forte presença cênica, como o espetáculo *\"Verso e o Avesso\"*. Ao longo de sua caminhada, já circulou por diversas cidades sul-mato-grossenses, como Dourados e Três Lagoas, e integrou a programação de grandes eventos culturais, incluindo o *Festival de Inverno de Bonito*, o *Festival América do Sul Pantanal*, o *Som da Concha* e a abertura do show de Vanessa da Mata no projeto *MS ao Vivo*.",
+    "video": "",
+    "links": [
+      {
+        "label": "Instagram",
+        "url": "https://www.instagram.com/kaleloeu/"
+      }
+    ],
+    "author": ""
+  },
+  {
     "id": "kintz",
     "name": "Kintz",
     "role": "Arista Visual e Muralista",
