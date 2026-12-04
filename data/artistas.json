@@ -502,6 +502,29 @@
     "author": ""
   },
   {
+    "id": "forrodiando",
+    "name": "Forródiando",
+    "role": "Banda de forró pé-de-serra",
+    "area": "Música",
+    "date": "2026-12-04",
+    "photo": {
+      "src": "images/artistas/forrodiando-y1xn.webp",
+      "alt": "Retrato de Forródiando",
+      "w": 645,
+      "h": 806
+    },
+    "summary": "",
+    "body": "A ForróDiando é uma banda de forró pé-de-serra formada em 2019 em Dourados (MS), consolidada como uma das principais referências do gênero na cena musical sul-mato-grossense. Nascido a partir de um arraiá universitário idealizado pelo vocalista e triangulista Victor Dias, o grupo desenvolveu uma identidade sonora que preserva a base tradicional de sanfona, zabumba e triângulo, somada a arranjos contemporâneos com guitarra, baixo e percussão.\n\nSua formação atual reúne Victor Dias (voz e triângulo), Osmar Medina (sanfona), Robson Ortiz (zabumba), Rodrigo Faria (baixo), Érika Takebe (percussão e efeitos) e Maurel Stein (guitarra). No repertório, a banda equilibra releituras de clássicos da música nordestina com composições autorais que ampliam sua identidade artística, a exemplo das faixas \"Fulorô\", \"Venha\" e \"Teu Par\": single lançado em 2026 em celebração aos sete anos de estrada do projeto.\n\nCom forte presença no circuito cultural da região, a ForróDiando mantém eventos próprios na noite douradense, como o projeto *Forró de Esquina*, além de integrar a programação de grandes festivais, como o Festival de Inverno de Bonito. A trajetória do grupo também ultrapassa as divisas do estado, levando o forró produzido no interior de Mato Grosso do Sul para palcos do Paraná, de Santa Catarina e do Paraguai.",
+    "video": "",
+    "links": [
+      {
+        "label": "Instagram",
+        "url": "https://www.instagram.com/forrodiando/"
+      }
+    ],
+    "author": ""
+  },
+  {
     "id": "giani-torres",
     "name": "Giani Torres",
     "role": "Cantora, compositora e instrumentista",
