@@ -409,6 +409,29 @@
     "author": ""
   },
   {
+    "id": "elias-de-aquino",
+    "name": "Elias de Aquino",
+    "role": "Artista visual, escritor e arte-educador",
+    "area": "",
+    "date": "2026-12-04",
+    "photo": {
+      "src": "images/artistas/elias-de-aquino-bbdq.webp",
+      "alt": "Retrato de Elias de Aquino",
+      "w": 960,
+      "h": 1200
+    },
+    "summary": "",
+    "body": "Sua produção interdisciplinar abrange pintura, performance, instalação, vídeo e escrita. Suas obras investigam a relação entre território, memória, afeto e violência em Mato Grosso do Sul, frequentemente ressignificando as paisagens rurais e a terra vermelha de sua infância em séries como *\"Panambi\"*, *\"Promessa\"* e *\"Parábola do Aterro\"*.\n\nNascido em Corumbá (MS) e graduando em Artes Visuais pela UFMS, já realizou exposições individuais e coletivas em importantes espaços culturais dentro e fora do estado, como o Museu de Arte Contemporânea de Mato Grosso do Sul (MARCO — onde possui obras no acervo), o Museu da Imagem e do Som de MS (MIS), o Museu de Arte Contemporânea de Goiás e a Galeria de Arte Loide Schwambach (Fundarte-RS), com a mostra *\"Pequena Abertura para o Deserto\"*.\n\nNa literatura, publicou seu primeiro livro de poesias, \"Cachoeirão\" (editora Toma Aí Um Poema), obra contemplada pelo Fundo de Investimentos à Produção Artística e Cultural (FIP) de Dourados, que percorre geografias reais e afetivas do estado.",
+    "video": "",
+    "links": [
+      {
+        "label": "Instagram",
+        "url": "https://www.instagram.com/elias.deaquino/"
+      }
+    ],
+    "author": ""
+  },
+  {
     "id": "emmanuel-marinho",
     "name": "Emmanuel Marinho",
     "role": "Poeta, ator, escritor, músico e educador ",
