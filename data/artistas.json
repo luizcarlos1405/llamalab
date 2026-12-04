@@ -1018,6 +1018,29 @@
     "author": ""
   },
   {
+    "id": "radio-80-s",
+    "name": "Rádio 80's",
+    "role": "Banda de rock clássico e anos 80",
+    "area": "Música",
+    "date": "2026-12-03",
+    "photo": {
+      "src": "images/artistas/radio-80-s-6km3.webp",
+      "alt": "Retrato de Rádio 80's",
+      "w": 960,
+      "h": 1200
+    },
+    "summary": "",
+    "body": "A Rádio 80's é uma banda de Dourados, Mato Grosso do Sul, com mais de dez anos de estrada dedicados a reviver os clássicos do rock nacional dos anos 1980. O grupo tem apresentações marcadas pela energia e fidelidade sonora ao BRock.\n\nNo palco, a banda apresenta um repertório voltado à nostalgia, interpretando sucessos de ícones como Legião Urbana, Engenheiros do Hawaii, Titãs, Cazuza e Paralamas do Sucesso. A Rádio 80's é presença constante em pubs, bares e eventos da região, consolidando-se como referência para os fãs da música oitentista. Para mais detalhes, visite Rádio 80's.",
+    "video": "",
+    "links": [
+      {
+        "label": "Instagram",
+        "url": "https://www.instagram.com/radio80s/"
+      }
+    ],
+    "author": ""
+  },
+  {
     "id": "rafael-mareco",
     "name": "Rafael Mareco",
     "role": "Artista visual, grafiteiro, cenógrafo, diretor de arte",
