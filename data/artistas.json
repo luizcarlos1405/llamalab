@@ -1023,6 +1023,29 @@
     "author": ""
   },
   {
+    "id": "nebula-zero",
+    "name": "Nebula Zero",
+    "role": "Banda de rock alternativo e punk rock",
+    "area": "Música",
+    "date": "2026-12-04",
+    "photo": {
+      "src": "images/artistas/nebula-zero-cn1j.webp",
+      "alt": "Retrato de Nebula Zero",
+      "w": 960,
+      "h": 1200
+    },
+    "summary": "",
+    "body": "Nebula Zero é uma banda de rock formada em Dourados (MS) que se destaca na cena musical sul-mato-grossense por seu repertório voltado ao rock alternativo, grunge e punk rock. Reconhecida especialmente pelo seu Especial Pitty, a banda também presta homenagem a grandes nomes femininos e clássicos do gênero, interpretando faixas de artistas como Joan Jett, The Runaways, Blondie, Violet Soda, The Breeders e Sex Pistols.\n\nCom presença constante no circuito noturno da cidade, o grupo marca presença em casas de show, pubs e conveniências locais, além de dividir o palco com outros projetos independentes da região. A trajetória da Nebula Zero também inclui apresentações em eventos de maior porte e festivais gastronômicos e culturais em Dourados e cidades vizinhas, consolidando seu espaço como um dos nomes ativos do rock contemporâneo no interior do estado.",
+    "video": "",
+    "links": [
+      {
+        "label": "Instagram",
+        "url": "https://www.instagram.com/nebulazeroband/"
+      }
+    ],
+    "author": ""
+  },
+  {
     "id": "nilcieni-macial",
     "name": "Nilcieni Macial",
     "role": "Artista circense, Professora, Atriz, Produtora e Mediadora Cultural",
