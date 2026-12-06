@@ -597,5 +597,31 @@
     "linkLabel": "",
     "featured": false,
     "sponsored": false
+  },
+  {
+    "id": "covernation-2026-12-19",
+    "title": "Covernation",
+    "category": "Show",
+    "date": "2026-12-19",
+    "time": "21:00",
+    "endTime": "",
+    "endDate": "",
+    "venue": "Vibes Bar",
+    "address": "",
+    "city": "Dourados",
+    "price": "",
+    "lineup": "",
+    "summary": "",
+    "description": "Duas gigantes do rock, duas discografias icônicas com LUMACE E GIOVANA JUNO (CG) e uma superbanda em uma noite de muita intensidade e nostalgia!",
+    "image": {
+      "src": "images/agenda/covernation-gqwq.webp",
+      "alt": "Flyer de Covernation",
+      "w": 1012,
+      "h": 1350
+    },
+    "link": "",
+    "linkLabel": "",
+    "featured": false,
+    "sponsored": false
   }
 ]
