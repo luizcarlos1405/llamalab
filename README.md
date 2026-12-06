@@ -1,7 +1,7 @@
 # LLama Lab
 
 Site of LLama Lab — Como se LLama, Laboratório Criativo: the agenda, news, interviews and artists of the cultural
-scene of Dourados (MS). Live at <https://luizcarlos1405.github.io/llamalab/>.
+scene of Dourados (MS). Live at <https://llamalab.com.br/>.
 
 It's a static site with no server and no database. The content lives in this repository as JSON, its images in
 a Cloudflare R2 bucket; GitHub Actions renders it into HTML, and GitHub Pages serves it. The team edits the
@@ -163,8 +163,7 @@ US$ 0.015 per GB a month, with free traffic. The repository only has the data.
   image the content points to there?), `orphans` and `rm`. It reads the key with the GitHub CLI (`gh`), or from
   `R2_KEY`.
 - **The public address** is the bucket's `r2.dev` one for now. Cloudflare rate-limits it and calls it dev-only, which
-  is fine for this site's traffic. `fotos.llamalab.com.br` needs the domain's DNS in Cloudflare: see
-  [Custom domain](#custom-domain).
+  is fine for this site's traffic. `fotos.llamalab.com.br` can take its place: see [Domain](#domain).
 
 ## Fotos
 
@@ -216,7 +215,7 @@ Why one app and not a separate one for the admin: on Android, an installed app c
 the site's scope (the whole site) contains `/admin`. A second app there can't be installed: Chrome opens the site's app
 instead ([web.dev](https://web.dev/articles/building-multiple-pwas-on-the-same-domain)). A separate admin app would need
 an address of its own, outside the site's, such as a subdomain (`admin.llamalab.com.br`). The manifest's `id` is the
-site's path (`/llamalab/` on github.io), since browsers read it from the domain's root.
+site's path (`/`; it was `/llamalab/` on github.io), since browsers read it from the domain's root.
 
 What it keeps without internet:
 
@@ -528,26 +527,31 @@ localStorage.removeItem('llamalab:branch')            // back to main
 
 A banner shows while it's active. Only pushes to `main` deploy.
 
-## Custom domain
+## Domain
 
-The site is ready to move to `llamalab.com.br`; all internal links are relative. When the old Wix site can go:
+The site is at `llamalab.com.br` since 2026-12-06. Before that it was at `luizcarlos1405.github.io/llamalab`, and the
+domain had the team's old Wix site. All internal links are relative, so the site works at any address.
 
-1. In the domain's DNS (currently at Wix), point the apex `A` records to GitHub Pages
-   (`185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`) and `www` as a `CNAME` to
-   `luizcarlos1405.github.io`.
-2. Set the domain under the repository's **Settings → Pages**, and turn on **Enforce HTTPS** once the
-   certificate is ready.
-3. Update `defaultUrl` in [`src/config.js`](src/config.js).
-4. For the images, move the domain's DNS to Cloudflare (the team's account, where the bucket is; on the free plan the
-   whole zone moves, since partial setups are for paid plans), then in **R2 → llamalab-fotos → Settings → Custom
-   Domains** add `fotos.llamalab.com.br`. Put it in `MEDIA.base` ([`src/config.js`](src/config.js)) and in
-   admin.html's Content-Security-Policy, in place of the `r2.dev` address, and add the domain to the bucket's CORS
-   policy if the site's own address changes. Nothing in the data changes: it only has paths.
+- **Registration:** at Registro.br, in the team's name, renewed every October 30 (paid until 2027). Whoever looks after
+  the site is the domain's technical contact, who can only change its DNS servers.
+- **DNS:** in Cloudflare, on the free plan, in the team's account (the one with the bucket). The domain's `A` and `AAAA`
+  records are [GitHub Pages' addresses](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site),
+  and `www` is a `CNAME` to `luizcarlos1405.github.io`. Keep them all **DNS only** (the gray cloud): behind Cloudflare's
+  proxy, GitHub can't renew the HTTPS certificate.
+- **GitHub Pages:** the domain is set under the repository's **Settings → Pages**, with **Enforce HTTPS** on. GitHub sends
+  `www` and the old address there, and the build gets the address from it (`SITE_URL` in
+  [`site.yml`](.github/workflows/site.yml)). `defaultUrl` in [`src/config.js`](src/config.js) is the same address, for
+  builds outside GitHub Actions, and admin.html's Content-Security-Policy names it too.
 
-Browsers keep tokens, drafts, installed apps and offline copies per address, so editors sign in again on the new
-domain, and whoever installed the app installs it again from there. Publish everything before switching.
-The old address keeps working for them: its service worker fetches pages from the network first, so it follows
-GitHub's redirect to the new domain.
+**The admin at the old address:** browsers keep tokens, drafts, installed apps and offline copies per address, so
+editors sign in again at `llamalab.com.br/admin`, and whoever installed the app installs it again from there. A browser
+that had the admin saved still opens it at the old address, with its drafts, and can publish them. But that copy never
+updates again, and it can't read the site's `version.json`, so it doesn't notice that it's outdated and publishes anyway.
+Once everyone's drafts are out, give the editors new tokens and revoke the ones they used there.
+
+**The images' own address,** still to do: in Cloudflare, **R2 → llamalab-fotos → Settings → Custom Domains**, add
+`fotos.llamalab.com.br`. Then put it in `MEDIA.base` ([`src/config.js`](src/config.js)) and in admin.html's
+Content-Security-Policy, in place of the `r2.dev` address. Nothing in the data changes: it only has paths.
 
 ## Layout
 

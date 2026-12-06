@@ -5,7 +5,7 @@ export const SITE = {
   fullName: 'LLama Lab — Laboratório Criativo',
   // Used for canonical URLs, link previews, the sitemap and the feed when the
   // build doesn't get SITE_URL from the environment (GitHub Actions sets it).
-  defaultUrl: 'https://luizcarlos1405.github.io/llamalab',
+  defaultUrl: 'https://llamalab.com.br',
   locale: 'pt-BR',
   timezone: 'America/Campo_Grande',
 };
@@ -23,8 +23,8 @@ export const REPO = {
 // pages show it from `base`. Only an image still in the repository (one committed by an
 // outdated admin) is served from GitHub Pages instead (scripts/build.mjs).
 //   base      the bucket's public address. r2.dev until fotos.llamalab.com.br is set up in
-//             Cloudflare (the domain's DNS has to move there first); then change it here and
-//             in admin.html's Content-Security-Policy (the build checks they agree).
+//             Cloudflare; then change it here and in admin.html's Content-Security-Policy
+//             (the build checks they agree).
 //   endpoint  the S3 address the admin uploads to. It signs each upload in the browser with
 //             the key it reads from the private repository `keys` (src/admin/r2.js).
 export const MEDIA = {
