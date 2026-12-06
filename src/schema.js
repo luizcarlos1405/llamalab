@@ -143,7 +143,7 @@ export const COLLECTIONS = {
     singular: 'entrevista',
     newLabel: 'Nova entrevista',
     searchLabel: 'Buscar entrevistas…', // the list's search box; the others say "Buscar <label>…"
-    about: 'Matérias em que a gente conversa com a pessoa (artista, músico, produtor cultural…) e conta a história dela com mais fôlego: fotos da trajetória e o ponto de vista dela, num jeito mais jornalístico. Um perfil curto vai em Artistas.',
+    about: 'Matérias em que a gente conversa com a pessoa (artista, músico, produtor cultural…) e conta a história dela com mais fôlego: fotos da trajetória e o ponto de vista dela, num jeito mais jornalístico. Um perfil curto vai no Catálogo cultural.',
     route: 'backstage', // the pages' address; the admin's routes and the files keep the name
     imageDir: 'images/entrevistas',
     titleKey: 'title',
@@ -196,9 +196,10 @@ export const COLLECTIONS = {
   artistas: {
     name: 'artistas',
     file: 'data/artistas.json',
-    label: 'Artistas',
+    label: 'Catálogo cultural',
     singular: 'artista',
     newLabel: 'Novo artista',
+    searchLabel: 'Buscar artistas…',
     about: 'Um perfil de cada artista, com o básico: formação, área de atuação, principais trabalhos e redes sociais. É o catálogo dos artistas locais; as conversas mais longas vão no Backstage.',
     allLabel: 'Todos',
     route: 'artistas',
@@ -263,10 +264,10 @@ export const COLLECTIONS = {
 };
 
 // The section pages' own texts (02/12/2026): the line under the title of the Agenda, Radar
-// Cultural, Backstage, Artistas and Fotos pages, each page with its own small form in Páginas
-// (and its own file, which can take more of the page's texts). Left empty, the page has none:
-// the editors' choice. `collection` is the section the page lists: the admin draws that page
-// in the preview, and gives the card that tab's icon.
+// Cultural, Backstage, Catálogo cultural and Fotos pages, each page with its own small form in
+// Páginas (and its own file, which can take more of the page's texts). Left empty, the page has
+// none: the editors' choice. `collection` is the section the page lists: the admin draws that
+// page in the preview, and gives the card that tab's icon.
 const PAGE_LEAD = { key: 'lead', label: 'Texto embaixo do título', type: 'textarea', maxLength: 200, hint: 'Se ficar vazio, a página fica sem texto embaixo do título.' };
 
 // In the order of the site's menu, which the Páginas tab follows.
@@ -441,7 +442,7 @@ export const SINGLETONS = {
   'pagina-artistas': {
     name: 'pagina-artistas',
     file: 'data/pagina-artistas.json',
-    label: 'Artistas',
+    label: 'Catálogo cultural',
     route: 'artistas',
     collection: 'artistas',
     fields: [PAGE_LEAD],

@@ -255,7 +255,7 @@ const TABS = [
   ['agenda', 'Agenda'],
   ['noticias', 'Radar Cultural'],
   ['entrevistas', 'Backstage'],
-  ['artistas', 'Artistas'],
+  ['artistas', 'Catálogo cultural'],
   ['fotos', 'Fotos'],
   ['paginas', 'Páginas'],
 ];
@@ -1230,7 +1230,7 @@ function pagesView() {
       'pagina-agenda': 'A página Agenda: o texto embaixo do título e os da faixa dos destaques.',
       'pagina-radar-cultural': 'A página do Radar Cultural: o texto embaixo do título.',
       'pagina-backstage': 'A página Backstage: o texto embaixo do título.',
-      'pagina-artistas': 'A página Artistas: o texto embaixo do título.',
+      'pagina-artistas': 'A página do Catálogo cultural: o texto embaixo do título.',
       'pagina-fotos': 'A página Fotos: o texto embaixo do título.',
       sobre: 'A página Sobre: quem é a LLama.',
       contrate: 'Serviços e chamada para contratar a LLama, na página Contrate e na capa.',

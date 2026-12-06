@@ -209,6 +209,11 @@ main{position:relative;z-index:2}
 .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:clamp(30px,5vw,60px)}
 .h2{font:400 clamp(72px,13.5vw,220px)/.8 var(--disp);text-transform:uppercase;letter-spacing:-.005em;margin-top:18px;overflow-wrap:anywhere}
 .h2.outline{color:transparent;-webkit-text-stroke:2px var(--w)}
+/* a longer page title, "Catálogo cultural": one line, as wide as "Radar Cultural", and on phones two
+   that don't touch. Its accent shows whole; where it's under the eyebrow, the title moves down */
+.h2.l{font-size:clamp(72px,11.2vw,180px);line-height:.95}
+.h2.l .sw{padding-top:.25em;margin-top:-.25em}
+@media (max-width:1100px){.phero .h2.l{margin-top:calc(.21em + 8px)}}
 .h2.m{font-size:clamp(56px,9vw,150px)}
 .h2.s{font-size:clamp(46px,6.4vw,104px);line-height:.88}
 .h2.xs{font-size:clamp(40px,5vw,80px);line-height:.9}

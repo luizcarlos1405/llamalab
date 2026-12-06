@@ -27,9 +27,9 @@ data/*.json  ──>  scripts/build.mjs  ──>  _site/  ──>  GitHub Pages
   Fields are defined once in [`src/schema.js`](src/schema.js), which drives the admin forms, the
   validation and the build. Long texts use the small Markdown subset in [`src/markdown.js`](src/markdown.js).
   Entrevistas are the team's longer, journalistic pieces about someone, in the section the site and the admin call
-  Backstage (at `/backstage/`; the data, the images and the admin's routes keep `entrevistas`); Artistas, which the
-  site's menu calls Catálogo cultural, is a catalog of short profiles (background, areas, main works, social links).
-  Each type's admin list says which goes where.
+  Backstage (at `/backstage/`; the data, the images and the admin's routes keep `entrevistas`). Artistas are short
+  profiles (background, areas, main works, social links), in the section both call Catálogo cultural (the pages'
+  address, the data, the images and the admin's routes keep `artistas`). Each type's admin list says which goes where.
 - **Images** live in Cloudflare R2 (see [Images in Cloudflare R2](#images-in-cloudflare-r2)), as WebP, under the same
   paths the data uses (`images/<type>/…`). The admin resizes every upload to the largest box it's shown in on
   the site, times 2 for sharp phone screens, before sending it (`IMAGE_SLOTS` in [`src/config.js`](src/config.js)).
@@ -348,11 +348,11 @@ Páginas) and **Admin**.
   Artistas removed the artists' photos. Its drafts lack what it doesn't know, too, so the admin that opens them next
   (after the reload, in another tab, or back online) replays them on what's published, as it does when someone else
   published meanwhile, even at the same commit: those fields keep their published value, and its real edits stay.
-- **Agenda, Radar Cultural, Backstage (the interviews), Artistas, Fotos** list, search, filter, create, duplicate (events), edit and remove items.
+- **Agenda, Radar Cultural, Backstage (the interviews), Catálogo cultural (the artists), Fotos** list, search, filter, create, duplicate (events), edit and remove items.
   The editor shows a live preview of the real page, at desktop or phone width.
 - **Áreas** (artists and interviews): up to 3 each. On the site each area is a tag on the item's page and a filter on
-  the Artistas and Backstage lists, where the item shows under each of its own (the cards carry every one's slug in
-  `data-cats`, which `assets/site.js` filters by). They stay one text in `area`, separated by commas
+  the Catálogo cultural and Backstage lists, where the item shows under each of its own (the cards carry every
+  one's slug in `data-cats`, which `assets/site.js` filters by). They stay one text in `area`, separated by commas
   ("Música, Produção cultural"; `commaList()` in [`src/util.js`](src/util.js)), as before, so an outdated admin
   still reads them. The form marks them as chips: the areas the artists and the interviews use, as the admin has
   them (published plus drafts), and the item's own. A new one goes in through the "Outra área" box, which suggests
@@ -404,8 +404,8 @@ Páginas) and **Admin**.
   `npm run check` draws each form's page with every field filled in and fails when a field has neither a mark nor a
   note, or a mark names a field that's gone. It isn't part of the build, so it never stops a deploy.
 - **Páginas** has one card per page, in the order of the site's menu: Capa e contatos (the home page settings, the
-  radio's stations, contacts), Agenda, Radar Cultural, Backstage, Artistas and Fotos (the text under each page's
-  title, one form per page; left empty, the page has none; the Agenda's also has the texts of its highlights strip),
+  radio's stations, contacts), Agenda, Radar Cultural, Backstage, Catálogo cultural and Fotos (the text under each
+  page's title, one form per page; left empty, the page has none; the Agenda's also has the texts of its highlights strip),
   Sobre and Contrate.
 - **Post da agenda** (Agenda → Post para o Instagram) turns the events of a date range into the "Agenda
   cultural" carousel the team posts on Instagram (see below).
