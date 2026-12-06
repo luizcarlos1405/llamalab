@@ -519,16 +519,19 @@ input:focus,textarea:focus{outline:0;border-color:var(--k);box-shadow:0 0 0 4px 
   .dash-grid{grid-template-columns:1fr}
   .page-grid{grid-template-columns:1fr 1fr}
 }
-@media (max-width:900px){
-  .post-grid{display:flex;flex-direction:column;gap:20px}
-  .post-col{display:contents}
-  .p-period{order:1}.p-line{order:2}.p-out{order:3}.p-events{order:4}.p-caption{order:5}
-  .post-slides{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+/* the tabs don't fit between the logo and the button: they get their own row */
+@media (max-width:1100px){
   .top{flex-wrap:wrap;border-radius:26px;padding:10px 10px 10px 16px}
   /* it scrolls sideways, without a scrollbar, also on a computer */
   .tabs{order:3;width:100%;overflow-x:auto;scrollbar-width:none}
   .tabs::-webkit-scrollbar{display:none}
   .tabs a{white-space:nowrap}
+}
+@media (max-width:900px){
+  .post-grid{display:flex;flex-direction:column;gap:20px}
+  .post-col{display:contents}
+  .p-period{order:1}.p-line{order:2}.p-out{order:3}.p-events{order:4}.p-caption{order:5}
+  .post-slides{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 }
 @media (max-width:640px){
   .view{border-radius:26px;padding:18px}
