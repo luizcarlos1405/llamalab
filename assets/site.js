@@ -483,6 +483,18 @@
     });
   }
 
+  /* In the big titles, accents and cedillas have an edge where they reach another line (site.css).
+     An accent on the first line and a cedilla on the last reach none, so they're marked here to
+     go without it: it would show over the stage's lights. Again once the fonts are in and when the
+     window changes size. */
+  function titleEdges() {
+    $$('.sw[data-w]').forEach((word) => {
+      const words = $$('.sw', word.closest('h1,h2'));
+      word.classList.toggle('top', word.offsetTop === words[0].offsetTop);
+      word.classList.toggle('end', word.offsetTop === words[words.length - 1].offsetTop);
+    });
+  }
+
   // The album on the page: its photos open the viewer; "Baixar todas" makes a .zip of them as
   // JPEGs, on computers.
   function setupAlbum() {
@@ -590,6 +602,7 @@
     if (viewerOpen()) closeViewer({ fromHistory: true });
     setupAlbum();
     countStrips();
+    titleEdges();
 
     /* events that already ended (the daily rebuild also moves them), and the Agenda's
        highlights once none is left */
@@ -960,10 +973,11 @@
   }
 
   mount();
-  // the text on curves is measured again once the fonts are in
+  // the text on curves and the titles' lines are measured again once the fonts are in
   const remeasure = () => {
     if (page.tps.length) page.measure();
     closeRings();
+    titleEdges();
   };
   if (d.fonts) {
     d.fonts.ready.then(remeasure);
@@ -1085,6 +1099,7 @@
   addEventListener('scroll', wake, { passive: true });
   addEventListener('resize', wake);
   addEventListener('resize', countStrips);
+  addEventListener('resize', titleEdges);
   d.addEventListener('pointermove', wake, { passive: true });
   wake();
 

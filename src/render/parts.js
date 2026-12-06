@@ -43,10 +43,19 @@ export function contactLink(P, message) {
   return waLink(contact.whatsapp, message) || (contact.email ? `mailto:${contact.email}` : P.href('contrate/'));
 }
 
-// Words wrapped for the slide-up reveal. `d` delays the whole group.
+// Words wrapped for the slide-up reveal. `d` delays the whole group. A word with something past its
+// line, at the big titles' line height, has its text in data-w too: site.css draws that part again,
+// in front of the line it reaches. OVER is accents and the ª of "3ª", and .hi has the title leave
+// them room above; UNDER, cedillas (.ced, room below) and the tails of commas, Qs and parentheses.
+const OVER = /[à-åè-ïñ-öù-ýªº]/i;
+const UNDER = /[ç,q()]/i;
 export function split(text, d = 0) {
   const words = String(text || '').trim().split(/\s+/).filter(Boolean);
-  return words.map((w, i) => `<span class="sw"><span class="si" style="--i:${i}${d ? `;--d:${d}ms` : ''}">${esc(w)}</span></span>`).join(' ');
+  return words.map((w, i) => {
+    const cls = `sw${OVER.test(w) ? ' hi' : ''}${/ç/i.test(w) ? ' ced' : ''}`;
+    const again = OVER.test(w) || UNDER.test(w) ? ` data-w="${esc(w)}"` : '';
+    return `<span class="${cls}"${again} style="--i:${i}${d ? `;--d:${d}ms` : ''}"><span class="si">${esc(w)}</span></span>`;
+  }).join(' ');
 }
 
 // "Instalar o app": hidden until site.js finds the browser can install the site (or it's an
