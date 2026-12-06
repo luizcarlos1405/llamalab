@@ -12,6 +12,7 @@ export function renderSite(data, opts) {
   const ctx = createContext(data, opts);
   const files = [];
   const page = (path, render) => files.push({ path, html: render(pageContext(ctx, path)) });
+  const moved = (from, to, title) => files.push({ path: `${from}index.html`, html: redirectPage(ctx, from, to, title), redirect: true });
 
   page('index.html', homePage);
   page('agenda/index.html', agendaPage);
@@ -25,8 +26,14 @@ export function renderSite(data, opts) {
   // site went public, so nothing sends visitors on from there.
   page('backstage/index.html', interviewsPage);
   for (const it of ctx.interviews) page(`backstage/${it.id}/index.html`, (P) => interviewPage(P, it));
-  page('artistas/index.html', artistsPage);
-  for (const it of ctx.artists) page(`artistas/${it.id}/index.html`, (P) => artistPage(P, it));
+  // The artists, in the Catálogo cultural. They were at /artistas/ until 06/12/2026: GitHub
+  // Pages can't redirect, so a page at each old address sends visitors on.
+  page('catalogo-cultural/index.html', artistsPage);
+  moved('artistas/', 'catalogo-cultural/', 'Catálogo cultural');
+  for (const it of ctx.artists) {
+    page(`catalogo-cultural/${it.id}/index.html`, (P) => artistPage(P, it));
+    moved(`artistas/${it.id}/`, `catalogo-cultural/${it.id}/`, it.name);
+  }
   page('fotos/index.html', photosPage);
   for (const a of ctx.albums) page(`fotos/${a.id}/index.html`, (P) => albumPage(P, a));
   page('sobre/index.html', sobrePage);
@@ -83,8 +90,8 @@ function manifests(ctx) {
 // One page for the admin's live preview. `route` is "home", "agenda",
 // "agenda/<id>", "noticias", "noticias/<id>", "entrevistas", "entrevistas/<id>", "artistas",
 // "artistas/<id>", "fotos", "fotos/<id>", "sobre" or "contrate": the admin's names, not the
-// pages' addresses (the Radar's are at radar-cultural/, the interviews' at backstage/). Returns
-// null for unknown ids.
+// pages' addresses (the Radar's are at radar-cultural/, the interviews' at backstage/, the
+// artists' at catalogo-cultural/). Returns null for unknown ids.
 export function renderPreview(data, opts, route) {
   const ctx = createContext(data, { ...opts, preview: true });
   const [type, id] = String(route || 'home').split('/');
@@ -122,9 +129,31 @@ export function renderPreview(data, opts, route) {
   }
 }
 
+// A page at `from` that only sends visitors to `to` (both folders, from the site's root).
+// Relative, like every link of the site, so it survives a change of domain. It stays black, as
+// the site, and the link only shows if the browser doesn't go on by itself.
+function redirectPage(ctx, from, to, title) {
+  const rel = `${'../'.repeat(from.split('/').filter(Boolean).length)}${to}`;
+  return `<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)} — ${esc(SITE.name)}</title>
+<link rel="canonical" href="${esc(`${ctx.siteUrl}/${to}`)}">
+<meta http-equiv="refresh" content="0; url=${esc(rel)}">
+<style>body{background:#0a0a0a}a{color:#fff;animation:show 0s 2s backwards}@keyframes show{from{visibility:hidden}}</style>
+</head>
+<body>
+<p><a href="${esc(rel)}">${esc(title)}</a></p>
+</body>
+</html>
+`;
+}
+
 function sitemap(ctx, files) {
   const urls = files
-    .filter((f) => f.path.endsWith('index.html'))
+    .filter((f) => f.path.endsWith('index.html') && !f.redirect)
     .map((f) => `${ctx.siteUrl}/${f.path.replace(/index\.html$/, '')}`);
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

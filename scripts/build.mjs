@@ -86,11 +86,11 @@ export async function build({
   await nameOriginInAdminCsp(siteUrl);
   const admin = await stampAdminVersion();
   await fs.writeFile(path.join(OUT, 'version.json'), `${JSON.stringify({ sha: process.env.GITHUB_SHA || 'local', builtAt: new Date().toISOString(), today, admin }, null, 2)}\n`);
-  await writeWorker(version, [...imageRefs(data)].filter((ref) => !local.has(ref)));
+  await writeWorker(version, [...imageRefs(data)].filter((ref) => !local.has(ref)), files.filter((f) => f.redirect).map((f) => f.path));
 
   if (!quiet) {
     for (const w of warnings) console.warn(`warning: ${w}`);
-    const pages = files.filter((f) => f.path.endsWith('.html')).length;
+    const pages = files.filter((f) => f.path.endsWith('.html') && !f.redirect).length;
     console.log(`Built ${pages} pages into _site/ in ${Date.now() - started} ms (today = ${today}, ${siteUrl}).`);
   }
   return { warnings, files };
@@ -352,7 +352,8 @@ const ADMIN = ['assets/admin.css', 'assets/fonts.css', 'assets/fonts/bagel-fat-o
 // media: the images in the bucket the content points to. They go in the site pack too, except
 // the albums' photos (images/fotos/), which stay online: there are too many. A key never
 // changes (a new image gets a new name), so the key itself stands for the content's hash.
-async function writeWorker(assets, media = []) {
+// redirects: the pages at old addresses, which no page links to. They stay online too.
+async function writeWorker(assets, media = [], redirects = []) {
   await fs.rm(path.join(OUT, 'src/sw.js'), { force: true });
   const entries = [];
   const add = async (u, file, p) => {
@@ -360,6 +361,7 @@ async function writeWorker(assets, media = []) {
     entries.push({ u, r: crypto.createHash('sha256').update(content).digest('hex').slice(0, 12), p });
   };
   for (const file of await listFiles(OUT)) {
+    if (redirects.includes(file)) continue;
     if (file === 'index.html') await add('./', file, 'base');
     else if (file === 'agenda/index.html') await add('agenda/', file, 'base');
     else if (file === 'offline.html' || BASE.includes(file)) await add(file, file, 'base');

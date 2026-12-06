@@ -708,7 +708,7 @@ export function artistPage(P, it) {
   ${stage()}
   <div class="phero-in phero-grid">
     <div>
-      ${breadcrumbs(P, [['Catálogo cultural', P.href('artistas/')], [it.name, '', 'name']])}
+      ${breadcrumbs(P, [['Catálogo cultural', P.href('catalogo-cultural/')], [it.name, '', 'name']])}
       <div class="tags">${areaTags(P, it)}</div>
       <h1 class="h2 ${titleSize(it.name, 24, 50)}" data-split${mark(P, 'name')}>${split(it.name)}</h1>
       ${it.role ? `<p class="lead" data-r style="--d:150ms;margin-top:22px"${mark(P, 'role')}>${esc(it.role)}</p>` : ''}
@@ -727,9 +727,9 @@ export function artistPage(P, it) {
       ${vid ? `<div class="video"${mark(P, 'video')}><a class="yt" href="https://www.youtube.com/watch?v=${vid}" data-yt="${vid}" target="_blank" rel="noopener" aria-label="Ver o vídeo: ${esc(it.name)}"><img src="https://i.ytimg.com/vi/${vid}/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="yt-play" aria-hidden="true"></span></a></div>` : it.video ? `<p class="linkrow"${mark(P, 'video')}><a class="btn btn-k" href="${esc(it.video)}" target="_blank" rel="noopener">Assistir ao vídeo <span class="arr">→</span></a></p>` : ''}
       ${(it.links || []).length ? `<div class="linkrow"${mark(P, 'links')}>${it.links.map((l, i) => `<a class="btn ${i ? 'btn-ghost' : 'btn-k'} btn-sm" href="${esc(l.url)}" target="_blank" rel="noopener"${mark(P, `links.${i}.label`, `links.${i}.url`)}>${esc(l.label)} <span class="arr">↗</span></a>`).join('')}</div>` : ''}
     </div>
-    <aside class="aside">${shareBox(P, it.name, P.canonical)}<div class="box k"><b>Catálogo cultural</b><a href="${P.href('artistas/')}">Todos os artistas →</a></div></aside>
+    <aside class="aside">${shareBox(P, it.name, P.canonical)}<div class="box k"><b>Catálogo cultural</b><a href="${P.href('catalogo-cultural/')}">Todos os artistas →</a></div></aside>
   </div>
-  ${others.length ? `<div class="wrap" style="margin-top:clamp(70px,8vw,120px)"><div class="more-head"><h2 class="h2 xs">Mais artistas</h2><a class="link" href="${P.href('artistas/')}">Ver todos →</a></div><div class="cards">${others.map((x, i) => card(P, x, { artist: true, reveal: true, i })).join('')}</div></div>` : ''}
+  ${others.length ? `<div class="wrap" style="margin-top:clamp(70px,8vw,120px)"><div class="more-head"><h2 class="h2 xs">Mais artistas</h2><a class="link" href="${P.href('catalogo-cultural/')}">Ver todos →</a></div><div class="cards">${others.map((x, i) => card(P, x, { artist: true, reveal: true, i })).join('')}</div></div>` : ''}
 </section>`;
   return layout(P, { title: it.name, description: it.summary || it.role || stripMarkdown(it.body), image: it.photo, type: 'profile', current: 'artistas', main, edit: `artistas/${it.id}` });
 }

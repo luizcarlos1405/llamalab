@@ -28,8 +28,9 @@ data/*.json  ──>  scripts/build.mjs  ──>  _site/  ──>  GitHub Pages
   validation and the build. Long texts use the small Markdown subset in [`src/markdown.js`](src/markdown.js).
   Entrevistas are the team's longer, journalistic pieces about someone, in the section the site and the admin call
   Backstage (at `/backstage/`; the data, the images and the admin's routes keep `entrevistas`). Artistas are short
-  profiles (background, areas, main works, social links), in the section both call Catálogo cultural (the pages'
-  address, the data, the images and the admin's routes keep `artistas`). Each type's admin list says which goes where.
+  profiles (background, areas, main works, social links), in the section both call Catálogo cultural (at
+  `/catalogo-cultural/`; the data, the images and the admin's routes keep `artistas`). Each type's admin list says
+  which goes where.
 - **Images** live in Cloudflare R2 (see [Images in Cloudflare R2](#images-in-cloudflare-r2)), as WebP, under the same
   paths the data uses (`images/<type>/…`). The admin resizes every upload to the largest box it's shown in on
   the site, times 2 for sharp phone screens, before sending it (`IMAGE_SLOTS` in [`src/config.js`](src/config.js)).
@@ -39,6 +40,8 @@ data/*.json  ──>  scripts/build.mjs  ──>  _site/  ──>  GitHub Pages
 - **Pages** are rendered by [`src/render/`](src/render/) at build time, so every event, news item, interview and artist has
   its own URL and link preview (Open Graph); events and news items also carry structured data. The same render code runs in the admin for the live
   preview. The build also writes `sitemap.xml`, `feed.xml` (RSS), an `.ics` file per event and `version.json`.
+  GitHub Pages has no redirects, so at `/artistas/`, the Catálogo cultural's address until 06/12/2026, the build writes
+  small pages that send visitors on to the new one (`redirectPage()` in [`src/render/index.js`](src/render/index.js)).
 - **Daily rebuild:** the Actions workflow also runs every night, so events that already happened leave the home
   page and the agenda without anyone publishing.
 - **Fotos:** albums of the events the team covers, with a viewer that saves each photo as a JPEG for Instagram

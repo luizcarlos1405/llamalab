@@ -202,7 +202,7 @@ export const COLLECTIONS = {
     searchLabel: 'Buscar artistas…',
     about: 'Um perfil de cada artista, com o básico: formação, área de atuação, principais trabalhos e redes sociais. É o catálogo dos artistas locais; as conversas mais longas vão no Backstage.',
     allLabel: 'Todos',
-    route: 'artistas',
+    route: 'catalogo-cultural', // the pages' address; the admin's routes and the files keep the name
     imageDir: 'images/artistas',
     titleKey: 'name',
     idFrom: (item) => item.name,
@@ -443,7 +443,7 @@ export const SINGLETONS = {
     name: 'pagina-artistas',
     file: 'data/pagina-artistas.json',
     label: 'Catálogo cultural',
-    route: 'artistas',
+    route: 'catalogo-cultural',
     collection: 'artistas',
     fields: [PAGE_LEAD],
   },

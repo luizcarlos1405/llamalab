@@ -11,7 +11,7 @@ export const NAV = [
   { href: 'agenda/', label: 'Agenda', key: 'agenda' },
   { href: 'radar-cultural/', label: 'Radar Cultural', key: 'noticias' },
   { href: 'backstage/', label: 'Backstage', key: 'entrevistas' },
-  { href: 'artistas/', label: 'Catálogo cultural', key: 'artistas' },
+  { href: 'catalogo-cultural/', label: 'Catálogo cultural', key: 'artistas' },
   { href: 'fotos/', label: 'Fotos', key: 'fotos' },
   { href: 'sobre/', label: 'Sobre', key: 'sobre' },
   { href: 'contrate/', label: 'Contrate', key: 'contrate' },
@@ -433,8 +433,10 @@ export function tagMe(P, a) {
 
 /* ---------- artists ---------- */
 
+// The artists live in the Catálogo cultural, at /catalogo-cultural/ (inside, the data, the
+// images and the admin keep "artistas").
 export function artistUrl(P, it) {
-  return P.href(`artistas/${it.id}/`);
+  return P.href(`catalogo-cultural/${it.id}/`);
 }
 
 // The quote with the highlighted word in red.
