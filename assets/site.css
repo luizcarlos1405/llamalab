@@ -49,13 +49,14 @@ img{max-width:100%}
 
 /* NAV */
 .nav{position:fixed;z-index:60;top:14px;left:50%;transform:translateX(-50%);width:calc(100% - 28px);display:flex;align-items:center;justify-content:space-between;gap:20px;padding:9px 9px 9px 22px;border-radius:999px;border:1px solid transparent;transition:width .7s var(--ease),background .4s,border-color .4s}
-.nav.scrolled{width:min(1140px,calc(100% - 28px));background:rgba(14,14,14,.78);border-color:var(--line);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5)}
+.nav.scrolled{width:min(1200px,calc(100% - 28px));background:rgba(14,14,14,.78);border-color:var(--line);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5)}
 .brand{flex:0 0 auto}
 .lockup{height:40px;width:auto;color:var(--w)}
 .nav-links{display:flex;gap:2px}
 .nav-links a{padding:12px 16px;border-radius:999px;font:500 15px/1 var(--sans);white-space:nowrap;transition:background .3s,color .3s}
-/* seven links: a little closer on small laptops (the scrolled pill is 1140 px at most) */
+/* seven links: a little closer on small laptops (the scrolled pill is 1200 px at most) */
 @media (max-width:1240px){.nav-links a{padding:12px 11px}}
+@media (max-width:1140px){.nav-links a{padding:12px 8px}}
 .nav-links a:hover{background:rgba(255,255,255,.09)}
 .nav-links a[aria-current]{color:var(--r)}
 .nav-cta{display:flex;align-items:center;gap:16px}
@@ -71,8 +72,9 @@ img{max-width:100%}
 .menu-top{display:flex;justify-content:space-between;align-items:center;padding:9px 9px 9px 8px}
 .menu .close{width:46px;height:46px;border-radius:50%;background:var(--w);color:var(--k);font:600 22px/1 var(--sans)}
 .menu nav{display:flex;flex-direction:column;margin:36px 0 30px}
-/* sized so the longest item, "Radar Cultural", fits one line on a phone */
-.menu nav a{font:400 clamp(48px,13.4vw,96px)/1 var(--disp);text-transform:uppercase;padding:2px 0;transition:color .2s,transform .4s var(--ease)}
+/* sized so the longest item, "Catálogo cultural", fits one line on a phone; the padding keeps
+   its accent off the line above */
+.menu nav a{font:400 clamp(32px,11.5vw,80px)/1 var(--disp);text-transform:uppercase;padding:.1em 0;transition:color .2s,transform .4s var(--ease)}
 .menu nav a:hover,.menu nav a[aria-current]{color:var(--r);transform:translateX(8px)}
 .menu .btn{align-self:flex-start}
 /* the top button ("Fale com a LLama") sits at the bottom, within the thumb's reach; the

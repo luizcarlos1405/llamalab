@@ -27,8 +27,9 @@ data/*.json  ──>  scripts/build.mjs  ──>  _site/  ──>  GitHub Pages
   Fields are defined once in [`src/schema.js`](src/schema.js), which drives the admin forms, the
   validation and the build. Long texts use the small Markdown subset in [`src/markdown.js`](src/markdown.js).
   Entrevistas are the team's longer, journalistic pieces about someone, in the section the site and the admin call
-  Backstage (at `/backstage/`; the data, the images and the admin's routes keep `entrevistas`); Artistas is a catalog
-  of short profiles (background, areas, main works, social links). Each type's admin list says which goes where.
+  Backstage (at `/backstage/`; the data, the images and the admin's routes keep `entrevistas`); Artistas, which the
+  site's menu calls Catálogo cultural, is a catalog of short profiles (background, areas, main works, social links).
+  Each type's admin list says which goes where.
 - **Images** live in Cloudflare R2 (see [Images in Cloudflare R2](#images-in-cloudflare-r2)), as WebP, under the same
   paths the data uses (`images/<type>/…`). The admin resizes every upload to the largest box it's shown in on
   the site, times 2 for sharp phone screens, before sending it (`IMAGE_SLOTS` in [`src/config.js`](src/config.js)).

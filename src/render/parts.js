@@ -11,7 +11,7 @@ export const NAV = [
   { href: 'agenda/', label: 'Agenda', key: 'agenda' },
   { href: 'radar-cultural/', label: 'Radar Cultural', key: 'noticias' },
   { href: 'backstage/', label: 'Backstage', key: 'entrevistas' },
-  { href: 'artistas/', label: 'Artistas', key: 'artistas' },
+  { href: 'artistas/', label: 'Catálogo cultural', key: 'artistas' },
   { href: 'fotos/', label: 'Fotos', key: 'fotos' },
   { href: 'sobre/', label: 'Sobre', key: 'sobre' },
   { href: 'contrate/', label: 'Contrate', key: 'contrate' },
