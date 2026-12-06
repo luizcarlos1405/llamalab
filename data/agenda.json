@@ -365,6 +365,32 @@
     "sponsored": false
   },
   {
+    "id": "noite-do-groove-2026-12-11",
+    "title": "Noite do Groove",
+    "category": "Show",
+    "date": "2026-12-11",
+    "time": "19:00",
+    "endTime": "",
+    "endDate": "",
+    "venue": "N'Escritório Conveniência",
+    "address": "",
+    "city": "Dourados",
+    "price": "Grátis",
+    "lineup": "Barangos Funk",
+    "summary": "",
+    "description": "Vocês curtiram tanto que a Barangos Funk está de volta no escritório!\nBora curtir o melhor do groove, mpb, pop rock e reggae com aquela cervejinha estupidamente gelada 🍻✨\n\n📆 11/12\n🕢 19 horas\n📍 Rua Projetada E, 75, Cohab 2, Dourados-MS.",
+    "image": {
+      "src": "images/agenda/noite-do-groove-5ksw.webp",
+      "alt": "Flyer de Noite do Groove",
+      "w": 1080,
+      "h": 1350
+    },
+    "link": "",
+    "linkLabel": "",
+    "featured": false,
+    "sponsored": false
+  },
+  {
     "id": "my-chemical-romance-2026-12-11",
     "title": "My Chemical Romance",
     "category": "Show",
