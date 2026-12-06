@@ -623,5 +623,31 @@
     "linkLabel": "",
     "featured": false,
     "sponsored": false
+  },
+  {
+    "id": "reveillon-2027-01-01",
+    "title": "Reveillon",
+    "category": "Festa",
+    "date": "2027-01-01",
+    "time": "00:20",
+    "endTime": "",
+    "endDate": "",
+    "venue": "",
+    "address": "",
+    "city": "Dourados",
+    "price": "",
+    "lineup": "",
+    "summary": "",
+    "description": "O MELHOR RÉVEILLON DE DOURADOS! A partir das 00h20, logo após a virada, venha começar 2027 em grande estilo com a gente!",
+    "image": {
+      "src": "images/agenda/reveillon-99cm.webp",
+      "alt": "Flyer de Reveillon",
+      "w": 1012,
+      "h": 1350
+    },
+    "link": "",
+    "linkLabel": "",
+    "featured": false,
+    "sponsored": false
   }
 ]
