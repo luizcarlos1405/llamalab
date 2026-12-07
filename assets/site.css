@@ -242,6 +242,8 @@ main{position:relative;z-index:2}
    smaller until it fits, with 1% to spare for the browser's rounding */
 .phero-in,.phero-grid>:first-child,.cta{container-type:inline-size}
 @supports (width:1cqi){:is(.h1,.h2,.h-cta)[style*="--word"]{font-size:min(var(--fs),99cqi/var(--word))}}
+/* on the home page, the text beside a title gives way before the title's word breaks */
+.sec-head .h2,.bs-head .h2{overflow-wrap:break-word}
 .h3{font:400 clamp(40px,4.4vw,72px)/.9 var(--disp);text-transform:uppercase}
 
 /* AGENDA */
