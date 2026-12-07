@@ -391,6 +391,32 @@
     "sponsored": false
   },
   {
+    "id": "rock-da-dona-2026-12-07",
+    "title": "Rock da dona",
+    "category": "",
+    "date": "2026-12-07",
+    "time": "19:30",
+    "endTime": "",
+    "endDate": "",
+    "venue": "Dona Olinda Botequim",
+    "address": "",
+    "city": "Dourados",
+    "price": "",
+    "lineup": "",
+    "summary": "",
+    "description": "Segunda-feira, 07/12, é véspera de feriado e tem Rock da Dona com a banda Maturados ao vivo! 🤘🏻\nChama a turma e vem tomar um chopp gelado e curtir um rock com a gente. 🍻\n📍 Dona Olinda Botequim · Dourados/MS",
+    "image": {
+      "src": "images/agenda/rock-da-dona-rm7f.webp",
+      "alt": "Flyer de Rock da dona",
+      "w": 1058,
+      "h": 1400
+    },
+    "link": "",
+    "linkLabel": "",
+    "featured": false,
+    "sponsored": false
+  },
+  {
     "id": "noite-do-groove-2026-12-11",
     "title": "Noite do Groove",
     "category": "Show",
@@ -644,6 +670,32 @@
       "alt": "Flyer de Covernation",
       "w": 1012,
       "h": 1350
+    },
+    "link": "",
+    "linkLabel": "",
+    "featured": false,
+    "sponsored": false
+  },
+  {
+    "id": "white-party-2026-12-19",
+    "title": "White Party",
+    "category": "Festa",
+    "date": "2026-12-19",
+    "time": "22:00",
+    "endTime": "",
+    "endDate": "",
+    "venue": "Barão Botequim",
+    "address": "",
+    "city": "Dourados",
+    "price": "",
+    "lineup": "",
+    "summary": "",
+    "description": "É hora de encerrar 2026 em grande estilo! No dia 19 de dezembro, o Kikiki do Lipe apresenta uma edição especial, com todo mundo de branco, muito funk, música eletrônica e uma noite inesquecível.\n\nPrepare seu look white, reúna os amigos e venha curtir com a gente!\n\n📅 19 de dezembro | Sábado\n\n📍 Barão Botequim\n\n🤍 Dress code: Branco\n\n🎶 Funk & Eletrônico\n\nO último Kikiki do ano promete, e você não vai ficar de fora, né?",
+    "image": {
+      "src": "images/agenda/white-party-83c3.webp",
+      "alt": "Flyer de White Party",
+      "w": 1058,
+      "h": 1400
     },
     "link": "",
     "linkLabel": "",
