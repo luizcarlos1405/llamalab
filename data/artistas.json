@@ -23,6 +23,33 @@
     "author": ""
   },
   {
+    "id": "alinde-de-lira",
+    "name": "Alinde de Lira",
+    "role": "Divulgadora Cultural",
+    "area": "Música, Divulgação Cultural",
+    "date": "2026-12-07",
+    "photo": {
+      "src": "images/artistas/alinde-de-lira-170x.webp",
+      "alt": "Retrato de Alinde de Lira",
+      "w": 842,
+      "h": 1053
+    },
+    "summary": "",
+    "body": "Entusiasta da música e observadora, Aline de Lira explora a cena da música underground na cidade de Dourados (MS). A partir de tweets feitos no X (antigo Twitter), em 2023, ela escreveu sobre eventos e bandas com os chamados \"reviews\", ou \"análises\". Ao alcançar artistas locais, eles compartilharam acerca da demanda de divulgadores de arte e cultura na cidade, a inspirando a dar um passo a mais e abrir um blog.\n\nO objetivo dos reviews é, primeiramente, a divulgação de artistas douradenses, além da necessidade de uma devolutiva ao artista e documentação da arte. Aline entrega reviews da cena douradense, mais especificamente no que tange ao rock'n'roll. Outros gêneros musicais e formas de expressão de arte, sem dúvidas, também estão incluídos nos reviews.",
+    "video": "",
+    "links": [
+      {
+        "label": "Instagram",
+        "url": "https://www.instagram.com/aline_delira/"
+      },
+      {
+        "label": "Blog",
+        "url": "https://alineddelira.blogspot.com/"
+      }
+    ],
+    "author": ""
+  },
+  {
     "id": "aline-benites",
     "name": "Aline Benites ",
     "role": "Artista Visual, Musicista e Produtora Cultural ",
@@ -197,6 +224,29 @@
       {
         "label": "Instagram",
         "url": "https://www.instagram.com/brunoosilva/"
+      }
+    ],
+    "author": ""
+  },
+  {
+    "id": "burning-eva",
+    "name": "Burning Eva",
+    "role": "Banda de metal alternativo",
+    "area": "Música",
+    "date": "2026-12-07",
+    "photo": {
+      "src": "images/artistas/burning-eva-bxj5.webp",
+      "alt": "Retrato de Burning Eva",
+      "w": 707,
+      "h": 884
+    },
+    "summary": "",
+    "body": "Burning Eva é uma banda de metal alternativo, fundada em Dourados (MS) e trazida aos holofotes em 2026. Com Aline de Lira no vocal, Átila Souza na guitarra, Lucas Mota no baixo e Théo Davalos na bateria, a banda destaca o empoderamento feminino ressignificando a transgressão de Eva em símbolo de autonomia.\n\nO repertório da Burning Eva engloba covers de diferentes gêneros do rock, trazendo elementos que carimbam a originalidade da banda. As principais referências da Burning Eva são bandas como The Pretty Reckless, The Warning, Luxúria e Halestorm.",
+    "video": "",
+    "links": [
+      {
+        "label": "Instagram",
+        "url": "https://www.instagram.com/burning_eva/"
       }
     ],
     "author": ""
