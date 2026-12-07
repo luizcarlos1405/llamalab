@@ -58,6 +58,21 @@ export function split(text, d = 0) {
   }).join(' ');
 }
 
+// The width of a big title's longest word, in em, for site.css to keep it whole on any screen (--word).
+// LETTERS has Anton's, in thousandths of an em: an accent doesn't widen its letter, and what isn't here
+// is at most about 500. A word may break after a hyphen, so each part counts on its own.
+const LETTERS = {
+  A: 486, B: 479, C: 475, D: 494, E: 412, F: 399, G: 485, H: 499, I: 227, J: 467, K: 473, L: 398, M: 747,
+  N: 498, O: 487, P: 473, Q: 494, R: 477, S: 462, T: 396, U: 474, V: 470, W: 712, X: 484, Y: 447, Z: 411,
+  1: 331, '.': 229, ',': 237, ':': 242, ';': 245, '!': 229, '’': 235, "'": 214, '(': 291, ')': 291, '-': 311, '–': 311,
+  '&': 520, '#': 547, '@': 865, '%': 1057, '…': 708, '«': 579, '»': 579, Æ: 641, Œ: 650, '®': 675, '©': 675, '™': 925,
+};
+export function fit(...texts) {
+  const words = texts.join(' ').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().match(/[^\s–—-]+[–-]?/g) || [];
+  const widths = words.map((w) => [...w].reduce((sum, c) => sum + (LETTERS[c] || 500), 0));
+  return ` style="--word:${Math.max(1000, ...widths) / 1000}"`;
+}
+
 // "Instalar o app": hidden until site.js finds the browser can install the site (or it's an
 // iPhone, where the button shows the way through Compartilhar).
 const ICON_INSTALL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>';
@@ -166,7 +181,7 @@ export function pageHero(P, { crumbs = [], eyebrow = '', live = false, title = '
   <div class="phero-in">
     ${breadcrumbs(P, crumbs)}
     ${eyebrow ? `<p class="eyebrow"${at('eyebrow')}>${live ? '<span class="live"></span>' : ''}${esc(eyebrow)}</p>` : ''}
-    <h1 class="h2 ${titleClass}" data-split${at('title')}>${split(title)}</h1>
+    <h1 class="h2 ${titleClass}" data-split${fit(title)}${at('title')}>${split(title)}</h1>
     ${lead ? `<p class="lead" data-r style="--d:200ms"${at('lead')}>${esc(lead)}</p>` : ''}
     ${extra}
   </div>
@@ -223,8 +238,9 @@ export function footer(P, { withCta = true } = {}) {
   ].filter(Boolean);
   const year = (parseDate(P.today) || { y: new Date().getFullYear() }).y;
   const label = cta.eventLabel || 'Coloque seu evento na agenda';
+  const lines = [cta.line1 || 'Tem um rolê', cta.line2 || 'rolando?', cta.highlight || 'A gente espalha.'];
   const ctaHtml = withCta ? `<div class="cta">
-    <h2 class="h-cta"><span data-split${mark(P, 'cta.line1')}>${split(cta.line1 || 'Tem um rolê')}</span><br><span data-split${mark(P, 'cta.line2')}>${split(cta.line2 || 'rolando?', 120)}</span><br><span class="red" data-split${mark(P, 'cta.highlight')}>${split(cta.highlight || 'A gente espalha.', 240)}</span></h2>
+    <h2 class="h-cta"${fit(...lines)}><span data-split${mark(P, 'cta.line1')}>${split(lines[0])}</span><br><span data-split${mark(P, 'cta.line2')}>${split(lines[1], 120)}</span><br><span class="red" data-split${mark(P, 'cta.highlight')}>${split(lines[2], 240)}</span></h2>
     <div class="cta-row">
       <p data-r${mark(P, 'cta.text')}>${esc(cta.text || '')}</p>
       <div class="side">

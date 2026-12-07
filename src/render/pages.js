@@ -8,7 +8,7 @@ import { COLLECTIONS } from '../schema.js';
 import { REGIONS, regionOf } from '../places.js';
 import { layout } from './layout.js';
 import {
-  split, ribbons, stage, pageHero, breadcrumbs, img, row, posterFollower, calendar, calendarList, eventUrl, eventWhere, eventLine, card, interviewUrl, interviewNo,
+  split, fit, ribbons, stage, pageHero, breadcrumbs, img, row, posterFollower, calendar, calendarList, eventUrl, eventWhere, eventLine, card, interviewUrl, interviewNo,
   quoteHtml, newsFeature, newsItem, chips, categoriesOf, shareBox, badge, rolêLink, contactLink, llama, llamaFallback, wordmark, hash,
   albumUrl, albumCard, albumCover, photoCount, photoGrid, pile, tagMe, instagramOf, ICON_SAVE, ICON_SHARE, mark,
 } from './parts.js';
@@ -68,6 +68,8 @@ export function homePage(P) {
   const nextHtml = next
     ? `<a class="next" href="${eventUrl(P, next)}"><b>${String(p.d).padStart(2, '0')}</b><span><small>Próximo rolê · ${esc(WEEKDAYS[weekday(next.date)].split('-')[0])}${next.time ? ` ${esc(fmtTime(next.time))}` : ''}</small><em>${esc(next.title)}</em>${next.sponsored ? '<small class="pat">Patrocinado</small>' : ''}</span></a>`
     : '';
+  const title = h.title || 'Cultura que faz';
+  const highlight = h.highlight || 'barulho.';
   // In the preview, data-f-top: the stage stays put while the page slides up over it, so its
   // fields are only whole at the very top (src/admin/spotlight.js scrolls there).
   const hero = `<section class="hero" id="top"${P.preview ? ' data-f-top' : ''}>
@@ -76,7 +78,7 @@ export function homePage(P) {
     <div class="hero-wm">${wordmark('')}</div>
     <div class="hero-l">
       <p class="eyebrow"${mark(P, 'hero.eyebrow')}><span class="live"></span>${esc(h.eyebrow || 'Agenda cultural · Dourados–MS')}</p>
-      <h1 class="h1"${mark(P, 'hero.title')}>${esc(h.title || 'Cultura que faz')} <span class="red"${mark(P, 'hero.highlight')}>${esc(h.highlight || 'barulho.')}</span></h1>
+      <h1 class="h1"${fit(title, highlight)}${mark(P, 'hero.title')}>${esc(title)} <span class="red"${mark(P, 'hero.highlight')}>${esc(highlight)}</span></h1>
       ${nextHtml}
     </div>
     <div class="hero-r">
@@ -364,7 +366,7 @@ export function eventPage(P, ev) {
     <div>
       ${breadcrumbs(P, [['Agenda', P.href('agenda/')], [ev.title, '', 'title']])}
       <div class="tags">${ev.category ? `<span class="tag"${mark(P, 'category')}>${esc(ev.category)}</span>` : ''}${ev.price ? `<span class="tag r"${mark(P, 'price')}>${esc(ev.price)}</span>` : ''}${ev.sponsored ? `<span class="tag pat"${mark(P, 'sponsored')}>Patrocinado</span>` : ''}${past ? '<span class="stamp-past">Já rolou</span>' : ''}</div>
-      <h1 class="h2 ${titleSize(ev.title, 20, 40)}" data-split${mark(P, 'title')}>${split(ev.title)}</h1>
+      <h1 class="h2 ${titleSize(ev.title, 20, 40)}" data-split${fit(ev.title)}${mark(P, 'title')}>${split(ev.title)}</h1>
       <div class="when" data-r style="--d:150ms"${mark(P, 'date')}><b>${String(p.d).padStart(2, '0')}</b><span>${esc(MONTHS[p.m - 1])} · ${p.y}<small${mark(P, 'time', 'endTime', 'endDate')}>${esc(WEEKDAYS[weekday(ev.date)])}${ev.time ? ` · ${esc(fmtHours(ev))}` : ''}${multi ? ` · até ${esc(fmtShort(ev.endDate, false))}` : ''}</small><small${mark(P, ev.venue ? 'venue' : 'city')}>${esc(ev.venue || ev.city || '')}</small></span></div>
       <div class="btns" data-r style="--d:250ms;margin-top:30px">
         ${album ? `<a class="btn btn-red" href="${albumUrl(P, album)}">Ver as ${esc(photoCount(album))} <span class="arr">→</span></a>` : ''}
@@ -495,7 +497,7 @@ export function albumPage(P, a) {
     <div>
       ${breadcrumbs(P, [['Fotos', P.href('fotos/')], [excerpt(a.title, 40), '', 'title']])}
       <div class="tags">${a.category ? `<span class="tag"${mark(P, 'category')}>${esc(a.category)}</span>` : ''}<span class="tag r"${mark(P, 'photos')}>${esc(photoCount(a))}</span></div>
-      <h1 class="h2 ${titleSize(a.title, 20, 40)}" data-split${mark(P, 'title')}>${split(a.title)}</h1>
+      <h1 class="h2 ${titleSize(a.title, 20, 40)}" data-split${fit(a.title)}${mark(P, 'title')}>${split(a.title)}</h1>
       <div class="when" data-r style="--d:150ms"${mark(P, 'date')}><b>${String(p.d).padStart(2, '0')}</b><span>${when}</span></div>
       ${credit}
       <div class="btns" data-r style="--d:250ms;margin-top:28px">
@@ -618,7 +620,7 @@ function featuredBlock(P, it, flip) {
   return `<div class="phero-grid bs-feat${flip ? ' flip' : ''}">
     <div>
       <p class="eyebrow">${esc([interviewNo(P, it), it.area].filter(Boolean).join(' · '))} · Em destaque</p>
-      ${it.quote ? `<p class="quote-big" data-r style="margin-top:18px">“${quoteHtml(it.quote, it.highlight)}”</p><h2 class="byline" style="color:#6b6b6b">${esc(quoteBy(it))}</h2>` : `<h2 class="h2 s" data-r>${esc(it.title)}</h2>`}
+      ${it.quote ? `<p class="quote-big" data-r style="margin-top:18px">“${quoteHtml(it.quote, it.highlight)}”</p><h2 class="byline" style="color:#6b6b6b">${esc(quoteBy(it))}</h2>` : `<h2 class="h2 s" data-r${fit(it.title)}>${esc(it.title)}</h2>`}
       ${it.summary ? `<p class="lead" style="margin-top:22px;max-width:620px">${esc(excerpt(it.summary, 260))}</p>` : ''}
       <div class="btns" style="margin-top:28px"><a class="btn btn-k" href="${url}" aria-label="${esc(`Ler a entrevista: ${it.title}`)}">Ler a entrevista <span class="arr">→</span></a></div>
     </div>
@@ -654,7 +656,7 @@ export function interviewPage(P, it) {
     <div>
       ${breadcrumbs(P, [['Backstage', P.href('backstage/')], [it.name || excerpt(it.title, 30), '', it.name ? 'name' : 'title']])}
       <div class="tags">${interviewNo(P, it) ? `<span class="tag r">${esc(interviewNo(P, it))}</span>` : ''}${areaTags(P, it)}</div>
-      <h1 class="h2 ${titleSize(it.title, 24, 50)}" data-split${mark(P, 'title')}>${split(it.title)}</h1>
+      <h1 class="h2 ${titleSize(it.title, 24, 50)}" data-split${fit(it.title)}${mark(P, 'title')}>${split(it.title)}</h1>
       ${it.role ? `<p class="lead" data-r style="--d:150ms;margin-top:22px"${mark(P, 'role', 'name')}>${esc(it.name)}${it.name ? ' — ' : ''}${esc(it.role)}</p>` : ''}
       ${it.author ? `<p class="byline"${mark(P, 'author')}>por ${esc(it.author)}</p>` : ''}
     </div>
@@ -710,7 +712,7 @@ export function artistPage(P, it) {
     <div>
       ${breadcrumbs(P, [['Catálogo cultural', P.href('catalogo-cultural/')], [it.name, '', 'name']])}
       <div class="tags">${areaTags(P, it)}</div>
-      <h1 class="h2 ${titleSize(it.name, 24, 50)}" data-split${mark(P, 'name')}>${split(it.name)}</h1>
+      <h1 class="h2 ${titleSize(it.name, 24, 50)}" data-split${fit(it.name)}${mark(P, 'name')}>${split(it.name)}</h1>
       ${it.role ? `<p class="lead" data-r style="--d:150ms;margin-top:22px"${mark(P, 'role')}>${esc(it.role)}</p>` : ''}
       ${it.author ? `<p class="byline"${mark(P, 'author')}>por ${esc(it.author)}</p>` : ''}
     </div>
