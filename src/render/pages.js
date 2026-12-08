@@ -10,7 +10,7 @@ import { layout } from './layout.js';
 import {
   split, fit, widest, ribbons, stage, pageHero, breadcrumbs, img, row, posterFollower, calendar, calendarList, eventUrl, eventWhere, eventLine, card, interviewUrl, interviewNo,
   quoteHtml, newsFeature, newsItem, chips, categoriesOf, shareBox, badge, rolêLink, contactLink, llama, llamaUse, llamaFallback, wordmark, hash,
-  albumUrl, albumCard, albumCover, photoCount, photoGrid, pile, tagMe, instagramOf, ICON_SAVE, ICON_SHARE, mark,
+  albumUrl, albumCard, albumCover, photoCount, photoId, photoGrid, pile, tagMe, instagramOf, ICON_SAVE, ICON_SHARE, mark,
 } from './parts.js';
 import { scene } from './scenes.js';
 
@@ -186,7 +186,7 @@ function photosPanel(P) {
   const p = parseDate(a.date);
   const photo = (x) => {
     const n = a.photos.indexOf(x) + 1;
-    return `<a href="${url}#foto-${n}" aria-label="Foto ${n} de ${a.photos.length}"><img src="${esc(P.src(x.thumb))}" alt="" width="${x.w}" height="${x.h}" loading="lazy" decoding="async"></a>`;
+    return `<a href="${url}#${esc(photoId(x))}" aria-label="Foto ${n} de ${a.photos.length}"><img src="${esc(P.src(x.thumb))}" alt="" width="${x.w}" height="${x.h}" loading="lazy" decoding="async"></a>`;
   };
   return `<section class="panel dark sec fo" id="fotos">
   <div class="sec-head">
@@ -423,7 +423,7 @@ export function eventPage(P, ev) {
 function eventPhotos(P, a) {
   const shown = a.photos.slice(0, 5);
   return `<div class="ev-photos" data-r><div class="more-head"><h2 class="h2 xs">Fotos do rolê</h2><a class="link" href="${albumUrl(P, a)}">Ver as ${esc(photoCount(a))} →</a></div>
-  <div class="strip" data-photos="${a.photos.length}">${shown.map((p, i) => `<a href="${albumUrl(P, a)}#foto-${i + 1}" aria-label="Foto ${i + 1} de ${a.photos.length}"><img src="${esc(P.src(p.thumb))}" alt="" width="${p.w}" height="${p.h}" loading="lazy" decoding="async"></a>`).join('')}${stripEnd(P, a, shown.length, 2)}</div></div>`;
+  <div class="strip" data-photos="${a.photos.length}">${shown.map((p, i) => `<a href="${albumUrl(P, a)}#${esc(photoId(p))}" aria-label="Foto ${i + 1} de ${a.photos.length}"><img src="${esc(P.src(p.thumb))}" alt="" width="${p.w}" height="${p.h}" loading="lazy" decoding="async"></a>`).join('')}${stripEnd(P, a, shown.length, 2)}</div></div>`;
 }
 
 /* ================= FOTOS (event coverage, at /fotos/) ================= */

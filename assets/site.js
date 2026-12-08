@@ -75,7 +75,7 @@
   /* toast */
   let toastEl;
   let toastTimer;
-  const toast = (text) => {
+  const toast = (text, time = 2400) => {
     if (!toastEl) {
       toastEl = d.createElement('div');
       toastEl.className = 'toast';
@@ -85,7 +85,7 @@
     toastEl.textContent = text;
     toastEl.classList.add('on');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toastEl.classList.remove('on'), 2400);
+    toastTimer = setTimeout(() => toastEl.classList.remove('on'), time);
   };
 
   /* Without internet, a note under the nav says the page is a saved copy, and from when
@@ -193,11 +193,11 @@
 
   /* The photo viewer, on an album's page (/fotos/<album>/): the photos large, on black. On
      phones a swipe goes to the next one (its neighbours peek at the edges); on computers the
-     arrows, the keyboard and a strip of small photos. The address follows it (#foto-12), so a
-     photo can be linked to, and the back button closes it. "Salvar foto" turns the photo into
-     a JPEG, what phones and Instagram handle best: on iPhone it goes to the share sheet ("Salvar
-     imagem", Instagram), the only way into Photos; elsewhere it downloads. Without JavaScript
-     each photo is a link to itself. */
+     arrows, the keyboard and a strip of small photos. The address follows it (#foto-un7ajd, the
+     photo's own: photoId() in parts.js), so a photo can be linked to, and the back button closes
+     it. "Salvar foto" turns the photo into a JPEG, what phones and Instagram handle best: on
+     iPhone it goes to the share sheet ("Salvar imagem", Instagram), the only way into Photos;
+     elsewhere it downloads. Without JavaScript each photo is a link to itself. */
   const ICON_SAVE = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>';
   const ICON_SEND = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7M16 7l-4-4-4 4M12 3v12"/></svg>';
   const vw = { el: null, album: null, items: [], i: 0, pushed: false, back: null, closing: false };
@@ -402,7 +402,7 @@
     big.src = item.full;
   }
 
-  function show(i, { first = false } = {}) {
+  function show(i) {
     const n = vw.items.length;
     if (!n) return;
     vw.i = Math.max(0, Math.min(n - 1, i));
@@ -418,7 +418,7 @@
     for (const k of [vw.i, vw.i + 1, vw.i - 1, vw.i + 2]) load(k);
     const from = Math.max(0, Math.min(vw.i - 5, n - 11));
     $('.vw-film', el).innerHTML = vw.items.slice(from, from + 11).map((it) => `<i data-n="${it.n}"${it === item ? ' class="on"' : ''} style="background-image:url('${it.thumb.replace(/'/g, '%27')}')"></i>`).join('');
-    if (!first) history.replaceState(history.state, '', `#foto-${item.n}`);
+    history.replaceState(history.state, '', `#${item.id}`);
   }
 
   function openViewer(album, items, i, from, { push = true } = {}) {
@@ -434,12 +434,12 @@
     el.hidden = false;
     html.classList.add('vw-open');
     if (push) {
-      history.pushState({ ...(history.state || {}), vw: true }, '', `#foto-${items[i].n}`);
+      history.pushState({ ...(history.state || {}), vw: true }, '', `#${items[i].id}`);
       vw.pushed = true;
     } else {
       vw.pushed = false;
     }
-    show(i, { first: true });
+    show(i);
     $('.vw-x', el).focus({ preventScroll: true });
   }
 
@@ -787,7 +787,8 @@
     offHash = null;
     const grid = $('.jg');
     if (!grid) return;
-    const items = $$('a[data-n]', grid).map((a) => ({ full: a.href, thumb: $('img', a).getAttribute('src'), w: +a.dataset.w || 3, h: +a.dataset.h || 2, n: +a.dataset.n }));
+    // (a copy of the page saved before 08/12/2026 has no ids: there they go by number)
+    const items = $$('a[data-n]', grid).map((a) => ({ id: a.id || `foto-${a.dataset.n}`, full: a.href, thumb: $('img', a).getAttribute('src'), w: +a.dataset.w || 3, h: +a.dataset.h || 2, n: +a.dataset.n }));
     const album = { ...grid.dataset, digits: Math.max(2, String(items.length).length) };
     grid.addEventListener('click', (e) => {
       const a = e.target.closest('a[data-n]');
@@ -795,12 +796,17 @@
       e.preventDefault();
       openViewer(album, items, +a.dataset.n - 1, a);
     });
+    // a link to one of the photos: by its own address or, in links made until 08/12/2026, by its
+    // number (#foto-12). One to a photo the team took out says so, instead of just opening the album.
     const fromHash = () => {
-      const m = /^#foto-(\d+)$/.exec(location.hash);
-      if (m && items[+m[1] - 1] && !viewerOpen()) openViewer(album, items, +m[1] - 1, null, { push: false });
+      const { hash } = location;
+      if (!hash.startsWith('#foto-') || viewerOpen()) return;
+      const i = items.findIndex((it) => hash === `#${it.id}` || hash === `#foto-${it.n}`);
+      if (i >= 0) openViewer(album, items, i, null, { push: false });
+      else toast('Essa foto não está mais no álbum.', 6000);
     };
     fromHash();
-    // a link to one of the photos from the same page
+    // and one from the same page
     offHash = fromHash;
     addEventListener('hashchange', fromHash);
     const zipBtn = $('[data-zip]');

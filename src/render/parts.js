@@ -407,6 +407,13 @@ export function photoCount(a) {
   return `${n} ${n === 1 ? 'foto' : 'fotos'}`;
 }
 
+// A photo's own address in its album, "foto-un7ajd" (/fotos/<album>/#foto-un7ajd): the code the
+// admin put in its file's name, which is the photo's for good. Its number isn't: it changes when
+// the team takes out or moves other photos, and a link with it would open another one, or none.
+export function photoId(ph) {
+  return `foto-${ph.src.replace(/^.*[/-]|\.\w+$/g, '')}`;
+}
+
 // The album's cover: the photo the editor picked, or the first.
 export function albumCover(a) {
   const photos = a.photos || [];
@@ -443,7 +450,8 @@ export function albumCard(P, a) {
 
 // The album's photos, whole, in rows of one height (site.css .jg); each opens the viewer
 // (site.js) and, without JavaScript, the photo itself. The viewer reads the album from the
-// data attributes.
+// data attributes. A link to one of them opens the viewer on it and, without JavaScript, the
+// album where it is.
 export function photoGrid(P, a) {
   const ig = instagramOf(a.instagram);
   const p = parseDate(a.date);
@@ -452,7 +460,7 @@ export function photoGrid(P, a) {
     ['album', a.id], ['title', a.title], ['when', `${String(p.d).padStart(2, '0')}/${String(p.m).padStart(2, '0')}`], ['venue', a.venue],
     ['credit', a.photographer], ['handle', ig && ig.handle], ['mark', PHOTOS.mark ? '1' : ''],
   ].filter(([, v]) => v).map(([k, v]) => ` data-${k}="${esc(v)}"`).join('');
-  return `<div class="jg"${attrs}${mark(P, 'photos')}>${(a.photos || []).map((ph, i) => `<a href="${esc(P.src(ph.src))}" data-n="${i + 1}" data-w="${ph.w}" data-h="${ph.h}" style="--w:${ph.w || 3};--h:${ph.h || 2}" aria-label="Foto ${i + 1} de ${n}"><img src="${esc(P.src(ph.thumb))}" alt="" width="${ph.w}" height="${ph.h}" loading="lazy" decoding="async"><span class="no">${String(i + 1).padStart(2, '0')}</span><span class="go" aria-hidden="true">↗</span></a>`).join('')}</div>`;
+  return `<div class="jg"${attrs}${mark(P, 'photos')}>${(a.photos || []).map((ph, i) => `<a id="${esc(photoId(ph))}" href="${esc(P.src(ph.src))}" data-n="${i + 1}" data-w="${ph.w}" data-h="${ph.h}" style="--w:${ph.w || 3};--h:${ph.h || 2}" aria-label="Foto ${i + 1} de ${n}"><img src="${esc(P.src(ph.thumb))}" alt="" width="${ph.w}" height="${ph.h}" loading="lazy" decoding="async"><span class="no">${String(i + 1).padStart(2, '0')}</span><span class="go" aria-hidden="true">↗</span></a>`).join('')}</div>`;
 }
 
 // The end of an album: post and tag the team, and whoever took the photos.

@@ -215,7 +215,11 @@ save the photos and post them on Instagram. Albums stay on the site for good, li
   an invitation to post and tag @llama.etc and the photographer, and more albums.
 - **The viewer** ([`assets/site.js`](assets/site.js)): the photo large, on black. On phones a swipe goes to the
   next one, and the neighbours peek at the edges; on computers the arrows, the keyboard and a strip of small photos.
-  The address follows it (`#foto-12`), so a photo can be linked to, and the back button closes it.
+  The address follows it, so a photo can be linked to, and the back button closes it.
+  - **A photo's link** (`/fotos/<album>/#foto-un7ajd`) has the code the admin put in its file's name (`photoId()` in
+    [`src/render/parts.js`](src/render/parts.js)), so it opens that photo whatever the team takes out, adds or moves
+    in the album. Until 2026-12-08 it had the photo's number (`#foto-12`), which changes with the album; those links
+    open the photo that has the number now. A link to a photo that left the album opens the album and says so.
   - **Salvar foto** makes a JPEG of the photo in the browser (phones and Instagram handle it best): on iPhone it goes
     to the share sheet, the only way into Photos ("Salvar imagem"); on Android and computers it downloads.
   - **Compartilhar** sends the file to Instagram or WhatsApp, where the browser can share files, or the photo's link.

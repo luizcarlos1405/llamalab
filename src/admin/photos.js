@@ -165,6 +165,7 @@ export function photosField(field, get, set, ctx) {
       try {
         const { full, mini } = await processPhoto(file);
         const taken = new Set([...store.state.staged.keys(), ...photos().flatMap((p) => [p.src, p.thumb])]);
+        // the code at the end is also the photo's link on the site, for good (photoId() in parts.js)
         let base;
         do base = `${ctx.imageDir}/${slugify(ctx.titleHint() || 'foto', 40) || 'foto'}-${rand()}`; while (taken.has(`${base}.${extFor(full.type)}`));
         const src = `${base}.${extFor(full.type)}`;
