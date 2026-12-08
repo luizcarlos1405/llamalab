@@ -366,7 +366,7 @@ async function writeWorker(assets, media = [], redirects = []) {
     else if (file === 'agenda/index.html') await add('agenda/', file, 'base');
     else if (file === 'offline.html' || BASE.includes(file)) await add(file, file, 'base');
     else if (file.endsWith('/index.html')) await add(file.slice(0, -'index.html'.length), file, 'site');
-    else if (/^agenda\/[^/]+\/evento\.ics$/.test(file) || /^images\/.+\.(webp|png|jpe?g|gif)$/i.test(file)) await add(file, file, 'site');
+    else if (/^agenda\/[^/]+\/evento\.ics$/.test(file) || /^(images|assets)\/.+\.webp$|^images\/.+\.(png|jpe?g|gif)$/i.test(file)) await add(file, file, 'site');
     else if (file === 'admin.html') await add('admin', file, 'admin');
     else if ((file.startsWith('src/') && file.endsWith('.js')) || ADMIN.includes(file)) await add(file, file, 'admin');
   }

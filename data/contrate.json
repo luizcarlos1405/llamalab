@@ -4,21 +4,26 @@
   "services": [
     {
       "title": "redes sociais",
-      "text": "Identidade visual, planejamento de conteúdos estratégicos, vídeos, artes publicitárias e calendário de publicações para marcas, empresas, artistas, coletivos e espaços culturais. \n"
+      "text": "Identidade visual, planejamento de conteúdos estratégicos, vídeos, artes publicitárias e calendário de publicações para marcas, empresas, artistas, coletivos e espaços culturais. \n",
+      "scene": "redes"
     },
     {
       "title": "divulgação de eventos",
-      "text": "Planejamento e execução da divulgação de shows, festas, peças teatrais, festivais ou feiras: Identidade visual, redes sociais, tráfego pago, registro fotográfico e imprensa.\n"
+      "text": "Planejamento e execução da divulgação de shows, festas, peças teatrais, festivais ou feiras: Identidade visual, redes sociais, tráfego pago, registro fotográfico e imprensa.\n",
+      "scene": "evento"
     },
     {
       "title": "posicionamento de marca",
-      "text": "Identidade visual, posicionamento estratégico, comunicação visual (adesivos de parede ou vitrine, banners, cartazes, fachadas, totens, plotagem de veículos e displays de balcão, entre outros) para marcas, empresas, coletivos e espaços culturais."
+      "text": "Identidade visual, posicionamento estratégico, comunicação visual (adesivos de parede ou vitrine, banners, cartazes, fachadas, totens, plotagem de veículos e displays de balcão, entre outros) para marcas, empresas, coletivos e espaços culturais.",
+      "scene": "marca"
     },
     {
       "title": "assessoria de imprensa",
-      "text": "Perfis, entrevistas e textos sobre artistas, shows, feiras, peças teatrais e demais projetos para o site, as redes sociais e materiais de imprensa."
+      "text": "Perfis, entrevistas e textos sobre artistas, shows, feiras, peças teatrais e demais projetos para o site, as redes sociais e materiais de imprensa.",
+      "scene": "imprensa"
     }
   ],
+  "serviceLabel": "Quero esse",
   "body": "",
   "ctaText": "Conta pra gente o que você precisa e a gente monta uma proposta.",
   "ctaLabel": "Chamar no WhatsApp",

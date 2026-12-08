@@ -240,7 +240,7 @@ main{position:relative;z-index:2}
 /* a big title's longest word is whole on any screen: --word is its width in em (fit() in parts.js). If
    it's too wide for the title's column, the container, at the title's own size (--fs), the letters get
    smaller until it fits, with 1% to spare for the browser's rounding */
-.phero-in,.phero-grid>:first-child,.cta{container-type:inline-size}
+.phero-in,.phero-grid>:first-child,.np-heroin>:first-child,.cta{container-type:inline-size}
 @supports (width:1cqi){:is(.h1,.h2,.h-cta)[style*="--word"]{font-size:min(var(--fs),99cqi/var(--word))}}
 /* on the home page, the text beside a title gives way before the title's word breaks */
 .sec-head .h2,.bs-head .h2{overflow-wrap:break-word}
@@ -653,7 +653,7 @@ a:hover .uw,a:focus-visible .uw{background-size:100% .4em}
 @supports (width:1cqi){.lu-hire h2{font-size:min(var(--fs),99cqi/var(--word,1))}}
 .lu-hire .btn:hover{background:var(--k)}
 /* the focus ring, red elsewhere */
-.lu-hire :focus-visible{outline-color:var(--w)}
+.lu-hire :focus-visible,.np-redes :focus-visible{outline-color:var(--w)}
 .lu-hire ul{list-style:none;border-bottom:2px solid var(--w)}
 .lu-hire li a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 4px;border-top:2px solid var(--w);font:400 clamp(25px,2.3vw,36px)/1.2 var(--disp);text-transform:uppercase;transition:padding .45s var(--ease),background .3s,color .3s}
 .lu-hire li a:hover,.lu-hire li a:focus-visible{padding-inline:16px;background:var(--w);color:var(--r2)}
@@ -689,15 +689,161 @@ a:hover .uw,a:focus-visible .uw{background-size:100% .4em}
 }
 @supports (width:1cqi){@media (max-width:900px){.lu-names{--fs:min(98cqi/var(--wide),150px)}}}
 
-/* contrate */
-.services{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:24px;counter-reset:sv}
-.services li{position:relative;padding:30px 30px 34px;border-radius:30px;background:#f2f2f0;counter-increment:sv;transition:transform .6s var(--spring),background .3s,color .3s}
-.services li:hover{transform:translateY(-8px) rotate(-.6deg);background:var(--k);color:var(--w)}
-.services li::before{content:counter(sv,decimal-leading-zero);display:block;font:400 72px/.8 var(--disp);color:var(--r);margin-bottom:18px}
-.services h2{font:400 clamp(30px,2.8vw,44px)/.95 var(--disp);text-transform:uppercase;margin-bottom:12px}
-.services p{font-size:17px;line-height:1.6;color:inherit;opacity:.8}
-/* the service a card on the home page went to (.hit when the page was swapped in, see site.js) */
-.services li:target,.services li.hit{background:var(--k);color:var(--w)}
+/* CONTRATE: a band per service, each in its color, with a scene of what it delivers beside the text
+   (scenes.js). In a scene everything is sized from its width (cqw), so it's the same drawing on any screen */
+.np-hero{padding-bottom:calc(var(--rad) + 56px)}
+.np-heroin{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(30px,5vw,80px);align-items:end}
+.np-heroin>:only-child{grid-column:1/-1}
+.np-index{list-style:none;border-bottom:1px solid var(--line)}
+.np-index a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:15px 4px;border-top:1px solid var(--line);font:400 clamp(24px,2.1vw,32px)/1.2 var(--disp);text-transform:uppercase;transition:color .3s,padding .45s var(--ease)}
+.np-index a:hover,.np-index a:focus-visible{color:#ff5a41;padding-left:16px}
+.np-index span{font:400 20px/1 var(--sans)}
+
+/* a link to a service lands with its band filling the window (under the nav: html's scroll-padding) */
+.np{position:relative;isolation:isolate;margin-top:calc(var(--rad)*-1);padding:0 var(--pad) var(--rad);border-radius:var(--rad) var(--rad) 0 0;background:var(--bg,var(--w));color:var(--k);overflow:hidden;scroll-margin-top:-100px}
+.np-redes{--bg:var(--r2);color:var(--w)}.np-evento{--bg:#fba21c}.np-marca{--bg:#aacf5b}.np-imprensa{--bg:#efeee9}
+.np-in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(30px,4vw,64px);align-items:center;max-width:var(--maxw);min-height:clamp(560px,46vw,720px);margin:0 auto}
+.np.flip .np-in{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.np.flip .np-txt{order:2}
+.np-txt{container-type:inline-size}
+.np-txt h2{--fs:clamp(48px,5.5vw,84px);font:400 var(--fs)/1.19 var(--disp);text-transform:uppercase;letter-spacing:-.005em}
+@supports (width:1cqi){.np-txt h2{font-size:min(var(--fs),99cqi/var(--word,1))}}
+.np-txt p{margin-top:18px;max-width:480px;font:500 18px/1.55 var(--sans)}
+.np-txt .btn{margin-top:28px}
+.np .btn-k:hover{background:var(--w);color:var(--k)}
+/* a service without a scene: its name at the left, the text beside it. Two in a row differ in color */
+.np-texto{--bg:var(--w)}.np-texto:nth-of-type(odd){--bg:#dfdfd9}
+.np-texto .np-in{display:block;min-height:0;padding:clamp(60px,7vw,110px) 0 clamp(30px,4vw,60px)}
+.np-texto .np-txt{display:grid;grid-template:auto 1fr/minmax(0,5fr) minmax(0,7fr);column-gap:clamp(30px,4vw,64px);align-items:start;justify-items:start}
+.np-texto h2{grid-row:1/3}
+.np-texto p{max-width:640px;font-size:20px}
+
+.np-scene{align-self:stretch;display:grid;align-items:center}
+.np-box{position:relative;container-type:inline-size;aspect-ratio:10/8.2}
+.np-box>*{position:absolute}
+.np-box svg{display:block}
+@supports not (width:1cqw){.np-scene{display:none}}
+
+/* redes: the profile, over the calendar of posts */
+.np-phone{left:3cqw;top:2cqw;width:49cqw;padding:1.5cqw;border-radius:6cqw;background:#0a0a0a;box-shadow:0 4cqw 6cqw -2cqw rgba(60,5,0,.6),inset 0 0 0 .25cqw #444;transform:rotate(-5deg);transition:transform .8s var(--spring)}
+.np-redes:hover .np-phone{transform:rotate(-2deg) translateY(-1cqw)}
+.np-screen{border-radius:4.6cqw;overflow:hidden;background:var(--w);color:var(--k)}
+.np-prof{display:flex;align-items:center;gap:2cqw;padding:3.4cqw 3cqw 2.6cqw;font:600 2.7cqw/1 var(--sans)}
+.np-prof span{flex:0 0 auto;width:7.4cqw;height:7.4cqw;border-radius:50%;background:var(--k);overflow:hidden;display:grid;place-items:center}
+.np-prof svg{height:5.6cqw;width:auto}
+.np-prof b{min-width:0;overflow:hidden;text-overflow:ellipsis;line-height:1.3}
+.np-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35cqw}
+.np-grid>*{display:block;width:100%;min-width:0;height:auto;aspect-ratio:4/5;object-fit:cover}
+.np-grid span{overflow:hidden;background:var(--r2)}
+.np-grid span svg{width:56%;height:auto;margin:16% auto 0}
+.np-cal{right:0;top:18cqw;width:52cqw;padding:3.4cqw 3.4cqw 4cqw 8cqw;border-radius:2.4cqw;background:var(--w);color:var(--k);box-shadow:0 3cqw 5cqw -2cqw rgba(60,5,0,.5);transform:rotate(4deg)}
+.np-cal b{font:400 6.4cqw/1.1 var(--disp);text-transform:uppercase}
+.np-cal div{display:grid;grid-template-columns:repeat(7,1fr);gap:.8cqw;margin-top:2cqw}
+.np-cal u,.np-cal i{display:grid;place-items:center;aspect-ratio:1;font:500 1.9cqw/1 var(--sans);text-decoration:none;color:#555}
+.np-cal i.on{border-radius:50%;background:var(--r2);color:var(--w);font-weight:600}
+
+/* evento: the poster all over a wall, and the ticket. The headline's lines are as large as the longest
+   (--wide, its width in em) lets them be */
+.np-wall{left:-3cqw;top:-7cqw;width:97cqw;display:grid;grid-template-columns:repeat(3,1fr);gap:.8cqw;transform:rotate(-3deg)}
+.np-bill{position:relative;aspect-ratio:4/5.5;overflow:hidden;padding:2.6cqw;background:var(--b);color:var(--f);box-shadow:0 .4cqw 1cqw rgba(0,0,0,.35)}
+.np-bill.k{--b:#0f0f0f;--f:#fff}.np-bill.r{--b:var(--r2);--f:#fff}.np-bill.w{--b:#f6f4ee;--f:var(--r2)}
+.np-bill b span,.np-ticket b span{display:block;white-space:nowrap}
+.np-bill b{font:400 min(5.9cqw,26.6cqw/var(--wide))/1.08 var(--disp);text-transform:uppercase}
+.np-bill svg{position:absolute;left:50%;bottom:-13cqw;width:25cqw;margin-left:-10.5cqw}
+.np-bill.w svg{--llw:#0f0f0f;--llk:#f6f4ee}
+.np-bill small{position:absolute;left:2.6cqw;bottom:2.6cqw;font:600 1.8cqw/1 var(--sans);writing-mode:vertical-rl;transform:rotate(180deg)}
+/* the creases of paper pasted on a wall (and of the brand's sheets) */
+.np-bill::after,.np-guide::after,.np-biz::after{content:"";position:absolute;inset:0;background:url(papel.webp) 30% 40%/auto 130%;mix-blend-mode:multiply;opacity:.6;pointer-events:none}
+.np-ticket{left:-6cqw;bottom:7cqw;width:46cqw;padding:3cqw 13cqw 3cqw 3.4cqw;background:var(--w);color:var(--k);transform:rotate(7deg);filter:drop-shadow(0 2cqw 2cqw rgba(0,0,0,.4));--cut:radial-gradient(circle 1.8cqw at calc(100% - 10cqw) 0,#0000 98%,#000) 0 0/100% 51% no-repeat,radial-gradient(circle 1.8cqw at calc(100% - 10cqw) 100%,#0000 98%,#000) 0 100%/100% 51% no-repeat;-webkit-mask:var(--cut);mask:var(--cut);transition:transform .8s var(--spring)}
+.np-evento:hover .np-ticket{transform:rotate(3deg) translateY(-1cqw)}
+.np-ticket b{display:block;font:400 min(5cqw,29.4cqw/var(--wide))/1.1 var(--disp);text-transform:uppercase}
+.np-ticket small{display:block;margin-top:1.2cqw;font:600 2cqw/1 var(--sans)}
+.np-ticket em{position:absolute;right:0;top:0;bottom:0;width:10cqw;display:grid;place-items:center;border-left:.3cqw dashed var(--k);font:400 3.2cqw/1 var(--disp);text-transform:uppercase;writing-mode:vertical-rl}
+
+/* marca: the identity laid out on a table */
+.np-marca .np-box>*{transition:transform .8s var(--spring)}
+.np-guide{left:-2cqw;top:5cqw;width:67cqw;height:46cqw;display:grid;grid-template-columns:29cqw 1fr;background:#faf9f5;color:var(--k);transform:rotate(-4deg);box-shadow:0 .3cqw .6cqw rgba(30,45,0,.35),0 3cqw 5cqw -2cqw rgba(30,45,0,.55)}
+.np-guide::after,.np-biz::after{background-position:20% 30%;background-size:auto 150%;opacity:.4}
+.np-mark{position:relative;display:grid;place-items:center;overflow:hidden;background:var(--r2)}
+.np-mark>svg{grid-area:1/1;width:17.5cqw;height:auto}
+.np-mark .np-lines{z-index:1;overflow:visible;color:rgba(255,255,255,.75);mix-blend-mode:difference}
+.np-sys{display:flex;flex-direction:column;justify-content:space-between;padding:4cqw}
+.np-sys>svg{width:100%;height:auto}
+.np-sys b{font:400 13cqw/1.1 var(--disp)}
+.np-sys ul{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:1cqw}
+.np-sys li{font:600 1.45cqw/1 var(--sans)}
+.np-sys li::before{content:"";display:block;height:6.4cqw;margin-bottom:1cqw;background:var(--s);box-shadow:inset 0 0 0 .15cqw rgba(0,0,0,.18)}
+.np-banner{right:-1cqw;top:-2cqw;width:29cqw;height:80cqw;overflow:hidden;background:#0f0f0f;color:var(--w);transform:rotate(3deg);box-shadow:0 .3cqw .6cqw rgba(30,45,0,.4),0 4cqw 6cqw -2cqw rgba(30,45,0,.6)}
+.np-banner>svg{position:absolute;left:-6.5cqw;top:7cqw;width:42cqw;height:auto}
+.np-banner>span{position:absolute;left:0;right:0;bottom:0;padding:2.6cqw 3cqw;background:var(--r2)}
+.np-banner>span svg{width:100%;height:auto}
+/* the cloth's eyelets */
+.np-banner::after{content:"";position:absolute;inset:1.4cqw;height:3cqw;background:radial-gradient(circle at .8cqw .8cqw,#94ae53 .35cqw,#d5d5d5 .42cqw .75cqw,transparent .8cqw),radial-gradient(circle at calc(100% - .8cqw) .8cqw,#94ae53 .35cqw,#d5d5d5 .42cqw .75cqw,transparent .8cqw);background-repeat:no-repeat}
+.np-biz{width:29cqw;height:17.4cqw;box-shadow:0 .3cqw .5cqw rgba(30,45,0,.4),0 2cqw 3cqw -1cqw rgba(30,45,0,.55)}
+.np-biz.w{z-index:1;left:22cqw;top:56cqw;padding:3cqw;display:flex;flex-direction:column;justify-content:space-between;background:var(--w);color:var(--k);transform:rotate(7deg)}
+.np-biz.w svg{width:16cqw;height:auto}
+.np-biz small{font:500 1.6cqw/1.4 var(--sans)}
+.np-biz.k{left:-1cqw;top:57cqw;overflow:hidden;background:#0f0f0f;transform:rotate(-9deg)}
+.np-biz.k svg{position:absolute;left:6.5cqw;top:3cqw;width:12cqw;height:auto}
+/* the stickers, cut around the drawing with a white margin */
+.np-stk{z-index:2;filter:drop-shadow(0 .25cqw .3cqw rgba(0,0,0,.45)) drop-shadow(0 1cqw 1cqw rgba(0,0,0,.22))}
+.np-stk.ll{left:53.5cqw;top:49cqw;width:17cqw;aspect-ratio:120/193;--llh:#fff;--llw:#0f0f0f;--llk:#fff;transform:rotate(11deg)}
+.np-stk.seal{left:48cqw;top:15.5cqw;width:15cqw;aspect-ratio:1;border-radius:50%;background:#fba21c;color:var(--k);border:.8cqw solid var(--w);transform:rotate(-12deg)}
+.np-stk.seal svg{position:absolute;left:50%;top:50%;translate:-50% -50%}
+.np-stk.seal .ring{width:88%;height:88%}
+.np-stk.seal svg:last-child{height:47%;width:auto}
+.np-stk.bora{left:38cqw;top:73.5cqw;padding:1.3cqw 2.4cqw 1.5cqw;border:.8cqw solid var(--w);border-radius:3cqw 3cqw .8cqw 3cqw;background:var(--r2);color:var(--w);font:400 5cqw/1.1 var(--disp);text-transform:uppercase;transform:rotate(-6deg)}
+.np-marca:hover .np-guide{transform:rotate(-2.5deg) translateY(-.8cqw)}
+.np-marca:hover .np-stk.ll{transform:rotate(4deg) scale(1.05)}
+.np-marca:hover .np-biz.w{transform:rotate(4deg) translate(1cqw,-.6cqw)}
+
+/* imprensa: the newest interviews as printed pages */
+.np-paper{display:flex;flex-direction:column;width:60cqw;height:74cqw;padding:3cqw 3.4cqw;overflow:hidden;background:var(--w);color:var(--k);box-shadow:0 3cqw 6cqw -2cqw rgba(0,0,0,.4)}
+.np-paper.back{left:38cqw;top:1cqw;transform:rotate(6deg)}
+.np-paper.front{left:6cqw;top:5cqw;transform:rotate(-3deg);transition:transform .8s var(--spring)}
+.np-paper.front:hover,.np-paper.front:focus-visible{transform:rotate(-1deg) translateY(-1cqw)}
+.np-mast{padding-bottom:1.6cqw;border-bottom:.5cqw solid var(--k);font:400 8.6cqw/1 var(--disp);text-transform:uppercase;color:var(--r2)}
+.np-paper b{margin:2.2cqw 0;font:400 4.7cqw/1.16 var(--disp);text-transform:uppercase}
+.np-paper b.long{font-size:3.8cqw}
+/* the photo and the text take what the title leaves. The text is a column as tall as that: what doesn't fit
+   goes to the next column, out of sight, so the last line is whole */
+.np-cols{flex:1;min-height:0;display:grid;grid-template:minmax(0,1fr)/3fr 2fr;gap:2cqw;font:400 1.5cqw/1.5 var(--sans);color:#333;text-align:justify;hyphens:auto}
+.np-cols img{display:block;width:100%;height:auto;max-height:100%;aspect-ratio:4/5;object-fit:cover}
+.np-cols span{columns:1;column-fill:auto;min-width:0;overflow:hidden}
+
+/* the call, and the way to Sobre */
+.np-end{--bg:var(--k);color:var(--w)}
+.np-endin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,90px);align-items:center;max-width:var(--maxw);margin:0 auto;padding:clamp(60px,7vw,110px) 0 clamp(20px,3vw,40px)}
+.np-endin>:only-child{grid-column:1/-1}
+.np-endin>div{container-type:inline-size}
+.np-endin h2{--fs:clamp(40px,4.4vw,72px);margin-bottom:30px;font:400 var(--fs)/1.19 var(--disp);text-transform:uppercase;text-wrap:balance}
+@supports (width:1cqi){.np-endin h2{font-size:min(var(--fs),99cqi/var(--word,1))}}
+/* the footer goes on in the same black */
+.np-end~.foot{margin-top:0;border-radius:0}
+/* the posters side by side, so nobody's name is covered */
+.np-team{display:grid;justify-items:center;gap:30px}
+.np-team>b{padding-bottom:7px;border-bottom:2px solid var(--r);font:600 17px/1 var(--sans)}
+.np-team>b span{display:inline-block;transition:transform .45s var(--spring)}
+.np-team:hover>b span{transform:translateX(5px)}
+.np-fan{--lift:12px;--tilt:3deg;--open:0px;display:grid;grid-template-columns:repeat(var(--n),minmax(0,200px));justify-content:center;gap:14px;width:100%}
+.np-fan>span{border-radius:12px;transform:translate(calc(var(--t)*var(--open)),calc((max(var(--t),0 - var(--t)) - 1)*var(--lift))) rotate(calc(var(--t)*var(--tilt) + 1deg));transition:transform .7s var(--spring)}
+.np-fan img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:inherit}
+.np-team:hover .np-fan{--lift:20px;--tilt:5deg;--open:6px}
+
+@media (max-width:900px){
+  .np{scroll-margin-top:-60px}
+  .np-heroin,.np .np-in,.np.flip .np-in,.np-endin{grid-template-columns:minmax(0,1fr)}
+  .np .np-in{gap:36px;min-height:0;padding:54px 0 30px}
+  .np.flip .np-txt{order:0}
+  .np-txt h2{--fs:min(14.2vw,84px)}
+  .np-txt p{margin-top:10px;font-size:17px}
+  .np-txt .btn{margin-top:22px}
+  .np-texto .np-txt{display:block}
+  .np-evento .np-box{aspect-ratio:10/10.6}
+  .np-wall{left:-8cqw;top:0;width:116cqw}
+  .np-ticket{left:0}
+}
+
 /* the Contrate section on the home page: the services' names as white cards on paper gray
    (the Radar above is white), each going to its description on the Contrate page, then the
    call in a black box */
@@ -1177,7 +1323,6 @@ a:hover .pile .p3,a:focus-visible .pile .p3{transform:rotate(10deg) translate(11
   .bs-feat.flip{grid-template-columns:1fr}
   .bs-feat.flip>:first-child{order:0}
   .ficha>div{grid-template-columns:1fr;gap:4px}
-  .services{grid-template-columns:1fr}
   /* the Contrate cards on the home page: a row to swipe, like the Backstage */
   .ct-cards{display:flex;gap:12px;margin:0 calc(-1*var(--pad));padding:10px var(--pad) 14px;scroll-padding:0 var(--pad);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
   .ct-cards::-webkit-scrollbar{display:none}

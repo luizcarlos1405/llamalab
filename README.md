@@ -21,8 +21,8 @@ data/*.json  ──>  scripts/build.mjs  ──>  _site/  ──>  GitHub Pages
 
 - **Content** is one JSON file per type in `data/`: `agenda.json`, `noticias.json` (the Radar Cultural),
   `entrevistas.json`, `artistas.json` and `fotos.json` (the albums; arrays of items), plus `site.json` (the top button, home page, ribbons, the lines under the agenda and beside the Backstage and the Fotos strip, the footer's call to action and text, contacts, the radio's stations), `sobre.json` (the team, with their posters, and the page's texts),
-  `contrate.json` (the services; their names are also cards at the end of the home page and a list at the end of Sobre,
-  each going to its description on the Contrate page)
+  `contrate.json` (the services, each with its scene; their names are also cards at the end of the home page and a list
+  at the end of Sobre, each going to its description on the Contrate page)
   and one file per section page, `pagina-agenda.json`, `pagina-radar-cultural.json`, `pagina-backstage.json`,
   `pagina-artistas.json` and `pagina-fotos.json` (the text under the page's title; left empty, the page has none).
   Fields are defined once in [`src/schema.js`](src/schema.js), which drives the admin forms, the
@@ -88,6 +88,16 @@ Equipe**); one without a poster gets a card in their color, with the llama.
   longest one allows on one line (`widest()` in [`src/render/parts.js`](src/render/parts.js)).
 - **The lights** are painted once, one layer per person. The ones that are off stay at an opacity of .001: at 0 the browser
   drops their paint and does it again as each comes on, which took 30 to 60 ms in the middle of the movement.
+
+## The Contrate page's scenes
+
+Each service is a band in its own color, with a scene of what it delivers beside the text
+([`src/render/scenes.js`](src/render/scenes.js)). The form picks each one's: **Celular e calendário**, **Cartazes e
+ingresso**, **Mesa da marca** or **Jornais**; without one, the band has only the text. They show the site's own content,
+so they change with it: the home page's headline on the posters and the ticket, the team's posters and the interviews'
+photos on the phone, the two newest interviews on the newspapers, the month on the calendar. Everything in a scene is
+sized from its width (`cqw`), so it's the same drawing on any screen. A service's button opens WhatsApp with the page's
+ready message and the service's name.
 
 ## The round button
 
@@ -426,7 +436,7 @@ Páginas) and **Admin**.
 - **Páginas** has one card per page, in the order of the site's menu: Capa e contatos (the home page settings, the
   radio's stations, contacts), Agenda, Radar Cultural, Backstage, Catálogo cultural and Fotos (the text under each
   page's title, one form per page; left empty, the page has none; the Agenda's also has the texts of its highlights strip),
-  Sobre (the team and the page's texts) and Contrate. In the preview of Sobre, the person
+  Sobre (the team and the page's texts) and Contrate (the services and their scenes). In the preview of Sobre, the person
   being edited comes to the front of the pile.
 - **Post da agenda** (Agenda → Post para o Instagram) turns the events of a date range into the "Agenda
   cultural" carousel the team posts on Instagram (see below).
@@ -580,7 +590,8 @@ Content-Security-Policy, in place of the `r2.dev` address. Nothing in the data c
 ```
 admin.html            the CMS, served at /admin (loads src/admin/main.js)
 assets/               CSS, the public pages' JS (site.js; radio.js for the radio), fonts (Anton, Outfit; Bagel Fat One
-                      for the Instagram post), logos, icons (icons/: the app's, drawn by scripts/icons.mjs)
+                      for the Instagram post), logos, icons (icons/: the app's, drawn by scripts/icons.mjs), and the
+                      Contrate scenes' paper and the post on their phone (papel.webp, post.webp)
 data/                 the content, as JSON (its images are in Cloudflare R2)
 scripts/build.mjs     static build; scripts/dev.mjs is the local server; scripts/icons.mjs draws the app icons;
                       scripts/r2.mjs looks after the bucket; scripts/check.mjs checks the admin's preview marks and

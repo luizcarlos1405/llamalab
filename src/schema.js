@@ -469,7 +469,7 @@ export const SINGLETONS = {
       { key: 'title', label: 'Título', type: 'text', required: true, maxLength: 40, hint: 'Pequeno, em cima dos nomes. É também o nome da página na aba do navegador, na busca e nas prévias de link.' },
       {
         key: 'team', label: 'Equipe', type: 'repeater', itemLabel: 'Pessoa', max: 6,
-        hint: 'No palco, na ordem daqui: quem está na frente tem o nome aceso, o cartaz em cima da pilha e a luz na sua cor.',
+        hint: 'No palco, na ordem daqui: quem está na frente tem o nome aceso, o cartaz em cima da pilha e a luz na sua cor. Os cartazes também fecham a página Contrate.',
         fields: [
           { key: 'name', label: 'Nome', type: 'text', required: true, maxLength: 28, placeholder: 'Nome e sobrenome' },
           { key: 'roles', label: 'O que faz', type: 'text', maxLength: 90, placeholder: 'Designer, Fotógrafa', hint: 'Separe com vírgulas.' },
@@ -505,6 +505,8 @@ export const SINGLETONS = {
     ],
   },
 
+  // Each service with a scene of what it delivers (08/12/2026), then the call and the way to Sobre,
+  // with the team's posters from that page's form.
   contrate: {
     name: 'contrate',
     file: 'data/contrate.json',
@@ -520,11 +522,16 @@ export const SINGLETONS = {
         fields: [
           { key: 'title', label: 'Nome', type: 'text', required: true, maxLength: 50 },
           { key: 'text', label: 'Descrição', type: 'textarea', maxLength: 400 },
+          {
+            key: 'scene', label: 'Cena', type: 'choice', options: [['redes', 'Celular e calendário'], ['evento', 'Cartazes e ingresso'], ['marca', 'Mesa da marca'], ['imprensa', 'Jornais']],
+            hint: 'O desenho ao lado do texto, que também dá a cor do fundo. Sem cena, o serviço fica só com o texto.',
+          },
         ],
       },
+      { key: 'serviceLabel', label: 'Botão de cada serviço', type: 'text', maxLength: 24, placeholder: 'Quero esse', hint: 'Abre o WhatsApp com a mensagem pronta daqui de baixo e o nome do serviço no fim.' },
       { key: 'body', label: 'Texto extra', type: 'markdown' },
       { key: 'ctaText', label: 'Chamada final', type: 'textarea', maxLength: 200 },
-      { key: 'ctaLabel', label: 'Botão', type: 'text', maxLength: 30 },
+      { key: 'ctaLabel', label: 'Botão da chamada final', type: 'text', maxLength: 30 },
       { key: 'ctaMessage', label: 'Mensagem pronta do WhatsApp', type: 'textarea', maxLength: 200 },
     ],
   },

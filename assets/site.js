@@ -928,6 +928,14 @@
     rest = new IntersectionObserver((entries) => entries.forEach((e) => e.target.classList.toggle('rest', !e.isIntersecting)), { rootMargin: '120px 0px' });
     $$('.hero,.phero,.lu,.nf404,.llama,.magnet').forEach((el) => rest.observe(el));
 
+    /* the Contrate page's index glides down to each service (only these links: coming from
+       another page, the page opens there at once) */
+    $$('.np-index a').forEach((a) => a.addEventListener('click', () => {
+      if (RM) return;
+      html.style.scrollBehavior = 'smooth';
+      setTimeout(() => { html.style.scrollBehavior = ''; }, 1000);
+    }));
+
     /* videos are their thumbnail until someone presses play: YouTube's player loads then */
     $$('.video .yt[data-yt]').forEach((link) => link.addEventListener('click', (e) => {
       const id = link.dataset.yt;
@@ -1524,8 +1532,8 @@
 
     const target = url.hash && d.getElementById(decodeURIComponent(url.hash.slice(1)));
     if (target) {
-      // :target doesn't follow pushState: .hit stands in for it (the service a home card went
-      // to), set first so the part is where it stays when it's scrolled to (site.css)
+      // :target doesn't follow pushState: .hit stands in for it, set first so the part is where
+      // it stays when it's scrolled to (site.css)
       target.classList.add('hit');
       target.scrollIntoView();
     } else scrollTo(0, y);

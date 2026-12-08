@@ -12,6 +12,7 @@ import {
   quoteHtml, newsFeature, newsItem, chips, categoriesOf, shareBox, badge, rolêLink, contactLink, llama, llamaUse, llamaFallback, wordmark, hash,
   albumUrl, albumCard, albumCover, photoCount, photoGrid, pile, tagMe, instagramOf, ICON_SAVE, ICON_SHARE, mark,
 } from './parts.js';
+import { scene } from './scenes.js';
 
 const md = (P, text) => renderMarkdown(text, { url: P.url, image: (p) => P.imageSize(p) });
 const jsonLd = (value) => `<script type="application/ld+json">${JSON.stringify(value).replace(/</g, '\\u003c')}</script>`;
@@ -46,7 +47,7 @@ const areaTags = (P, it) => commaList(it.area).map((a) => `<span class="tag"${ma
 const areaChips = (list) => chips(categoriesOf(list, 'area'), 'Filtrar por área');
 
 // The Contrate page's services that have a name, numbered as in the form (the preview's
-// marks), each with the id of its card on that page ("servico-redes-sociais"), where the home
+// marks), each with the id of its band on that page ("servico-redes-sociais"), where the home
 // page's cards and the Sobre page's list go.
 function servicesOf(s) {
   const seen = new Map();
@@ -747,8 +748,8 @@ function teamOf(P) {
 }
 
 // A person's poster, whole; without one, a card in their color with the llama and their name.
-function poster(P, t, { eager = false } = {}) {
-  const at = mark(P, `team.${t.n}.poster`);
+function poster(P, t, { eager = false, f = '' } = {}) {
+  const at = mark(P, `${f}team.${t.n}.poster`);
   if (t.poster && t.poster.src) return img(P, t.poster, { eager, alt: t.poster.alt || `Cartaz de ${t.name}`, attrs: ` draggable="false"${at}` });
   return `<div class="noposter" style="--c:${t.light}"${at}><b${fit(t.name)}>${esc(t.name)}</b>${llamaUse('')}</div>`;
 }
@@ -807,7 +808,7 @@ ${hirePanel(P, s)}`;
 }
 
 // The way from Sobre to Contrate, in the place of the footer's own call: its button has that page's
-// name, and beside it are its services, each going to its description there. They're that page's form's.
+// name, and beside it are its services, each going to its scene there. They're that page's form's.
 function hirePanel(P, s) {
   const c = P.data.contrate || {};
   const page = P.href('contrate/');
@@ -818,17 +819,49 @@ function hirePanel(P, s) {
 </div></section>`;
 }
 
+// Each service in a band of its own color, with a scene of what it delivers (scenes.js), their
+// sides alternating; a service without one is a band of text. Its button opens WhatsApp with the
+// page's ready message and the service's name.
 export function contratePage(P) {
   const s = P.data.contrate || {};
-  const link = waLink((P.site.contact || {}).whatsapp, s.ctaMessage) || rolêLink(P);
+  const title = s.title || 'Contrate';
   const services = servicesOf(s);
-  const main = `${pageHero(P, { crumbs: [['Contrate']], eyebrow: 'Bora trabalhar junto?', title: s.title || 'Contrate', titleClass: titleSize(s.title || '', 14, 30), lead: s.lead, f: { title: 'title', lead: 'lead' } })}
-<section class="panel light sec"><div class="wrap">
-  ${services.length ? `<ol class="services"${mark(P, 'services')}>${services.map((x, i) => `<li id="${esc(x.id)}" data-r style="--d:${(i % 2) * 120}ms"${mark(P, `services.${x.n}`)}><h2${mark(P, `services.${x.n}.title`)}>${esc(x.title)}</h2>${x.text ? `<p${mark(P, `services.${x.n}.text`)}>${esc(x.text)}</p>` : ''}</li>`).join('')}</ol>` : ''}
-  ${s.body ? `<div class="prose"${mark(P, 'body')} style="margin-top:clamp(40px,5vw,70px)">${md(P, s.body)}</div>` : ''}
-  <div class="pull" style="margin-top:clamp(50px,6vw,80px);display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between"><p class="q" style="max-width:720px"${mark(P, 'ctaText')}>${esc(s.ctaText || 'Conta pra gente o que você precisa.')}</p><a class="btn btn-red" href="${esc(link)}" target="_blank" rel="noopener"${mark(P, 'ctaLabel', 'ctaMessage')}>${esc(s.ctaLabel || 'Chamar no WhatsApp')} <span class="arr">→</span></a></div>
+  const team = teamOf(P);
+  const content = { posters: team.map((t) => t.poster).filter((x) => x && x.src), talks: P.interviews.filter((t) => t.photo && t.photo.src) };
+  const message = String(s.ctaMessage || '').trim();
+  const label = s.serviceLabel || 'Quero esse';
+  const ask = (name) => contactLink(P, /[.!?]$/.test(message) ? `${message} (${name})` : `${message || 'Oi, LLama! Quero saber mais sobre'} ${name}`);
+  const band = (x, i) => {
+    const at = (key) => mark(P, `services.${x.n}.${key}`);
+    const drawn = scene(P, x.scene, content);
+    return `<section class="np np-${drawn ? `${x.scene}${i % 2 ? ' flip' : ''}` : 'texto'}" id="${esc(x.id)}"${mark(P, `services.${x.n}`)}><div class="np-in">
+  <div class="np-txt" data-r><h2${fit(x.title)}${at('title')}>${esc(x.title)}</h2>${x.text ? `<p${at('text')}>${esc(x.text)}</p>` : ''}<a class="btn btn-k" href="${esc(ask(x.title.trim()))}" target="_blank" rel="noopener" aria-label="${esc(`${label}: ${x.title.trim()}`)}"${mark(P, 'serviceLabel')}>${esc(label)} <span class="arr">→</span></a></div>
+  ${drawn ? `<div class="np-scene" data-r${at('scene')}>${drawn}</div>` : ''}
 </div></section>`;
-  return layout(P, { title: s.title || 'Contrate', description: s.lead || 'Serviços de divulgação cultural da LLama Lab.', current: 'contrate', main, cta: false, edit: 'contrate' });
+  };
+  const main = `<section class="phero np-hero">
+  ${stage()}
+  <div class="phero-in np-heroin">
+    <div>${breadcrumbs(P, [['Contrate']])}<h1 class="h2 ${titleSize(title, 20, 40)}" data-split${fit(title)}${mark(P, 'title')}>${split(title)}</h1>${s.lead ? `<p class="lead" data-r style="--d:200ms"${mark(P, 'lead')}>${esc(s.lead)}</p>` : ''}</div>
+    ${services.length ? `<ul class="np-index"${mark(P, 'services')}>${services.map((x, i) => `<li data-r style="--d:${200 + i * 70}ms"><a href="#${esc(x.id)}">${esc(x.title)} <span aria-hidden="true">↓</span></a></li>`).join('')}</ul>` : ''}
+  </div>
+  <div class="noise"></div>
+</section>
+${services.map(band).join('\n')}
+${s.body ? `<section class="panel light sec"><div class="wrap"><div class="prose"${mark(P, 'body')}>${md(P, s.body)}</div></div></section>` : ''}
+<section class="np np-end"><div class="np-endin">
+  <div data-r><h2${fit(s.ctaText || '')}${mark(P, 'ctaText')}>${esc(s.ctaText || 'Conta pra gente o que você precisa.')}</h2><a class="btn btn-red" href="${esc(contactLink(P, message))}" target="_blank" rel="noopener"${mark(P, 'ctaLabel', 'ctaMessage')}>${esc(s.ctaLabel || 'Chamar no WhatsApp')} <span class="arr">→</span></a></div>
+  ${team.length ? teamLink(P, team) : ''}
+</div></section>`;
+  return layout(P, { title, description: s.lead || 'Serviços de divulgação cultural da LLama Lab.', current: 'contrate', main, cta: false, edit: 'contrate' });
+}
+
+// The way from Contrate to Sobre: the team's posters side by side, each one whole. --t is each
+// one's place in the row, from -1 to 1, which tilts it.
+function teamLink(P, team) {
+  const shown = team.slice(0, 4);
+  const half = (shown.length - 1) / 2;
+  return `<a class="np-team" href="${P.href('sobre/')}" data-r style="--d:120ms"${mark(P, 'sobre:team')}><span class="np-fan" style="--n:${shown.length}">${shown.map((t, i) => `<span style="--t:${half ? ((i - half) / half).toFixed(2) : 0}">${poster(P, t, { f: 'sobre:' })}</span>`).join('')}</span><b>Conheça quem faz <span aria-hidden="true">→</span></b></a>`;
 }
 
 export function notFoundPage(P) {

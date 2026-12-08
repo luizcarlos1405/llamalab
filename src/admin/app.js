@@ -1233,7 +1233,7 @@ function pagesView() {
       'pagina-artistas': 'A página do Catálogo cultural: o texto embaixo do título.',
       'pagina-fotos': 'A página Fotos: o texto embaixo do título.',
       sobre: 'A página Sobre: a equipe com os cartazes, quem é a LLama e o que ela faz.',
-      contrate: 'Serviços e chamada para contratar a LLama, na página Contrate e na capa.',
+      contrate: 'A página Contrate: os serviços, cada um com a sua cena, e a chamada para contratar a LLama. Os serviços também aparecem na capa e na página Sobre.',
     }[s.name]),
     store.singletonChanged(s.name) ? badge('Editado', 'edit') : null));
   add(view, h('section', { class: 'pages' }, h('div', { class: 'page-head' }, h('p', { class: 'eyebrow' }, 'Conteúdo'), h('h1', null, 'Páginas')), h('div', { class: 'page-grid' }, cards)));
