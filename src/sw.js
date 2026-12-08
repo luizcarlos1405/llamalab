@@ -12,7 +12,7 @@
 // Pages come from the network first, so whoever is online gets the fresh agenda; the saved
 // copy shows when there's no connection, or when the network takes too long.
 
-const BUILD = { version: 'dev', assets: '', media: '', files: [] }; // filled in by scripts/build.mjs
+const BUILD = { version: 'dev', assets: '', media: [], files: [] }; // filled in by scripts/build.mjs
 
 const SCOPE = self.registration.scope; // the site's root, ending in "/"
 const ROOT = new URL(SCOPE).pathname;
@@ -29,10 +29,15 @@ const WAIT = 3500; // how long a page waits for the network before the saved cop
 
 const abs = (u) => new URL(u, SCOPE).href;
 // The images live in a bucket (src/config.js MEDIA), at the same paths: images/agenda/x.webp
-// is BUILD.media + /images/agenda/x.webp. Copies are kept under the site's own address for
-// the path, so an image is the same copy wherever it's served from.
-const MEDIA = BUILD.media ? new URL(`${BUILD.media.replace(/\/+$/, '')}/`) : null;
-const mediaPath = (url) => (MEDIA && url.origin === MEDIA.origin && url.pathname.startsWith(MEDIA.pathname) ? url.pathname.slice(MEDIA.pathname.length) : null);
+// is BUILD.media[0] + /images/agenda/x.webp. Copies are kept under the site's own address for
+// the path, so an image is the same copy wherever it's served from: also from the address
+// before that one (the rest of BUILD.media), which pages saved back then still point to.
+const HOSTS = BUILD.media.map((base) => new URL(`${base.replace(/\/+$/, '')}/`));
+const [MEDIA] = HOSTS;
+const mediaPath = (url) => {
+  const host = HOSTS.find((m) => url.origin === m.origin && url.pathname.startsWith(m.pathname));
+  return host ? url.pathname.slice(host.pathname.length) : null;
+};
 const FILES = BUILD.files.map((f) => ({ ...f, key: abs(f.u) }));
 const BY_KEY = new Map(FILES.map((f) => [f.key, f]));
 

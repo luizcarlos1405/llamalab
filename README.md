@@ -166,7 +166,8 @@ US$ 0.015 per GB a month, with free traffic. The repository only has the data.
   [`src/config.js`](src/config.js) (`mediaUrl()`); the build writes the full addresses. An image still in the
   repository (an outdated admin can commit one) is served from GitHub Pages instead, so either way it shows.
 - **Names never change:** a new image always gets a new name. So the bucket's files are cached for good
-  (`Cache-Control: immutable`), by browsers and by the service worker.
+  (`Cache-Control: immutable`), by browsers and by the service worker. Cloudflare keeps its own copies for a day
+  (`s-maxage`).
 - **Uploads go straight from the admin to the bucket,** with no server. The admin signs each request in the browser
   ([`src/admin/r2.js`](src/admin/r2.js): AWS Signature V4, as a presigned URL, with WebCrypto) and sends it to the
   bucket's S3 address, `MEDIA.endpoint`; the bucket's CORS policy lets the site's origins (github.io,
@@ -187,14 +188,19 @@ US$ 0.015 per GB a month, with free traffic. The repository only has the data.
   images` and `git rm -r images` (the next build serves them from the bucket).
 - **Deleting:** when a publish leaves an image unused (replaced, removed, a photo taken out of an album), the admin
   deletes it from the bucket once the commit is in. It never deletes what a data file it doesn't know points to.
-  An image that failed to go only takes a little room: `node scripts/r2.mjs orphans` lists them.
+  An image that failed to go only takes a little room: `node scripts/r2.mjs orphans` lists them. For up to a day,
+  Cloudflare's copy of a deleted image still opens from its own address. To end that at once (someone asked for a photo
+  of theirs to come down, say): in Cloudflare, the domain's **Caching → Configuration → Custom Purge**, by **hostname**,
+  `fotos.llamalab.com.br`. By the photo's address, the panel leaves the copies the service worker asked for. The checks
+  that an image is there ask the bucket itself (`mediaCheckUrl()`).
 - **The CSPs** name the bucket's addresses: `img-src` and `connect-src` in
   [`src/render/layout.js`](src/render/layout.js) (from `MEDIA`), and admin.html's meta tag, which the build checks.
 - **[`scripts/r2.mjs`](scripts/r2.mjs)** looks after the bucket from your computer: `ls`, `push`, `check` (is every
   image the content points to there?), `orphans` and `rm`. It reads the key with the GitHub CLI (`gh`), or from
   `R2_KEY`.
-- **The public address** is the bucket's `r2.dev` one for now. Cloudflare rate-limits it and calls it dev-only, which
-  is fine for this site's traffic. `fotos.llamalab.com.br` can take its place: see [Domain](#domain).
+- **The public address** is `fotos.llamalab.com.br` since 2026-12-08 (see [Domain](#domain)). Before that it was the
+  bucket's `r2.dev` one, `MEDIA.old`, which Cloudflare limits to some hundreds of requests a second, without copies of
+  its own. It stays on for the pages that visitors' devices saved back then.
 
 ## Fotos
 
@@ -581,9 +587,10 @@ that had the admin saved still opens it at the old address, with its drafts, and
 updates again, and it can't read the site's `version.json`, so it doesn't notice that it's outdated and publishes anyway.
 Once everyone's drafts are out, give the editors new tokens and revoke the ones they used there.
 
-**The images' own address,** still to do: in Cloudflare, **R2 → llamalab-fotos → Settings → Custom Domains**, add
-`fotos.llamalab.com.br`. Then put it in `MEDIA.base` ([`src/config.js`](src/config.js)) and in admin.html's
-Content-Security-Policy, in place of the `r2.dev` address. Nothing in the data changes: it only has paths.
+**The images' own address,** `fotos.llamalab.com.br`, is set in Cloudflare, under **R2 → llamalab-fotos → Settings →
+Custom Domains**, which made its DNS record and looks after its certificate. It's the one record that goes through
+Cloudflare's proxy. The site has it in `MEDIA.base` ([`src/config.js`](src/config.js)) and in admin.html's
+Content-Security-Policy; the data only has paths.
 
 ## Layout
 

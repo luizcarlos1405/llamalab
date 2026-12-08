@@ -11,6 +11,10 @@ import { nav, footer, symbols, radio } from './parts.js';
 export const JS_FLAG = "(function(h){h.classList.add('js');try{var k='llamalab:fx',m=/[?&]fx=(lite|full|auto)/.exec(location.search);if(m){if(m[1]=='auto')localStorage.removeItem(k);else localStorage.setItem(k,m[1])}if(localStorage.getItem(k)=='lite')h.classList.add('lite')}catch(e){}})(document.documentElement)";
 export const JS_FLAG_HASH = "'sha256-3CmV8y6zk5rlu+XrVwqjcbhj1yNox0+EZYAPeTzDLfE='";
 
+// The images' address, and the one before it: with the radio on, a page the device saved before
+// the change can open inside a page that came after it, under this policy (src/config.js MEDIA).
+const IMAGES = [MEDIA.base, MEDIA.old].map((url) => new URL(url).origin).join(' ');
+
 // Spotify, for the radio: radio.js loads the iFrame API from open.spotify.com, which
 // loads the rest of itself from embed-cdn.spotifycdn.com and puts Spotify's player in
 // an iframe from open.spotify.com. Spotify publishes that script as a development
@@ -21,10 +25,10 @@ export const CSP = [
   "default-src 'self'",
   `script-src 'self' ${JS_FLAG_HASH} 'unsafe-eval' https://open.spotify.com https://embed-cdn.spotifycdn.com`,
   "style-src 'self' 'unsafe-inline'",
-  `img-src 'self' data: blob: ${new URL(MEDIA.base).origin} https://raw.githubusercontent.com https://i.ytimg.com`,
+  `img-src 'self' data: blob: ${IMAGES} https://raw.githubusercontent.com https://i.ytimg.com`,
   "font-src 'self'",
   // the photo viewer fetches a photo from the bucket to save it as a JPEG (site.js)
-  `connect-src 'self' ${new URL(MEDIA.base).origin}`,
+  `connect-src 'self' ${IMAGES}`,
   'frame-src https://www.youtube-nocookie.com https://open.spotify.com',
   "object-src 'none'",
   "base-uri 'self'",

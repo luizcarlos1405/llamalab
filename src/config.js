@@ -43,13 +43,16 @@ export const REPO = {
 // ("images/agenda/foo.webp"): the same path is the object's key in the bucket, and the
 // pages show it from `base`. Only an image still in the repository (one committed by an
 // outdated admin) is served from GitHub Pages instead (scripts/build.mjs).
-//   base      the bucket's public address. r2.dev until fotos.llamalab.com.br is set up in
-//             Cloudflare; then change it here and in admin.html's Content-Security-Policy
-//             (the build checks they agree).
+//   base      the bucket's public address, which admin.html's Content-Security-Policy names too
+//             (the build checks they agree). Cloudflare keeps copies of the images there.
+//   old       the address before it, until 08/12/2026. The pages visitors' devices saved until
+//             then still point to it: the pages' policy allows both, and the service worker finds
+//             the images' copies under either. It stays on in Cloudflare meanwhile.
 //   endpoint  the S3 address the admin uploads to. It signs each upload in the browser with
 //             the key it reads from the private repository `keys` (src/admin/r2.js).
 export const MEDIA = {
-  base: 'https://pub-4dac19a09b3e4a169bebbed813693cc7.r2.dev',
+  base: 'https://fotos.llamalab.com.br',
+  old: 'https://pub-4dac19a09b3e4a169bebbed813693cc7.r2.dev',
   endpoint: 'https://4e487ff700ae0feb41a870029eb76a9d.r2.cloudflarestorage.com',
   bucket: 'llamalab-fotos',
   keys: { owner: 'luizcarlos1405', repo: 'llamalab-keys', file: 'r2.json' },
@@ -58,6 +61,12 @@ export const MEDIA = {
 // The public address of an image path ("images/agenda/foo.webp").
 export function mediaUrl(path) {
   return `${MEDIA.base}/${String(path).split('/').map(encodeURIComponent).join('/')}`;
+}
+
+// To ask the bucket itself whether an image is there: an address never asked before goes past
+// the copies Cloudflare keeps, which answer for a while after an image is deleted.
+export function mediaCheckUrl(path) {
+  return `${mediaUrl(path)}?t=${Date.now()}`;
 }
 
 // The albums (Fotos). `max` photos per album: only a guard against a whole memory card dropped

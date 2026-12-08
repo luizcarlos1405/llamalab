@@ -19,7 +19,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import * as r2 from '../src/admin/r2.js';
-import { MEDIA, mediaUrl } from '../src/config.js';
+import { MEDIA, mediaCheckUrl } from '../src/config.js';
 import { COLLECTIONS, SINGLETONS } from '../src/schema.js';
 import { imageRefs } from '../src/util.js';
 
@@ -90,7 +90,7 @@ if (cmd === 'ls') {
   await pool(refs, 8, async (ref) => {
     const local = await fs.stat(path.join(ROOT, ref)).then(() => true, () => false);
     if (local) return;
-    const res = await fetch(mediaUrl(ref), { method: 'HEAD' });
+    const res = await fetch(mediaCheckUrl(ref), { method: 'HEAD' });
     if (!res.ok) missing.push(`${ref} (${res.status})`);
   });
   for (const m of missing.sort()) console.log(`missing: ${m}`);

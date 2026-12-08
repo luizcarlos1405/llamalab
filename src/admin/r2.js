@@ -96,8 +96,9 @@ export async function presign(method, key, { expires = 900, query = {}, now = ne
 }
 
 // Every key is used once: an image that changes gets a new name. So browsers and the
-// service worker may keep each one for good.
-export const CACHE_CONTROL = 'public, max-age=31536000, immutable';
+// service worker may keep each one for good. Cloudflare keeps its copies for a day (s-maxage):
+// a photo taken off the site stops opening from its own address by then.
+export const CACHE_CONTROL = 'public, max-age=31536000, s-maxage=86400, immutable';
 
 // Uploads a blob. onProgress(fraction) while it goes (XMLHttpRequest reports upload
 // progress; fetch doesn't). `signal` aborts it.

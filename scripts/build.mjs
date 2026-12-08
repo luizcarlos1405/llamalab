@@ -17,7 +17,7 @@ import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { renderSite } from '../src/render/index.js';
 import { COLLECTIONS, SINGLETONS, normalize, validate } from '../src/schema.js';
-import { SITE, MEDIA, mediaUrl } from '../src/config.js';
+import { SITE, MEDIA, mediaUrl, mediaCheckUrl } from '../src/config.js';
 import { todayISO, imageRefs, imageRefsAt } from '../src/util.js';
 import { JS_FLAG, JS_FLAG_HASH } from '../src/render/layout.js';
 
@@ -202,7 +202,7 @@ async function missingImages(data, local, sizes, warnings) {
     const measure = inText.has(src) && MEASURED.test(src);
     for (let attempt = 0; attempt < 3; attempt += 1) {
       try {
-        const res = await fetch(mediaUrl(src), { method: measure ? 'GET' : 'HEAD', headers: measure ? { Range: 'bytes=0-65535' } : {}, signal: AbortSignal.timeout(10000) });
+        const res = await fetch(mediaCheckUrl(src), { method: measure ? 'GET' : 'HEAD', headers: measure ? { Range: 'bytes=0-65535' } : {}, signal: AbortSignal.timeout(10000) });
         if (res.status === 404) {
           gone.add(src);
           return;
@@ -376,7 +376,7 @@ async function writeWorker(assets, media = [], redirects = []) {
   }
   const template = await fs.readFile(path.join(ROOT, 'src/sw.js'), 'utf8');
   const versionOf = crypto.createHash('sha256').update(template).update(JSON.stringify(entries)).digest('hex').slice(0, 10);
-  const line = `const BUILD = ${JSON.stringify({ version: versionOf, assets, media: MEDIA.base, files: entries })};`;
+  const line = `const BUILD = ${JSON.stringify({ version: versionOf, assets, media: [MEDIA.base, MEDIA.old], files: entries })};`;
   const worker = template.replace(/^const BUILD = .*$/m, () => line);
   if (worker === template) throw new Error('src/sw.js: the "const BUILD = …" line is missing');
   await fs.writeFile(path.join(OUT, 'sw.js'), worker);

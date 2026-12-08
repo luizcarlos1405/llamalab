@@ -8,7 +8,7 @@
 // version, and only the same item edited on both sides is a conflict.
 
 import { COLLECTIONS, SINGLETONS, normalize, validate } from '../schema.js';
-import { REPO, mediaUrl } from '../config.js';
+import { REPO, mediaUrl, mediaCheckUrl } from '../config.js';
 import { jsonFile, imageRefs, imageRefsAt, slugify, uniqueSlug, todayISO, isUpcoming } from '../util.js';
 import { kv, images as imageStore } from './idb.js';
 import { decodeBase64Text, blobToBase64 } from './github.js';
@@ -494,7 +494,7 @@ export async function missingImages(data = state.working, paths = state.remotePa
   const gone = new Set();
   await Promise.all([...ask].map(async (src) => {
     try {
-      const res = await fetch(mediaUrl(src), { method: 'HEAD', cache: 'no-store' });
+      const res = await fetch(mediaCheckUrl(src), { method: 'HEAD', cache: 'no-store' });
       if (res.status === 404) gone.add(src);
     } catch { /* can't tell: it counts as there */ }
   }));
