@@ -10,6 +10,27 @@ export const SITE = {
   timezone: 'America/Campo_Grande',
 };
 
+// The site's sections, in the menu's order: each one's address, its name, and the key the code and
+// the data know it by, which stays when the address changes.
+export const NAV = [
+  { href: 'agenda/', label: 'Agenda', key: 'agenda' },
+  { href: 'radar-cultural/', label: 'Radar Cultural', key: 'noticias' },
+  { href: 'backstage/', label: 'Backstage', key: 'entrevistas' },
+  { href: 'catalogo-cultural/', label: 'Catálogo cultural', key: 'artistas' },
+  { href: 'fotos/', label: 'Fotos', key: 'fotos' },
+  { href: 'sobre/', label: 'Sobre', key: 'sobre' },
+  { href: 'contrate/', label: 'Contrate', key: 'contrate' },
+];
+
+// What lights the Sobre page's stage, one per person of the team: the colors of the stars on their
+// posters, and the stage's own white.
+export const LIGHTS = {
+  vermelho: { name: 'Vermelho', color: '#ee3c23' },
+  verde: { name: 'Verde', color: '#aacf5b' },
+  amarelo: { name: 'Amarelo', color: '#fba21c' },
+  branco: { name: 'Branco', color: '#ffffff' },
+};
+
 // The repository the admin reads from and commits to.
 export const REPO = {
   owner: 'luizcarlos1405',
@@ -61,6 +82,8 @@ export const IMAGE_SLOTS = {
     cards: [{ label: 'Card na capa', ratio: 16 / 9 }, { label: 'Lista (Backstage e Catálogo cultural)', ratio: 4 / 4.2 }],
   },
   pagina: { w: 880, h: 587, fit: 'cover', label: 'foto da página (3:2)', kb: 300 },
+  // a person of the team's poster, the shape of an Instagram post (1080 × 1350)
+  cartaz: { w: 540, h: 675, fit: 'cover', label: 'cartaz (4:5)', kb: 300 },
   inline: { w: 720, h: 960, fit: 'contain', label: 'imagem no texto', kb: 450 },
   // An album's photo: 1080 px wide at most, what Instagram shows (a 2:3 portrait goes up to
   // 1620 px tall), for visitors to save and post. Its small copy fills the album's rows

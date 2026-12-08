@@ -1,6 +1,68 @@
 {
-  "title": "Sobre a LLama",
-  "lead": "A LLama Laboratório Criativo é uma agência de publicidade especializada em estratégia, campanhas e conteúdos para sua marca ou evento. Além disso, também incentivamos e falamos sobre cultura. \n\n",
-  "image": null,
-  "body": "A gente acredita que a cultura de Dourados merece destaque. Por isso a LLama junta num lugar só a agenda do que rola na cidade e na região, conversas com quem faz arte por aqui e tudo o que importa para a cena.\n\n## O que a gente faz\n\n- **Agenda cultural:** shows, teatro, saraus, feiras, exposições e oficinas, tudo o que é importante anotar no seu calendário.\n- **Backstage:** entrevistas e perfis de artistas, bandas, coletivos e produtores.\n- **Radar Cultural:** notícias, editais e oportunidades para quem vive de cultura.\n- **Publicidade:** campanhas e conteúdos para **marcas, empresas, eventos e artistas**.\n\n## tem um rolê?\n\nTem um evento, um projeto ou uma história para contar? Chama a LLama no WhatsApp ou no Instagram [@llama.etc](https://instagram.com/llama.etc)."
+  "title": "Quem é a LLama",
+  "team": [
+    {
+      "name": "Tati Espíndola",
+      "roles": "Publicitária, Produtora cultural, Designer",
+      "poster": {
+        "src": "images/paginas/tati-espindola.webp",
+        "alt": "Cartaz: Oi, eu sou a Tati Espíndola. Publicitária, Produtora cultural, Designer.",
+        "w": 1080,
+        "h": 1350
+      },
+      "color": "vermelho"
+    },
+    {
+      "name": "Kati Duarte",
+      "roles": "Redatora, Produtora cultural, Fotógrafa",
+      "poster": {
+        "src": "images/paginas/kati-duarte.webp",
+        "alt": "Cartaz: Prazer, Kati Duarte. Redatora, Produtora cultural, Fotógrafa.",
+        "w": 1080,
+        "h": 1350
+      },
+      "color": "verde"
+    },
+    {
+      "name": "Mari Gedro",
+      "roles": "Designer",
+      "poster": {
+        "src": "images/paginas/mari-gedro.webp",
+        "alt": "Cartaz: Aqui é a Mari Gedro! Designer.",
+        "w": 1080,
+        "h": 1350
+      },
+      "color": "amarelo"
+    }
+  ],
+  "phrase": "Somos um time que mistura comunicação, cultura e criação para dar vida a projetos que ocupam tanto as ruas quanto as redes.",
+  "highlight": "as ruas, as redes",
+  "lead": "A LLama Laboratório Criativo é uma agência de publicidade especializada em estratégia, campanhas e conteúdos para sua marca ou evento. Além disso, também incentivamos e falamos sobre cultura.",
+  "body": "A gente acredita que a cultura de Dourados merece destaque. Por isso a LLama junta num lugar só a agenda do que rola na cidade e na região, conversas com quem faz arte por aqui e tudo o que importa para a cena.",
+  "does": {
+    "title": "O que a gente faz",
+    "items": [
+      {
+        "name": "Agenda cultural",
+        "text": "Shows, teatro, saraus, feiras, exposições e oficinas, tudo o que é importante anotar no seu calendário.",
+        "page": "agenda"
+      },
+      {
+        "name": "Backstage",
+        "text": "Entrevistas e perfis de artistas, bandas, coletivos e produtores.",
+        "page": "entrevistas"
+      },
+      {
+        "name": "Radar Cultural",
+        "text": "Notícias, editais e oportunidades para quem vive de cultura.",
+        "page": "noticias"
+      },
+      {
+        "name": "Publicidade",
+        "text": "Campanhas e conteúdos para marcas, empresas, eventos e artistas.",
+        "page": "contrate"
+      }
+    ]
+  },
+  "call": "E aí, já pensou em criar algo com a gente?"
 }

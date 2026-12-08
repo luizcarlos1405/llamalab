@@ -184,6 +184,9 @@ export function spotlight(stage, frame) {
       return;
     }
     let found = marked(doc, want.path);
+    // The page may have to bring it forward first (on Sobre, the person's poster: setupLineup()
+    // in site.js).
+    for (const el of found) el.dispatchEvent(new doc.defaultView.CustomEvent('llama:lit', { bubbles: true }));
     // a long text: the paragraph (or heading, list, image) the caret is in
     if (want.block && found.length === 1 && found[0].children[want.block - 1]) found = [found[0].children[want.block - 1]];
     targets = found.filter(placed).map((el) => ({ el, fixed: inFixed(el), svg: el.namespaceURI === SVG, top: Boolean(el.closest('[data-f-top]')) }));

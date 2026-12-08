@@ -1232,7 +1232,7 @@ function pagesView() {
       'pagina-backstage': 'A página Backstage: o texto embaixo do título.',
       'pagina-artistas': 'A página do Catálogo cultural: o texto embaixo do título.',
       'pagina-fotos': 'A página Fotos: o texto embaixo do título.',
-      sobre: 'A página Sobre: quem é a LLama.',
+      sobre: 'A página Sobre: a equipe com os cartazes, quem é a LLama e o que ela faz.',
       contrate: 'Serviços e chamada para contratar a LLama, na página Contrate e na capa.',
     }[s.name]),
     store.singletonChanged(s.name) ? badge('Editado', 'edit') : null));

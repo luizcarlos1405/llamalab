@@ -559,7 +559,137 @@ a:hover .uw,a:focus-visible .uw{background-size:100% .4em}
 .quote-big{font:400 clamp(40px,4.6vw,76px)/.92 var(--disp);text-transform:uppercase}
 .quote-big .mk{color:var(--r)}
 
-/* sobre / contrate */
+/* SOBRE: the team as a show's line-up (lineup() in pages.js, setupLineup() in site.js). Whoever is on has
+   their name lit, their poster in front of the pile and the stage in their color.
+   The stage fits the window above the radio docked at its bottom (radio.js sets --radio-space; until then,
+   the room it takes while it's not hidden). --s is the window's height, --hh what the names and the pile
+   get of it, --ph the posters' height, and --cx and --cy the middle of the pile, where the light goes. */
+.lu{--s:max(100vh,600px);--hh:min(var(--s) - 92px - var(--radio-space,136px),var(--s) - 152px);--ph:min(var(--hh),41vw);--mr:clamp(30px,6.2vw,130px);--cx:calc(100% - var(--pad) - var(--mr) - var(--ph)*.4);--cy:calc(88px + var(--hh)/2);
+  position:relative;isolation:isolate;overflow:hidden;min-height:var(--s);padding-bottom:calc(var(--rad) + 34px);background:var(--k)}
+@supports (height:1svh){.lu{--s:max(100svh,600px)}}
+/* the names start where the page's text does; the pile's side goes as far as the window */
+.lu-in{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:clamp(50px,7vw,120px);min-height:calc(88px + var(--hh));margin:0 var(--pad) 0 max(var(--pad),calc((100% - var(--maxw))/2));padding-top:88px}
+/* over the posters, which pass behind the names' ends as the pile opens */
+.lu-l{position:relative;z-index:2;container-type:inline-size}
+.lu .crumbs{margin-bottom:20px}
+.lu-q{font:600 12px/1.2 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:#b4b4b4}
+/* the names as large as the column lets the longest one be (--wide, its width in em: widest() in parts.js),
+   or as the pile's height lets all of them (--n) */
+.lu-names{--pen:min(2px,var(--fs)*.03);--tall:calc((var(--hh) - 74px - var(--n)*27px)/(1.15*var(--n) - .2));--fs:min(7vw,var(--tall),170px);list-style:none;margin-top:24px}
+@supports (width:1cqi){.lu-names{--fs:min(94.6cqi/var(--wide),var(--tall),170px)}}
+.lu-names li+li{margin-top:max(10px,var(--fs)*.2)}
+.lu-n{display:block;width:fit-content;max-width:100%;text-align:left}
+.lu-n b{position:relative;display:block;width:fit-content;font:400 var(--fs)/.95 var(--disp);letter-spacing:-.005em;text-transform:uppercase;white-space:nowrap}
+.lu-n b>span{display:block;color:transparent;-webkit-text-stroke:var(--pen) rgba(255,255,255,.5);transition:opacity .2s}
+.lu-n:hover b>span{-webkit-text-stroke-color:rgba(255,255,255,.85)}
+/* the lit name lies over the outline and shows from left to right: a mask slides in, and the name in it
+   slides the other way, so it stays in its place (out of the pointer's way: while it's off, the mask waits
+   at the name's left) */
+.lu-n b>i{position:absolute;inset:-.3em -.1em -.12em;overflow:hidden;font-style:normal;color:var(--c);-webkit-text-stroke:var(--pen) var(--c);transform:translateX(-101%);transition:transform .55s var(--ease);will-change:transform;pointer-events:none}
+.lu-n b>i>span{display:block;padding:.3em .1em .12em;transform:translateX(101%);transition:inherit;will-change:inherit}
+.lu-n[aria-pressed=true] b>i,.lu-n[aria-pressed=true] b>i>span{transform:none}
+.lu-n[aria-pressed=true] b>span{opacity:0;transition-delay:.4s}
+.lu-n small{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:10px;font:600 13px/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--w);opacity:.6;transition:opacity .35s}
+/* the posters' star before each thing they do */
+.lu-n small span{display:inline-flex;align-items:center;gap:7px}
+.lu-n small span::before{content:"";flex:0 0 auto;width:16px;height:16px;background:currentColor;clip-path:polygon(50% 0,59.4% 21%,79.4% 9.5%,74.7% 32.1%,97.6% 34.5%,80.5% 50%,97.6% 65.5%,74.7% 67.9%,79.4% 90.5%,59.4% 79%,50% 100%,40.6% 79%,20.6% 90.5%,25.3% 67.9%,2.4% 65.5%,19.5% 50%,2.4% 34.5%,25.3% 32.1%,20.6% 9.5%,40.6% 21%)}
+.lu-n[aria-pressed=true] small{opacity:1}
+.lu-n[aria-pressed=true] small span::before{background:var(--c)}
+
+/* the pile: one poster in front, two behind it, like the piles of prints on Fotos. site.js moves them from
+   here, with its own transforms, stacking and shades (PLACE) */
+.lu-pile{position:relative;height:var(--ph);aspect-ratio:4/5;margin-right:var(--mr);touch-action:pan-y;-webkit-user-select:none;user-select:none;scroll-margin:100px 0 calc(var(--radio-space,0px) + 20px)}
+.lu-card{position:absolute;inset:0;border-radius:14px;background:#1a1a1a;box-shadow:0 34px 70px -24px rgba(0,0,0,.85);cursor:pointer;transform:translateY(1%) scale(.9);will-change:transform}
+.lu-card img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+/* the shade on the ones behind */
+.lu-card>i{position:absolute;inset:-1px;border-radius:15px;background:#000;opacity:.48;pointer-events:none;will-change:opacity}
+.lu-card[data-at="0"]{z-index:3;transform:rotate(1.6deg)}
+.lu-card[data-at="1"]{z-index:2;transform:translate(12%,1%) rotate(8.5deg) scale(.95)}
+.lu-card[data-at="-1"]{z-index:1;transform:translate(-12%,2%) rotate(-7.5deg) scale(.95)}
+.lu-card[data-at="0"]>i{opacity:0}
+/* whoever has no poster yet: their name and, under it, the llama coming up, in their color */
+.noposter{container-type:inline-size;width:100%;height:100%;aspect-ratio:4/5;overflow:hidden;border-radius:inherit;background:var(--c);color:var(--k)}
+.noposter b{display:block;margin:8cqi 8cqi 5cqi;font:400 min(19cqi,84cqi/var(--word,1))/1.1 var(--disp);text-transform:uppercase}
+.noposter svg{display:block;width:62%;height:auto;margin:0 auto;transform:rotate(4deg)}
+
+/* the light: each person's is painted once, in their color, on its own layer, and shows as their poster
+   comes to the front. Three beams on the pile, from above and from both sides, and the glow they leave
+   around it, in a box no wider than they need (--lx is the pile's middle in it). A beam is an image in their
+   color (beam() in pages.js): as a mask over the color, Firefox drew it again in every frame. Off is .001, not
+   0: the browser drops the paint of what nobody sees, and had to do it again (30 to 60 ms) as each light came on */
+.lu-lights{position:absolute;inset:0;pointer-events:none}
+.lu-lights>div{--lx:max(31vw,var(--s)*.5 + 3vw);position:absolute;inset:0;left:calc(var(--cx) - var(--lx));overflow:hidden;opacity:.001;will-change:opacity}
+.lu-lights>.on{opacity:1}
+.lu-lights i,.lu-lights b{position:absolute;display:block}
+.lu-lights i{--w:24vw;left:calc(var(--lx) + var(--x,0px) - var(--w)/2);top:-12%;width:var(--w);height:128%;background:var(--beam) 0 0/100% 100% no-repeat;transform-origin:50% 0;opacity:.6}
+.lu-lights i:nth-child(1){--w:40vw;opacity:.5}
+.lu-lights i:nth-child(2){--x:calc(var(--s)*-.5);transform:rotate(-35deg)}
+.lu-lights i:nth-child(3){--x:calc(var(--s)*.48);transform:rotate(34deg)}
+.lu-lights b{left:calc(var(--lx) - 30vw);top:calc(var(--cy) - 25vw);width:60vw;height:50vw;background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 52%,transparent),color-mix(in srgb,var(--c) 16%,transparent) 58%,transparent)}
+.lite .lu-lights i:nth-child(n+2){display:none}
+
+/* the white panel: what they say, what the LLama is, what it does. The phrase's lines are further apart
+   than the titles': with three cedillas in it, one landed on the A of "vida a projetos" and read as "à" */
+.lu-say{font:400 clamp(38px,5.3vw,86px)/1.19 var(--disp);text-transform:uppercase;letter-spacing:-.005em;text-wrap:balance}
+.lu-two{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(40px,6vw,100px);align-items:start}
+.lu-two.one{grid-template-columns:minmax(0,1fr)}
+.lu-say+.lu-two{margin-top:clamp(50px,6vw,96px)}
+.lu-about{display:grid;gap:1.1em;font:400 18px/1.65 var(--sans);color:#333}
+.lu-about>p{font-weight:500;color:var(--k)}
+.lu-about .prose{font:inherit;color:inherit}
+.lu-do ul{list-style:none;margin-top:24px;border-bottom:1.5px solid var(--k)}
+.lu-do .row{grid-template-columns:minmax(0,9fr) minmax(0,11fr) 56px;padding:22px 18px}
+.lu-do div.row{pointer-events:none}
+.lu-do .row h3{font-size:clamp(28px,2.8vw,42px);line-height:1.1}
+.lu-do .row p{font:400 16px/1.45 var(--sans);color:#555;transition:color .3s}
+.lu-do .row:hover p,.lu-do .row:focus-visible p{color:#cfcfcf}
+
+/* to Contrate: its first color, and its services. In the place of the footer's own call */
+.lu-hire{position:relative;margin-top:calc(var(--rad)*-1);padding:clamp(70px,7vw,110px) var(--pad) calc(var(--rad) + clamp(60px,6vw,96px));border-radius:var(--rad) var(--rad) 0 0;background:var(--r2);color:var(--w)}
+.lu-hirein{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(40px,6vw,90px);align-items:center;max-width:var(--maxw);margin:0 auto}
+.lu-hirein>:only-child{grid-column:1/-1}
+.lu-hirein>div{container-type:inline-size}
+.lu-hire h2{--fs:clamp(44px,5.5vw,88px);margin-bottom:30px;font:400 var(--fs)/1.1 var(--disp);text-transform:uppercase;text-wrap:balance}
+@supports (width:1cqi){.lu-hire h2{font-size:min(var(--fs),99cqi/var(--word,1))}}
+.lu-hire .btn:hover{background:var(--k)}
+/* the focus ring, red elsewhere */
+.lu-hire :focus-visible{outline-color:var(--w)}
+.lu-hire ul{list-style:none;border-bottom:2px solid var(--w)}
+.lu-hire li a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 4px;border-top:2px solid var(--w);font:400 clamp(25px,2.3vw,36px)/1.2 var(--disp);text-transform:uppercase;transition:padding .45s var(--ease),background .3s,color .3s}
+.lu-hire li a:hover,.lu-hire li a:focus-visible{padding-inline:16px;background:var(--w);color:var(--r2)}
+.lu-hire li span{font:400 22px/1 var(--sans)}
+/* the footer without its call starts right at its links */
+.lu-hire~.foot{padding-top:30px}
+.lu-hire~.foot .fgrid{border-top:0}
+
+@media (max-width:900px){
+  .lu{--cx:50%;min-height:0;padding-bottom:calc(var(--rad) + 44px)}
+  .lu-in{display:flex;flex-direction:column;align-items:stretch;gap:34px;min-height:0;margin:0 var(--pad);padding-top:96px}
+  .lu .crumbs{margin-bottom:16px}
+  .lu-names{--pen:1.5px;--fs:min(15vw,150px);margin-top:18px}
+  .lu-names li+li{margin-top:14px}
+  .lu-n small{margin-top:7px;gap:4px 12px;font-size:11px;letter-spacing:.08em}
+  .lu-n small span{gap:6px}
+  .lu-n small span::before{width:11px;height:11px}
+  .lu-pile{height:auto;width:min(74%,420px);margin:0 auto}
+  /* the light stays low behind the names, full on the pile under them */
+  .lu-lights>div{--lx:50vw;left:0}
+  .lu-lights::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--k),transparent 60%)}
+  .lu-lights i{opacity:.7}
+  .lu-lights i:nth-child(1){--w:120vw;opacity:.8}
+  .lu-lights i:nth-child(2){--w:70vw;--x:-67vw;transform:rotate(-24deg)}
+  .lu-lights i:nth-child(3){--w:70vw;--x:67vw;transform:rotate(24deg)}
+  .lu-lights b{left:-35vw;top:46%;width:170vw;height:auto;aspect-ratio:1.25}
+  .lu-say{font-size:min(9.74vw,60px)} /* "mistura comunicação," across a phone */
+  .lu-two{grid-template-columns:minmax(0,1fr)}
+  .lu-do .row{grid-template-columns:minmax(0,1fr) 44px;grid-template-areas:none;gap:6px 16px;padding:20px 4px}
+  .lu-do .row p{grid-row:2}
+  .lu-do .row .go{grid-area:1/2/3/3}
+  .lu-hirein{grid-template-columns:minmax(0,1fr)}
+}
+@supports (width:1cqi){@media (max-width:900px){.lu-names{--fs:min(98cqi/var(--wide),150px)}}}
+
+/* contrate */
 .services{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:24px;counter-reset:sv}
 .services li{position:relative;padding:30px 30px 34px;border-radius:30px;background:#f2f2f0;counter-increment:sv;transition:transform .6s var(--spring),background .3s,color .3s}
 .services li:hover{transform:translateY(-8px) rotate(-.6deg);background:var(--k);color:var(--w)}

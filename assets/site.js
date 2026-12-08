@@ -495,6 +495,291 @@
     });
   }
 
+  /* The line-up on the Sobre page: the team's posters in a pile, whoever is on stage in front.
+     Picking someone else opens the pile like a hand of cards and closes it with their poster on
+     top. The two posters trade places while they're side by side, so neither cuts through the
+     other.
+     Everything is drawn from one number, `at`, who's in front as a place on a ring: 0.5 is
+     halfway from the first to the second. A spring takes it to whoever was picked, from where it
+     is and at the speed it has, so a change of mind halfway turns around instead of jumping; a
+     finger (or the mouse) holding the poster moves it itself. Only transforms and opacities
+     change, and nothing runs while the pile is still.
+     The places at rest (PLACE) are also in site.css, for pages without JavaScript. */
+  const PLACE = { front: 1.6, left: { y: 2, turn: -7.5 }, right: { y: 1, turn: 8.5 }, x: 12, size: 0.95, dim: 0.48 };
+  const PILE = {
+    pick: [11, 0.84], // the spring for a pick: its pace (rad/s) and damping (1 lands without passing)
+    start: 0.06, //      seconds its pull takes to build up, so the posters set off instead of jerking
+    fan: [8, 0.72], //   for the posters behind, fanning out when the page opens
+    peek: [16, 1], //    for one of them coming out a little under the pointer
+    swing: 41, //        how far the pile opens, in % of a poster's width to each side
+    dip: 0.115, //       and how much smaller the posters get there
+    wide: 45, //         how much of a poster that takes past each side of the pile
+  };
+  // a damped spring after dt seconds, exactly, however long the frame took: [where, speed]
+  function spring(x, v, goal, [pace, damping], dt) {
+    const off = x - goal;
+    const fade = Math.exp(-damping * pace * dt);
+    if (damping >= 1) {
+      const b = v + pace * off;
+      return [goal + (off + b * dt) * fade, (v - pace * b * dt) * fade];
+    }
+    const turn = pace * Math.sqrt(1 - damping * damping);
+    const c = Math.cos(turn * dt);
+    const s = Math.sin(turn * dt);
+    return [
+      goal + fade * (off * c + ((v + damping * pace * off) / turn) * s),
+      fade * (v * c - ((damping * pace * v + pace * pace * off) / turn) * s),
+    ];
+  }
+
+  function setupLineup() {
+    const stage = $('.lu');
+    if (!stage) return;
+    const pile = $('.lu-pile', stage);
+    const names = $$('.lu-n', stage);
+    const lights = $$('.lu-lights > div', stage);
+    const cards = $$('.lu-card', pile).map((el) => ({ el, shade: $(':scope > i', el), out: 0, v: 0, peek: 0 }));
+    const n = cards.length;
+    if (n < 2) return;
+    const ring = n > 2; // two people just trade places, back and forth
+    const last = Math.min(2, n / 2); // the place furthest back, behind the front poster's middle
+    const { swing, dip } = PILE;
+    const mix = (a, b, t) => a + (b - a) * t;
+    const ease = (t) => { const k = Math.min(1, Math.max(0, t)); return k * k * (3 - 2 * k); };
+    const who = (x) => ((Math.round(x) % n) + n) % n;
+    // how far from the middle a poster is, in % of its width, u places from the front: from 0 in
+    // front, out to the side (furthest halfway, where the two trade places), and back to where it
+    // waits behind
+    const reach = (u) => PLACE.x * u + swing * Math.sin(Math.PI * u);
+    const HALF = 0.5;
+
+    let at = 0;
+    let v = 0;
+    let to = 0;
+    let aim = 0; // where the spring pulls: it follows `to`
+    let lean = 0; // how much the open pile moves left, to stay in the window
+    let fan = 1; // the posters behind: 0 hidden behind the front one, 1 in their places
+    let fanV = 0;
+    let fanned = 1;
+    let drag = null;
+    let raf = 0;
+    let then = 0;
+
+    function draw() {
+      const spots = cards.map((card, k) => {
+        let d = k - at;
+        if (ring) d -= n * Math.round(d / n);
+        const u = Math.min(Math.abs(d), last);
+        const s = d < 0 ? -1 : 1;
+        const side = d < 0 ? PLACE.left : PLACE.right;
+        const open = Math.sin(Math.PI * u) ** 2;
+        let x = reach(u);
+        let { y, turn } = side;
+        let size = 1 - (1 - PLACE.size) * u - dip * open;
+        let dim = PLACE.dim * ease(u);
+        if (u > 1) {
+          // from its place behind to the other side's, through the middle (a curve that sets off
+          // fast, as it got there, and with three people goes through without stopping)
+          const t = (u - 1) / (last - 1);
+          x = PLACE.x * (1 - t) ** 3 + (n === 3 ? 7 * t * t * (1 - t) : 0);
+          y *= 1 - t;
+          turn *= 1 - t;
+          size = mix(PLACE.size, 0.9, t);
+          dim = mix(PLACE.dim, 0.6, t);
+        } else {
+          y *= u;
+          turn = mix(PLACE.front, turn, u);
+        }
+        x -= s * lean * open;
+        return {
+          card, u, s, glow: 1 - ease((u - 0.08) / 0.56), dim: dim * (1 - 0.55 * card.out),
+          move: `translate(${(s * (x * fan + 6 * card.out)).toFixed(3)}%,${(y * fan).toFixed(3)}%) rotate(${(mix(PLACE.front, turn, fan) + s * card.out).toFixed(3)}deg) scale(${mix(1, size, fan).toFixed(4)})`,
+        };
+      });
+      spots.forEach(({ card, move, dim, glow }, k) => {
+        card.el.style.transform = move;
+        card.shade.style.opacity = dim.toFixed(3);
+        if (lights[k]) lights[k].style.opacity = Math.max(0.001, glow).toFixed(3); // never 0: see site.css
+      });
+      // the closest to the front on top; of two as far, the one at the right
+      [...spots].sort((a, b) => a.u - b.u || b.s - a.s).forEach(({ card }, i) => {
+        if (card.z !== n - i) card.el.style.zIndex = card.z = n - i;
+      });
+    }
+
+    function frame(now) {
+      raf = 0;
+      if (!stage.isConnected) return; // another page was swapped in
+      const dt = then ? Math.min(0.05, (now - then) / 1000) : 1 / 60;
+      then = now;
+      if (drag && drag.on) {
+        v = mix(v, (drag.to - at) / dt, 0.5);
+        at = aim = drag.to;
+      } else {
+        aim = mix(to, aim, Math.exp(-dt / PILE.start));
+        [at, v] = spring(at, v, aim, PILE.pick, dt);
+      }
+      [fan, fanV] = spring(fan, fanV, fanned, PILE.fan, dt);
+      let still = !(drag && drag.on) && Math.abs(at - to) < 5e-4 && Math.abs(v) < 0.01 && Math.abs(fan - fanned) < 1e-3 && Math.abs(fanV) < 0.01;
+      for (const c of cards) {
+        [c.out, c.v] = spring(c.out, c.v, c.peek, PILE.peek, dt);
+        if (Math.abs(c.out - c.peek) < 1e-3 && Math.abs(c.v) < 0.01) c.out = c.peek;
+        else still = false;
+      }
+      if (still) {
+        at = aim = to = who(to);
+        v = 0;
+        fan = fanned;
+      }
+      draw();
+      if (!still) raf = requestAnimationFrame(frame);
+    }
+    const run = () => {
+      if (raf) return;
+      then = 0;
+      const r = pile.getBoundingClientRect();
+      const right = ((innerWidth - r.right) / r.width) * 100;
+      lean = Math.max(0, Math.min(PILE.wide - right, (r.left / r.width) * 50 - right / 2));
+      raf = requestAnimationFrame(frame);
+    };
+
+    // goal: a place on the ring (any whole number), or between the two people there are
+    function go(goal, { jump = false } = {}) {
+      to = goal;
+      fanned = 1;
+      names.forEach((b, k) => b.setAttribute('aria-pressed', String(k === who(to))));
+      if (RM || jump) {
+        at = aim = to;
+        v = 0;
+        fan = 1;
+        draw();
+        return;
+      }
+      if (at === to && fan === 1) return;
+      cards.forEach((c) => { c.peek = 0; });
+      run();
+    }
+    // the shorter way round to a person, from where the pile is heading: picked while it moves,
+    // someone further on is reached going on, not turning back
+    const show = (k, opts) => go(ring ? k - n * Math.round((k - at - v * 0.1) / n) : k, opts);
+    const next = () => go(ring ? to + 1 : 1 - to);
+
+    names.forEach((b, k) => {
+      // the pointer picks whoever it stops on, not the names it crosses on its way
+      let timer;
+      b.addEventListener('pointerenter', (e) => {
+        if (e.pointerType === 'mouse') timer = setTimeout(show, 80, k);
+      });
+      b.addEventListener('pointerleave', () => clearTimeout(timer));
+      b.addEventListener('focus', () => show(k));
+      b.addEventListener('click', () => {
+        clearTimeout(timer);
+        show(k);
+        // on phones the pile is under the names: bring it into sight, above the radio (site.css
+        // has the margins), unless half of it already is
+        const r = pile.getBoundingClientRect();
+        const radio = parseFloat(getComputedStyle(html).getPropertyValue('--radio-space')) || 0;
+        if (innerHeight - radio - r.top < r.height / 2) pile.scrollIntoView({ block: 'nearest', behavior: RM ? 'auto' : 'smooth' });
+      });
+    });
+
+    /* Held and pulled sideways, the front poster follows the finger; let go past a third of the
+       way, or with a flick, it goes behind and the next one comes. */
+    const pulled = (x) => { // the place where a poster is x % from the middle (reach(), the other way)
+      const far = Math.abs(x);
+      if (far >= reach(HALF)) return 0.499;
+      let [lo, hi] = [0, HALF];
+      for (let i = 0; i < 20; i += 1) {
+        const mid = (lo + hi) / 2;
+        if (reach(mid) < far) lo = mid;
+        else hi = mid;
+      }
+      return lo;
+    };
+    let dragged = false;
+    pile.addEventListener('pointerdown', (e) => {
+      dragged = false;
+      if (!e.isPrimary || e.button) return;
+      drag = { id: e.pointerId, x: e.clientX, y: e.clientY, on: false };
+    });
+    pile.addEventListener('pointermove', (e) => {
+      if (!drag) {
+        // a poster behind comes out a little under the pointer, once the pile is still
+        const over = e.pointerType === 'mouse' && !RM && e.target.closest('.lu-card');
+        const peeks = cards.map((c, k) => Number(c.el === over && k !== who(to)));
+        if (Math.abs(at - to) < 0.02 && peeks.some((p, k) => p !== cards[k].peek)) {
+          cards.forEach((c, k) => { c.peek = peeks[k]; });
+          run();
+        }
+        return;
+      }
+      if (e.pointerId !== drag.id) return;
+      if (!drag.on) {
+        const dx = e.clientX - drag.x;
+        if (Math.abs(dx) < 7 || Math.abs(dx) < Math.abs(e.clientY - drag.y)) return;
+        // from where the pile is, also while it's still moving
+        const base = ring ? Math.round(at) : Math.min(1, Math.max(0, Math.round(at)));
+        const off = base - at;
+        drag = { ...drag, on: true, base, x: e.clientX, from: Math.sign(off) * reach(Math.min(HALF, Math.abs(off))), w: pile.offsetWidth };
+        dragged = true;
+        fanned = 1;
+        cards.forEach((c) => { c.peek = 0; });
+        pile.setPointerCapture(e.pointerId);
+      }
+      const x = drag.from + ((e.clientX - drag.x) / drag.w) * 100;
+      const end = !ring && (x > 0 ? drag.base === 0 : drag.base === 1); // nobody on that side
+      drag.to = drag.base - Math.sign(x) * pulled(x) * (end ? 0.3 : 1);
+      if (!RM) run();
+    });
+    const drop = (e) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const { on, base, to: here } = drag;
+      drag = null;
+      if (!on) return;
+      const goes = (RM ? here : at + v * 0.1) - base;
+      const goal = base + (Math.abs(goes) > 0.22 ? Math.sign(goes) : 0);
+      go(ring ? goal : Math.min(1, Math.max(0, goal)));
+      run();
+    };
+    pile.addEventListener('pointerup', drop);
+    pile.addEventListener('pointercancel', drop);
+    pile.addEventListener('pointerleave', () => {
+      if (drag || !cards.some((c) => c.peek)) return;
+      cards.forEach((c) => { c.peek = 0; });
+      run();
+    });
+    pile.addEventListener('click', (e) => {
+      const card = e.target.closest('.lu-card');
+      if (!card || dragged) return;
+      const k = Number(card.dataset.k);
+      if (k === who(to)) next();
+      else show(k);
+    });
+
+    // in the admin's preview, the person whose field is being edited (src/admin/spotlight.js)
+    stage.addEventListener('llama:lit', (e) => {
+      const of = e.target.closest('[data-k]');
+      if (of) show(Number(of.dataset.k), { jump: true });
+    });
+
+    // The page opens with the front poster alone; once it's there, the others fan out from behind
+    // it. (The admin's preview has no entrances, and no js class.)
+    if (html.classList.contains('js') && !RM) {
+      fan = fanned = 0;
+      const pic = $('img', cards[0].el);
+      const there = !pic || pic.complete ? Promise.resolve() : new Promise((ok) => {
+        pic.addEventListener('load', ok);
+        pic.addEventListener('error', ok);
+        setTimeout(ok, 2500);
+      });
+      there.then(() => setTimeout(() => {
+        fanned = 1;
+        if (fan < 1) run();
+      }, 380));
+    }
+    draw();
+  }
+
   // The album on the page: its photos open the viewer; "Baixar todas" makes a .zip of them as
   // JPEGs, on computers.
   function setupAlbum() {
@@ -601,6 +886,7 @@
     // a page swapped in (the radio's): the viewer belonged to the old one
     if (viewerOpen()) closeViewer({ fromHistory: true });
     setupAlbum();
+    setupLineup();
     countStrips();
     titleEdges();
 
@@ -640,7 +926,7 @@
        inside a .rest (the stages, every llama, the footer's round badge) */
     if (rest) rest.disconnect();
     rest = new IntersectionObserver((entries) => entries.forEach((e) => e.target.classList.toggle('rest', !e.isIntersecting)), { rootMargin: '120px 0px' });
-    $$('.hero,.phero,.nf404,.llama,.magnet').forEach((el) => rest.observe(el));
+    $$('.hero,.phero,.lu,.nf404,.llama,.magnet').forEach((el) => rest.observe(el));
 
     /* videos are their thumbnail until someone presses play: YouTube's player loads then */
     $$('.video .yt[data-yt]').forEach((link) => link.addEventListener('click', (e) => {

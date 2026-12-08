@@ -3,13 +3,13 @@
 
 import { esc, excerpt, stripMarkdown, fmtShort, fmtLong, fmtWeekdayLong, fmtTime, fmtHours, eventStop, eventEnd, weekday, WEEKDAYS, WEEKDAYS_SHORT, parseDate, monthLabel, isUpcoming, splitList, commaList, youtubeId, addDays, capitalize, waLink, slugify, MONTHS, MONTHS_SHORT } from '../util.js';
 import { renderMarkdown } from '../markdown.js';
-import { SITE } from '../config.js';
+import { SITE, NAV, LIGHTS } from '../config.js';
 import { COLLECTIONS } from '../schema.js';
 import { REGIONS, regionOf } from '../places.js';
 import { layout } from './layout.js';
 import {
-  split, fit, ribbons, stage, pageHero, breadcrumbs, img, row, posterFollower, calendar, calendarList, eventUrl, eventWhere, eventLine, card, interviewUrl, interviewNo,
-  quoteHtml, newsFeature, newsItem, chips, categoriesOf, shareBox, badge, rolêLink, contactLink, llama, llamaFallback, wordmark, hash,
+  split, fit, widest, ribbons, stage, pageHero, breadcrumbs, img, row, posterFollower, calendar, calendarList, eventUrl, eventWhere, eventLine, card, interviewUrl, interviewNo,
+  quoteHtml, newsFeature, newsItem, chips, categoriesOf, shareBox, badge, rolêLink, contactLink, llama, llamaUse, llamaFallback, wordmark, hash,
   albumUrl, albumCard, albumCover, photoCount, photoGrid, pile, tagMe, instagramOf, ICON_SAVE, ICON_SHARE, mark,
 } from './parts.js';
 
@@ -47,7 +47,7 @@ const areaChips = (list) => chips(categoriesOf(list, 'area'), 'Filtrar por área
 
 // The Contrate page's services that have a name, numbered as in the form (the preview's
 // marks), each with the id of its card on that page ("servico-redes-sociais"), where the home
-// page's cards go.
+// page's cards and the Sobre page's list go.
 function servicesOf(s) {
   const seen = new Map();
   return (s.services || []).map((x, n) => ({ ...x, n })).filter((x) => x.title).map((x) => {
@@ -738,20 +738,84 @@ export function artistPage(P, it) {
 
 /* ================= SOBRE / CONTRATE / 404 ================= */
 
-export function sobrePage(P) {
-  const s = P.data.sobre || {};
-  const c = P.site.contact || {};
-  const main = `${pageHero(P, { crumbs: [['Sobre']], eyebrow: 'Quem é a LLama', title: s.title || 'Sobre', titleClass: titleSize(s.title || '', 14, 30), lead: s.lead, f: { title: 'title', lead: 'lead' } })}
-<section class="panel light sec">
-  <div class="detail">
-    <div class="prose dropcap"${mark(P, 'body')}>${md(P, s.body)}</div>
-    <aside class="aside">
-      ${s.image && s.image.src ? `<div class="media wide"${mark(P, 'image')}>${img(P, s.image)}</div>` : ''}
-      <div class="box k"><b>Fala com a gente</b>${c.whatsapp ? `<a href="${esc(waLink(c.whatsapp))}" target="_blank" rel="noopener">WhatsApp ↗</a>` : ''}${c.email ? `<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>` : ''}${c.instagram ? `<a href="https://instagram.com/${esc(c.instagram)}" target="_blank" rel="noopener">@${esc(c.instagram)}</a>` : ''}</div>
-    </aside>
+// The team, from the Sobre form: the people with a name, numbered as there (the preview's marks),
+// each with what they do as a list and their color, or the next one when none was picked.
+function teamOf(P) {
+  const colors = Object.values(LIGHTS);
+  return ((P.data.sobre || {}).team || []).map((x, n) => ({ ...x, n, name: String(x.name || '').trim() })).filter((x) => x.name)
+    .map((x, i) => ({ ...x, does: commaList(x.roles), light: (LIGHTS[x.color] || colors[i % 3]).color }));
+}
+
+// A person's poster, whole; without one, a card in their color with the llama and their name.
+function poster(P, t, { eager = false } = {}) {
+  const at = mark(P, `team.${t.n}.poster`);
+  if (t.poster && t.poster.src) return img(P, t.poster, { eager, alt: t.poster.alt || `Cartaz de ${t.name}`, attrs: ` draggable="false"${at}` });
+  return `<div class="noposter" style="--c:${t.light}"${at}><b${fit(t.name)}>${esc(t.name)}</b>${llamaUse('')}</div>`;
+}
+
+// A beam of light in a person's color, drawn as an image: the stage's cone (.beams in site.css), soft at
+// its sides and gone before its end.
+const beam = (color) => `url('data:image/svg+xml,${`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><linearGradient id="g" x2="0" y2="1"><stop stop-color="${color}" stop-opacity=".95"/><stop offset=".82" stop-color="${color}" stop-opacity="0"/></linearGradient><filter id="b" x="-.2" y="-.05" width="1.4" height="1.1" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="2.2 1"/></filter><path d="M47 0H53L100 100H0Z" fill="url(#g)" filter="url(#b)"/></svg>`.replace(/[<>"#]/g, encodeURIComponent)}')`;
+
+// The team as a show's line-up: one of them is on at a time, with their name lit, their poster in
+// front of the pile and the stage in their color. site.js moves it all (setupLineup); without it the
+// first one is on. data-at is each poster's place in the pile: 0 in front, 1 and -1 behind it, at its
+// right (who comes next) and at its left, and 2 for the ones nobody sees.
+function lineup(P, title, team) {
+  const n = team.length;
+  const place = (i) => (i < 2 ? i : i === n - 1 ? -1 : 2);
+  return `<section class="lu" style="--n:${n};--wide:${widest(team.map((t) => t.name))}">
+  <div class="lu-lights" aria-hidden="true">${team.map((t, i) => `<div${i ? '' : ' class="on"'} style="--c:${t.light};--beam:${beam(t.light)}"><i></i><i></i><i></i><b></b></div>`).join('')}</div>
+  <div class="noise"></div>
+  <div class="lu-in">
+    <div class="lu-l">
+      ${breadcrumbs(P, [['Sobre']])}
+      <h1 class="lu-q"${mark(P, 'title')}>${esc(title)}</h1>
+      <ul class="lu-names"${mark(P, 'team')}>${team.map((t, i) => `<li data-r style="--d:${i * 90}ms"><button class="lu-n" type="button" data-k="${i}" aria-pressed="${i === 0}" style="--c:${t.light}"><b${mark(P, `team.${t.n}.name`, `team.${t.n}.color`)}><span>${esc(t.name)}</span><i aria-hidden="true"><span>${esc(t.name)}</span></i></b>${t.does.length ? `<small${mark(P, `team.${t.n}.roles`)}>${t.does.map((x) => `<span>${esc(x)}</span>`).join(' ')}</small>` : ''}</button></li>`).join('')}</ul>
+    </div>
+    <div class="lu-r" data-r style="--d:120ms"><div class="lu-pile">${team.map((t, i) => `<div class="lu-card" data-k="${i}" data-at="${place(i)}">${poster(P, t, { eager: i === 0 })}<i></i></div>`).join('')}</div></div>
   </div>
 </section>`;
-  return layout(P, { title: s.title || 'Sobre', description: s.lead || stripMarkdown(s.body), image: s.image, current: 'sobre', main, edit: 'sobre' });
+}
+
+export function sobrePage(P) {
+  const s = P.data.sobre || {};
+  const title = s.title || 'Sobre';
+  const team = teamOf(P);
+  const lead = String(s.lead || '').trim();
+  const does = s.does || {};
+  const items = (does.items || []).map((x, n) => ({ ...x, n })).filter((x) => x.name);
+  const item = (x, i) => {
+    const page = NAV.find((p) => p.key === x.page);
+    const at = (key) => mark(P, `does.items.${x.n}.${key}`);
+    const inside = `<h3${at('name')}>${esc(x.name)}</h3>${x.text ? `<p${at('text')}>${esc(x.text)}</p>` : ''}${page ? `<span class="go" aria-hidden="true"${at('page')}>→</span>` : ''}`;
+    const attrs = ` class="row" data-r style="--d:${i * 70}ms"`;
+    return `<li>${page ? `<a${attrs} href="${P.href(page.href)}">${inside}</a>` : `<div${attrs}>${inside}</div>`}</li>`;
+  };
+  // without a team, the page opens like the others, with its lead under the title
+  const hero = team.length ? lineup(P, title, team) : pageHero(P, { crumbs: [['Sobre']], title, titleClass: titleSize(title, 14, 30), lead, f: { title: 'title', lead: 'lead' } });
+  const about = `${lead && team.length ? `<p${mark(P, 'lead')}>${esc(lead)}</p>` : ''}${s.body ? `<div class="prose"${mark(P, 'body')}>${md(P, s.body)}</div>` : ''}`;
+  const list = items.length ? `<div class="lu-do"><h2 class="h3" data-r${mark(P, 'does.title')}>${esc(does.title || 'O que a gente faz')}</h2><ul${mark(P, 'does.items')}>${items.map(item).join('')}</ul></div>` : '';
+  const panel = s.phrase || about || list ? `<section class="panel light sec"><div class="wrap">
+  ${s.phrase ? `<h2 class="lu-say" data-split${mark(P, 'phrase')}>${split(s.phrase, 0, { red: s.highlight, attrs: mark(P, 'highlight') })}</h2>` : ''}
+  ${about || list ? `<div class="lu-two${about && list ? '' : ' one'}">${about ? `<div class="lu-about" data-r>${about}</div>` : ''}${list}</div>` : ''}
+</div></section>` : '';
+  const main = `${hero}
+${panel}
+${hirePanel(P, s)}`;
+  return layout(P, { title, description: lead || stripMarkdown(s.body), current: 'sobre', main, cta: false, edit: 'sobre' });
+}
+
+// The way from Sobre to Contrate, in the place of the footer's own call: its button has that page's
+// name, and beside it are its services, each going to its description there. They're that page's form's.
+function hirePanel(P, s) {
+  const c = P.data.contrate || {};
+  const page = P.href('contrate/');
+  const services = servicesOf(c);
+  return `<section class="lu-hire"><div class="lu-hirein">
+  <div data-r><h2${fit(s.call || '')}${mark(P, 'call')}>${esc(s.call || 'E aí, já pensou em criar algo com a gente?')}</h2><a class="btn btn-solid" href="${page}"${mark(P, 'contrate:title')}>${esc(c.title || 'Contrate a LLama')} <span class="arr">→</span></a></div>
+  ${services.length ? `<ul>${services.map((x, i) => `<li data-r style="--d:${i * 70}ms"${mark(P, `contrate:services.${x.n}.title`)}><a href="${page}#${x.id}">${esc(x.title)} <span aria-hidden="true">→</span></a></li>`).join('')}</ul>` : ''}
+</div></section>`;
 }
 
 export function contratePage(P) {

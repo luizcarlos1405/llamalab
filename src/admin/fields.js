@@ -22,7 +22,8 @@ function setAt(obj, path, value) {
   o[path[path.length - 1]] = value;
 }
 
-// ctx: { model, changed(), imageDir, titleHint() }
+// ctx: { model, changed(), imageDir, titleHint(), altHint(field) }; the last two name an image's
+// file and suggest its description.
 export function buildForm(fields, ctx) {
   const el = h('div', { class: 'form' });
   add(el, renderFields(fields, [], ctx));
@@ -669,13 +670,19 @@ function stringsField(field, path, get, set, ctx) {
 
 function repeaterField(field, path, get, ctx) {
   const list = h('div', { class: 'repeater' });
+  // an image in a row (a person's poster) is the row's, not the whole page's: the row's first
+  // field has its name
+  const inRow = (i) => {
+    const name = () => String((get()[i] || {})[field.fields[0].key] || '').trim();
+    return { ...ctx, titleHint: () => name() || ctx.titleHint(), altHint: (f) => (name() ? `${f.label} de ${name()}` : ctx.altHint(f)) };
+  };
   const render = () => {
     const rows = get() || [];
     list.replaceChildren();
     rows.forEach((row, i) => {
       const card = h('div', { class: 'rep-card' },
         h('div', { class: 'rep-head' }, h('b', null, `${field.itemLabel || 'Item'} ${i + 1}`), rowTools(i, rows.length, (fn) => { const arr = get(); fn(arr); ctx.changed(); render(); })),
-        renderFields(field.fields, [...path, i], ctx));
+        renderFields(field.fields, [...path, i], inRow(i)));
       list.append(card);
     });
     list.append(h('button', {

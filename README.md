@@ -20,8 +20,9 @@ data/*.json  ──>  scripts/build.mjs  ──>  _site/  ──>  GitHub Pages
 ```
 
 - **Content** is one JSON file per type in `data/`: `agenda.json`, `noticias.json` (the Radar Cultural),
-  `entrevistas.json`, `artistas.json` and `fotos.json` (the albums; arrays of items), plus `site.json` (the top button, home page, ribbons, the lines under the agenda and beside the Backstage and the Fotos strip, the footer's call to action and text, contacts, the radio's stations), `sobre.json`,
-  `contrate.json` (also the home page's last section: the services' names as cards, each going to its description on the Contrate page)
+  `entrevistas.json`, `artistas.json` and `fotos.json` (the albums; arrays of items), plus `site.json` (the top button, home page, ribbons, the lines under the agenda and beside the Backstage and the Fotos strip, the footer's call to action and text, contacts, the radio's stations), `sobre.json` (the team, with their posters, and the page's texts),
+  `contrate.json` (the services; their names are also cards at the end of the home page and a list at the end of Sobre,
+  each going to its description on the Contrate page)
   and one file per section page, `pagina-agenda.json`, `pagina-radar-cultural.json`, `pagina-backstage.json`,
   `pagina-artistas.json` and `pagina-fotos.json` (the text under the page's title; left empty, the page has none).
   Fields are defined once in [`src/schema.js`](src/schema.js), which drives the admin forms, the
@@ -71,6 +72,22 @@ scroll: once it pins, the track waits a quarter of a screen, runs 3.8 px for eac
 there are, and waits again at the end. So the section is as tall as that takes, the screen, the two waits and the
 run, which [`assets/site.js`](assets/site.js) sets (`PIN` and `measureTrack()`) when the page opens and when the
 window changes size. On phones the track is a row to swipe, and the section keeps its own height.
+
+## The Sobre page's line-up
+
+The team as a show's line-up (`lineup()` in [`src/render/pages.js`](src/render/pages.js)): the names, the posters in a
+pile, and the stage lit in the color of whoever is on. The people, up to 6, are in the form (**Páginas → Sobre →
+Equipe**); one without a poster gets a card in their color, with the llama.
+
+- **The pile** (`setupLineup()` in [`assets/site.js`](assets/site.js)): picking someone opens it like a hand of cards and
+  closes it with their poster on top. The two posters trade places while they're side by side, so neither cuts through
+  the other. It's all drawn from one number, who's in front, which a spring takes to whoever was picked, or a finger
+  dragging the poster. So a change of mind halfway turns around from where the posters are. `PILE` has its pace and how
+  far it opens.
+- **The size:** the stage fits the window above the docked radio (`--radio-space`), and the names are as large as the
+  longest one allows on one line (`widest()` in [`src/render/parts.js`](src/render/parts.js)).
+- **The lights** are painted once, one layer per person. The ones that are off stay at an opacity of .001: at 0 the browser
+  drops their paint and does it again as each comes on, which took 30 to 60 ms in the middle of the movement.
 
 ## The round button
 
@@ -409,7 +426,8 @@ Páginas) and **Admin**.
 - **Páginas** has one card per page, in the order of the site's menu: Capa e contatos (the home page settings, the
   radio's stations, contacts), Agenda, Radar Cultural, Backstage, Catálogo cultural and Fotos (the text under each
   page's title, one form per page; left empty, the page has none; the Agenda's also has the texts of its highlights strip),
-  Sobre and Contrate.
+  Sobre (the team and the page's texts) and Contrate. In the preview of Sobre, the person
+  being edited comes to the front of the pile.
 - **Post da agenda** (Agenda → Post para o Instagram) turns the events of a date range into the "Agenda
   cultural" carousel the team posts on Instagram (see below).
 - **Drafts** survive reloads and closing the tab: data and staged images are kept in IndexedDB, and so is a

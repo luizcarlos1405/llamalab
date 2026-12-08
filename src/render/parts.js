@@ -4,18 +4,10 @@
 
 import { esc, fmtShort, fmtHours, WEEKDAYS_SHORT, weekday, parseDate, monthLabel, MONTHS_SHORT, excerpt, stripMarkdown, splitList, commaList, waLink, formatPhone, slugify, eventEnd, hash, spotifyPlaylistId } from '../util.js';
 import { symbols, lockup, wordmark, llama, llamaUse, ring } from './svg.js';
-import { IMAGE_SLOTS, PHOTOS } from '../config.js';
+import { IMAGE_SLOTS, PHOTOS, NAV } from '../config.js';
 import { regionOf } from '../places.js';
 
-export const NAV = [
-  { href: 'agenda/', label: 'Agenda', key: 'agenda' },
-  { href: 'radar-cultural/', label: 'Radar Cultural', key: 'noticias' },
-  { href: 'backstage/', label: 'Backstage', key: 'entrevistas' },
-  { href: 'catalogo-cultural/', label: 'Catálogo cultural', key: 'artistas' },
-  { href: 'fotos/', label: 'Fotos', key: 'fotos' },
-  { href: 'sobre/', label: 'Sobre', key: 'sobre' },
-  { href: 'contrate/', label: 'Contrate', key: 'contrate' },
-];
+export { NAV };
 
 export { symbols, llama, llamaUse, ring, wordmark, hash };
 
@@ -47,14 +39,21 @@ export function contactLink(P, message) {
 // line, at the big titles' line height, has its text in data-w too: site.css draws that part again,
 // in front of the line it reaches. OVER is accents and the ª of "3ª", and .hi has the title leave
 // them room above; UNDER, cedillas (.ced, room below) and the tails of commas, Qs and parentheses.
+// `red`: the parts of the text in red, separated by commas, with `attrs` on their words.
 const OVER = /[à-åè-ïñ-öù-ýªº]/i;
 const UNDER = /[ç,q()]/i;
-export function split(text, d = 0) {
+const bare = (w) => w.toLowerCase().replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '');
+export function split(text, d = 0, { red = '', attrs = '' } = {}) {
   const words = String(text || '').trim().split(/\s+/).filter(Boolean);
+  const lit = new Set();
+  for (const part of commaList(red).map((x) => x.split(/\s+/).map(bare))) {
+    const at = words.findIndex((_, i) => part.every((w, k) => w === bare(words[i + k] || '')));
+    if (at >= 0) part.forEach((_, k) => lit.add(at + k));
+  }
   return words.map((w, i) => {
-    const cls = `sw${OVER.test(w) ? ' hi' : ''}${/ç/i.test(w) ? ' ced' : ''}`;
+    const cls = `sw${OVER.test(w) ? ' hi' : ''}${/ç/i.test(w) ? ' ced' : ''}${lit.has(i) ? ' red' : ''}`;
     const again = OVER.test(w) || UNDER.test(w) ? ` data-w="${esc(w)}"` : '';
-    return `<span class="${cls}"${again} style="--i:${i}${d ? `;--d:${d}ms` : ''}"><span class="si">${esc(w)}</span></span>`;
+    return `<span class="${cls}"${again}${lit.has(i) ? attrs : ''} style="--i:${i}${d ? `;--d:${d}ms` : ''}"><span class="si">${esc(w)}</span></span>`;
   }).join(' ');
 }
 
@@ -66,11 +65,17 @@ const LETTERS = {
   N: 498, O: 487, P: 473, Q: 494, R: 477, S: 462, T: 396, U: 474, V: 470, W: 712, X: 484, Y: 447, Z: 411,
   1: 331, '.': 229, ',': 237, ':': 242, ';': 245, '!': 229, '’': 235, "'": 214, '(': 291, ')': 291, '-': 311, '–': 311,
   '&': 520, '#': 547, '@': 865, '%': 1057, '…': 708, '«': 579, '»': 579, Æ: 641, Œ: 650, '®': 675, '©': 675, '™': 925,
+  ' ': 234,
 };
+const plain = (text) => String(text || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase();
+const widthOf = (text) => [...text].reduce((sum, c) => sum + (LETTERS[c] || 500), 0);
 export function fit(...texts) {
-  const words = texts.join(' ').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().match(/[^\s–—-]+[–-]?/g) || [];
-  const widths = words.map((w) => [...w].reduce((sum, c) => sum + (LETTERS[c] || 500), 0));
-  return ` style="--word:${Math.max(1000, ...widths) / 1000}"`;
+  const words = plain(texts.join(' ')).match(/[^\s–—-]+[–-]?/g) || [];
+  return ` style="--word:${Math.max(1000, ...words.map(widthOf)) / 1000}"`;
+}
+// The same for texts that stay on one line each, the longest of them (the names on the Sobre page).
+export function widest(texts) {
+  return Math.max(1000, ...texts.map((t) => widthOf(plain(t).trim().replace(/\s+/g, ' ')))) / 1000;
 }
 
 // "Instalar o app": hidden until site.js finds the browser can install the site (or it's an
@@ -266,13 +271,13 @@ export function footer(P, { withCta = true } = {}) {
 
 // `focus`: where to crop when the box is another shape than the image, unless the image
 // has its own (a CSS object-position, chosen in the admin).
-export function img(P, image, { cls = '', eager = false, alt, focus: fallback = '' } = {}) {
+export function img(P, image, { cls = '', eager = false, alt, focus: fallback = '', attrs = '' } = {}) {
   if (!image || !image.src) return '';
   const dims = image.w && image.h ? ` width="${image.w}" height="${image.h}"` : '';
   const pos = image.focus || fallback;
   const focus = pos ? ` style="object-position:${esc(pos)}"` : '';
   // eager: the page's main picture, at the top; the browser fetches it before the rest
-  return `<img${cls ? ` class="${cls}"` : ''} src="${esc(P.src(image.src))}" alt="${esc(alt ?? image.alt ?? '')}"${dims}${focus} loading="${eager ? 'eager' : 'lazy'}"${eager ? ' fetchpriority="high"' : ''} decoding="async">`;
+  return `<img${cls ? ` class="${cls}"` : ''}${attrs} src="${esc(P.src(image.src))}" alt="${esc(alt ?? image.alt ?? '')}"${dims}${focus} loading="${eager ? 'eager' : 'lazy'}"${eager ? ' fetchpriority="high"' : ''} decoding="async">`;
 }
 
 export function llamaFallback() {

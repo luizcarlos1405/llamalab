@@ -43,7 +43,7 @@
 // (src/admin/richtext.js); `short: true` leaves out subtitles and images (an event's description).
 
 import { SPOTIFY_PLAYLIST, commaList } from './util.js';
-import { PHOTOS } from './config.js';
+import { PHOTOS, NAV, LIGHTS } from './config.js';
 import { MS_CITIES, REGIONS } from './places.js';
 
 const EVENT_TYPES = ['Show', 'Festa', 'Festival', 'Teatro', 'Sarau', 'Exposição', 'Feira', 'Oficina', 'Cinema', 'Dança', 'Circo', 'Literatura', 'Encontro'];
@@ -457,6 +457,8 @@ export const SINGLETONS = {
     fields: [PAGE_LEAD],
   },
 
+  // The team as a show's line-up (08/12/2026), then what the LLama is and does, then the way to
+  // Contrate, whose name and services come from that page's form.
   sobre: {
     name: 'sobre',
     file: 'data/sobre.json',
@@ -464,10 +466,42 @@ export const SINGLETONS = {
     route: 'sobre',
     imageDir: 'images/paginas',
     fields: [
-      { key: 'title', label: 'Título', type: 'text', required: true, maxLength: 40 },
-      { key: 'lead', label: 'Abertura', type: 'textarea', maxLength: 300 },
-      { key: 'image', label: 'Foto', type: 'image', slot: 'pagina' },
+      { key: 'title', label: 'Título', type: 'text', required: true, maxLength: 40, hint: 'Pequeno, em cima dos nomes. É também o nome da página na aba do navegador, na busca e nas prévias de link.' },
+      {
+        key: 'team', label: 'Equipe', type: 'repeater', itemLabel: 'Pessoa', max: 6,
+        hint: 'No palco, na ordem daqui: quem está na frente tem o nome aceso, o cartaz em cima da pilha e a luz na sua cor.',
+        fields: [
+          { key: 'name', label: 'Nome', type: 'text', required: true, maxLength: 28, placeholder: 'Nome e sobrenome' },
+          { key: 'roles', label: 'O que faz', type: 'text', maxLength: 90, placeholder: 'Designer, Fotógrafa', hint: 'Separe com vírgulas.' },
+          { key: 'poster', label: 'Cartaz', type: 'image', slot: 'cartaz', hint: 'Em pé, no tamanho de um post do Instagram (1080 × 1350): assim entra inteiro, sem corte.' },
+          { key: 'color', label: 'Cor do nome e da luz', type: 'choice', options: Object.entries(LIGHTS).map(([key, l]) => [key, l.name]) },
+        ],
+      },
+      { key: 'phrase', label: 'Frase grande', type: 'textarea', maxLength: 160 },
+      {
+        key: 'highlight', label: 'Em vermelho na frase', type: 'text', maxLength: 60, placeholder: 'as ruas, as redes',
+        hint: 'Opcional. Um ou mais trechos da frase, separados por vírgulas.', offPage: 'só aparece quando é um trecho da frase grande.',
+      },
+      { key: 'lead', label: 'Abertura', type: 'textarea', maxLength: 300, hint: 'Também vai nas prévias de link.' },
       { key: 'body', label: 'Texto', type: 'markdown' },
+      {
+        key: 'does', label: 'O que a gente faz', type: 'group',
+        fields: [
+          { key: 'title', label: 'Título', type: 'text', maxLength: 40, placeholder: 'O que a gente faz' },
+          {
+            key: 'items', label: 'Lista', type: 'repeater', itemLabel: 'Item', max: 8,
+            fields: [
+              { key: 'name', label: 'Nome', type: 'text', required: true, maxLength: 24, placeholder: 'Agenda cultural' },
+              { key: 'text', label: 'Descrição', type: 'textarea', maxLength: 160 },
+              {
+                key: 'page', label: 'Leva para', type: 'choice', options: NAV.filter((n) => n.key !== 'sobre').map((n) => [n.key, n.label]),
+                hint: 'A página que abre com um toque no item. Sem nenhuma marcada, ele não é um link.',
+              },
+            ],
+          },
+        ],
+      },
+      { key: 'call', label: 'Chamada para o Contrate', type: 'textarea', maxLength: 80, placeholder: 'E aí, já pensou em criar algo com a gente?', hint: 'No fim da página, com os serviços da página Contrate ao lado.' },
     ],
   },
 
@@ -482,7 +516,7 @@ export const SINGLETONS = {
       { key: 'lead', label: 'Abertura', type: 'textarea', maxLength: 300 },
       {
         key: 'services', label: 'Serviços', type: 'repeater', itemLabel: 'Serviço',
-        hint: 'Na capa aparecem só os nomes, em cartões que levam à descrição de cada um aqui. A abertura e a chamada final também vão para a capa.',
+        hint: 'Na capa e na página Sobre aparecem só os nomes, que levam à descrição de cada um aqui. A abertura e a chamada final também vão para a capa.',
         fields: [
           { key: 'title', label: 'Nome', type: 'text', required: true, maxLength: 50 },
           { key: 'text', label: 'Descrição', type: 'textarea', maxLength: 400 },
