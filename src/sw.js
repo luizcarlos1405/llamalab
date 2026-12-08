@@ -17,7 +17,7 @@ const BUILD = { version: 'dev', assets: '', media: [], files: [] }; // filled in
 const SCOPE = self.registration.scope; // the site's root, ending in "/"
 const ROOT = new URL(SCOPE).pathname;
 const PRE = `llamalab-pre-${BUILD.version}`; // the packs, one cache per version
-const PAGES = 'llamalab-pages'; // pages opened along the way
+const PAGES = 'llamalab-pages'; // pages opened along the way, and the design's pictures in them
 const IMAGES = 'llamalab-images'; // images seen along the way
 const META = 'llamalab-meta'; // which packs this device asked for, and when
 const KEEP = { pages: 60, images: 120 };
@@ -38,6 +38,10 @@ const mediaPath = (url) => {
   const host = HOSTS.find((m) => url.origin === m.origin && url.pathname.startsWith(m.pathname));
   return host ? url.pathname.slice(host.pathname.length) : null;
 };
+// The design's own pictures (Contrate's scenes). Unlike the content's, in images/, one can
+// change and keep its name. Their copies go with the pages', so they last as long as the page
+// that shows them: among the images', an album's photos would push them out.
+const isPicture = (path) => /^assets\/.+\.webp$/i.test(path);
 const FILES = BUILD.files.map((f) => ({ ...f, key: abs(f.u) }));
 const BY_KEY = new Map(FILES.map((f) => [f.key, f]));
 
@@ -109,7 +113,7 @@ async function remember(u) {
   const path = url.pathname.slice(ROOT.length);
   const isImage = path.startsWith('images/');
   const key = isImage ? abs(path) : pageKey(path);
-  if (key === abs('admin') || (!isImage && /\.(?!html$)[a-z0-9]+$/i.test(path))) return;
+  if (key === abs('admin') || (!isImage && !isPicture(path) && /\.(?!html$)[a-z0-9]+$/i.test(path))) return;
   const res = await fetch(url.href, { cache: 'force-cache', credentials: 'same-origin' });
   if (res.ok && res.type === 'basic' && !res.redirected) await keep(isImage ? IMAGES : PAGES, key, res, isImage ? KEEP.images : KEEP.pages);
 }
@@ -233,15 +237,20 @@ async function savedAt(url) {
 
 // CSS, scripts and fonts: the saved copy when it's this build's. Pages ask for site.css?v=<hash>,
 // and a page newer than this worker gets the network's; the admin's modules and the fonts have
-// no ?v= and come with the worker's build.
+// no ?v= and come with the worker's build. The pictures are only in the app's pack: in a tab
+// they come from the network, and a copy of each one seen stays for when there's none.
 async function asset(event, url, path) {
-  const saved = await match(PRE, abs(path));
+  const key = abs(path);
+  const saved = await match(PRE, key);
   const v = url.searchParams.get('v');
   if (saved && (!v || v === BUILD.assets)) return saved;
   try {
-    return await fetch(event.request);
+    const res = await fetch(event.request);
+    if (isPicture(path) && res.ok && res.type === 'basic') event.waitUntil(keep(PAGES, key, res.clone(), KEEP.pages));
+    return res;
   } catch (error) {
-    if (saved) return saved;
+    const copy = saved || (isPicture(path) && await match(PAGES, key));
+    if (copy) return copy;
     throw error;
   }
 }

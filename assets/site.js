@@ -1423,7 +1423,9 @@
       .then((reg) => {
         if (!reg || !reg.active) return;
         const images = $$('img').filter((im) => im.complete && im.naturalWidth).map((im) => im.currentSrc || im.src);
-        reg.active.postMessage({ type: 'seen', urls: [location.href, ...images] });
+        // and the ones the CSS asked for: the paper of Contrate's posters
+        const painted = performance.getEntriesByType('resource').filter((e) => e.initiatorType === 'css' && /\.webp$/.test(e.name)).map((e) => e.name);
+        reg.active.postMessage({ type: 'seen', urls: [location.href, ...painted, ...images] });
       })
       .catch(() => { /* no offline copy: the site works as before */ });
     if (d.readyState === 'complete') register();
