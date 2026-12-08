@@ -60,9 +60,11 @@ export function mediaUrl(path) {
   return `${MEDIA.base}/${String(path).split('/').map(encodeURIComponent).join('/')}`;
 }
 
-// The albums (Fotos). `max` photos per album; `mark`: the JPEG a visitor saves gets the
-// LLama Lab mark and the photographer's credit in a corner (assets/site.js), or not.
-export const PHOTOS = { max: 80, mark: false };
+// The albums (Fotos). `max` photos per album: only a guard against a whole memory card dropped
+// in by mistake. The admin, the album's page and its .zip were tested with 500; near 1000 the
+// viewer gets slow on weak phones. `mark`: the JPEG a visitor saves gets the LLama Lab mark and
+// the photographer's credit in a corner (assets/site.js), or not.
+export const PHOTOS = { max: 500, mark: false };
 
 // Images are resized to the largest box they're shown in on the site, times
 // IMAGE_DPR, and saved as WebP. `cover` slots are cropped to the box's aspect

@@ -198,7 +198,7 @@ US$ 0.015 per GB a month, with free traffic. The repository only has the data.
 
 ## Fotos
 
-The team's coverage of the events, one album per event (30 to 50 photos), for the public to find themselves,
+The team's coverage of the events, one album per event (usually 30 to 50 photos), for the public to find themselves,
 save the photos and post them on Instagram. Albums stay on the site for good, like the events.
 
 - **`/fotos/`:** the albums, newest first, by month, with a filter by type of event. Each album is a pile of three of
@@ -228,9 +228,9 @@ save the photos and post them on Instagram. Albums stay on the site for good, li
   photo, even in an album of 3 or 4, and reads "Ver o álbum" when the strip shows them all (`stripEnd()` in
   `src/render/pages.js`). In the agenda's "Já rolou", an event with an album shows its photo count, in red.
 - **Sizes:** each photo is saved 1080 px wide at most (what Instagram shows; a 2:3 portrait goes to 1620 px tall),
-  about 100 to 300 KB as WebP, plus a small copy (440 px tall) for the rows: about 6 to 15 MB an album.
+  about 100 to 300 KB as WebP, plus a small copy (440 px tall) for the rows: about 6 to 15 MB for 50 photos.
 - **In the admin:** the Fotos tab. Picking the event from the agenda fills in the album's name, date, place and type.
-  The photos go in at once (up to 80, `PHOTOS.max`), in the order of their file names; each is resized on the
+  The photos go in at once (up to 500, `PHOTOS.max`), in the order of their file names; each is resized on the
   device and goes up while the editor fills in the rest, with how it's doing on its square (up, going up, waiting,
   or failed with a retry). Dragging reorders them (the arrows too, on phones); a tap picks the cover or takes one
   out. An album only publishes once its photos are up, and needs the bucket (see above).

@@ -202,8 +202,8 @@
   const ICON_SEND = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7M16 7l-4-4-4 4M12 3v12"/></svg>';
   const vw = { el: null, album: null, items: [], i: 0, pushed: false, back: null, closing: false };
   let offHash = null;
-  const nn = (n) => String(n).padStart(2, '0');
-  const fileName = (album, n) => `llamalab-${album.album || 'foto'}-${nn(n)}.jpg`;
+  // numbered with as many digits as the album's last photo, so any program lists them in order
+  const fileName = (album, n) => `llamalab-${album.album || 'foto'}-${String(n).padStart(album.digits || 2, '0')}.jpg`;
 
   // The photo as a JPEG (a File, ready to share or download), with the LLama Lab mark when the
   // site asks for it (src/config.js PHOTOS.mark).
@@ -788,7 +788,7 @@
     const grid = $('.jg');
     if (!grid) return;
     const items = $$('a[data-n]', grid).map((a) => ({ full: a.href, thumb: $('img', a).getAttribute('src'), w: +a.dataset.w || 3, h: +a.dataset.h || 2, n: +a.dataset.n }));
-    const album = { ...grid.dataset };
+    const album = { ...grid.dataset, digits: Math.max(2, String(items.length).length) };
     grid.addEventListener('click', (e) => {
       const a = e.target.closest('a[data-n]');
       if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
