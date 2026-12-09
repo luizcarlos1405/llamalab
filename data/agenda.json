@@ -599,6 +599,58 @@
     "sponsored": false
   },
   {
+    "id": "domingo-do-samba-2026-12-13",
+    "title": "Domingo do Samba",
+    "category": "show",
+    "date": "2026-12-13",
+    "time": "17:00",
+    "endTime": "",
+    "endDate": "",
+    "venue": "N'Escritório Conveniência",
+    "address": "",
+    "city": "Dourados",
+    "price": "",
+    "lineup": "Soul Samba",
+    "summary": "",
+    "description": "Vem sambar com a gente nesse domingo! 😍\nA partir das 17 horas, esperamos você aqui N’Escritório!\nSoul Samba, cerveja gelada, espetinho e muita animação pra começar a semana do melhor jeito 🍻\n📆 13/12\n🕢 17 horas\n📍 Rua Projetada E, 75, Cohab 2, Dourados-MS",
+    "image": {
+      "src": "images/agenda/domingo-do-samba-ts25.webp",
+      "alt": "Flyer de Domingo do Samba",
+      "w": 1080,
+      "h": 1350
+    },
+    "link": "",
+    "linkLabel": "",
+    "featured": false,
+    "sponsored": false
+  },
+  {
+    "id": "two-sessions-de-verao-2026-12-13",
+    "title": "Two sessions de Verão",
+    "category": "Show",
+    "date": "2026-12-13",
+    "time": "19:00",
+    "endTime": "",
+    "endDate": "",
+    "venue": "Twoco Bar in Conveniência",
+    "address": "",
+    "city": "Dourados",
+    "price": "",
+    "lineup": "Fino do Fino",
+    "summary": "",
+    "description": "A TWO SESSIONS DE VERÃO VAI FICAR AINDA MAIS ESPECIAL! ☀️🍻\nDiretamente de Campo Grande, a banda Fino do Fino chega com um repertório diferenciado repleto de classicos e astral lá em cima, trazendo muita música boa e energia contagiante para mais uma edição da nossa Two Sessions de Verão! 🎶\nPrepare-se para mais uma noite de encontros, cerveja gelada e boas vibrações.\n🎟️ Os ingressos podem ser adquiridos via Meaple ou diretamente no local do evento.",
+    "image": {
+      "src": "images/agenda/two-sessions-de-verao-90n0.webp",
+      "alt": "Flyer de Two sessions de Verão",
+      "w": 1024,
+      "h": 1344
+    },
+    "link": "",
+    "linkLabel": "",
+    "featured": false,
+    "sponsored": false
+  },
+  {
     "id": "frequency-2026-12-19",
     "title": "Frequency",
     "category": "Festa",
