@@ -1350,6 +1350,29 @@
     "author": "Kati Duarte"
   },
   {
+    "id": "operarios-do-groove",
+    "name": "Operários do Groove",
+    "role": "Banda Independente",
+    "area": "Música",
+    "date": "2026-12-09",
+    "photo": {
+      "src": "images/artistas/operarios-do-groove-3l83.webp",
+      "alt": "Retrato de Operários do Groove",
+      "w": 910,
+      "h": 1138
+    },
+    "summary": "",
+    "body": "A Operários do Groove é uma banda independente de Dourados, Mato Grosso do Sul. Formado por Lumacê (voz e teclado), Igor Além (voz e guitarra), Marcão (contrabaixo), Juanito (bateria) e Du (percussão e sopro), o grupo ganhou destaque na região ao apostar na experimentação sonora e em uma identidade musical própria, marcada por arranjos envolventes.\n\nO estilo da banda mistura groove, rock, swing e diversos ritmos da música brasileira, resultando em um repertório altamente dançante. Em suas apresentações, o quarteto interpreta canções de grandes nomes contemporâneos e nacionais, como BaianaSystem, Liniker, Vivendo do Ócio e Seu Pereira e o Coletivo 401, além de promover shows temáticos especiais, como o \"CarnaGroove\" e o \"Especial MS\".\n\nCom forte presença na cena cultural douradense, a Operários do Groove é figura frequente em casas noturnas e bares da cidade, além de integrar a programação de importantes eventos públicos e feiras criativas locais.",
+    "video": "",
+    "links": [
+      {
+        "label": "Instagram",
+        "url": "https://www.instagram.com/operariosdogroove/"
+      }
+    ],
+    "author": ""
+  },
+  {
     "id": "p-v-sanches",
     "name": "P. V. Sanches",
     "role": "Produtor musical, guitarrista e professor de musica",
