@@ -651,6 +651,32 @@
     "sponsored": false
   },
   {
+    "id": "noelscritorio-2026-12-18",
+    "title": "NoelScritório",
+    "category": "Show",
+    "date": "2026-12-18",
+    "time": "19:00",
+    "endTime": "",
+    "endDate": "",
+    "venue": "",
+    "address": "",
+    "city": "Dourados",
+    "price": "Grátis",
+    "lineup": "Chimichangas",
+    "summary": "",
+    "description": "ENTÃO É NATAL CHIMICHANGUERS!!🎄\nE pra comemorar essa data tão especial, estaremos presenteando vocês com um show na N’Eescritorio Conveniencia!! Dia 18/12, à partir das 19h, vem curtir a NoelScritório com a gente!\nAh, e só pra avisar: esse é o último changas do ano ein!? Anota na agenda e não mosca!🐶🎅🎄",
+    "image": {
+      "src": "images/agenda/noelscritorio-nptd.webp",
+      "alt": "Flyer de NoelScritório",
+      "w": 1050,
+      "h": 1400
+    },
+    "link": "",
+    "linkLabel": "",
+    "featured": false,
+    "sponsored": false
+  },
+  {
     "id": "frequency-2026-12-19",
     "title": "Frequency",
     "category": "Festa",
