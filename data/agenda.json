@@ -729,6 +729,32 @@
     "sponsored": false
   },
   {
+    "id": "batuque-2026-12-19",
+    "title": "Batuque",
+    "category": "Feira",
+    "date": "2026-12-19",
+    "time": "17:00",
+    "endTime": "",
+    "endDate": "",
+    "venue": "Centro de Convenções Antônio Tonani",
+    "address": "",
+    "city": "Dourados",
+    "price": "Grátis",
+    "lineup": "",
+    "summary": "",
+    "description": "Uma feira mensal que mistura música boa, comida, arte e gente que faz acontecer!",
+    "image": {
+      "src": "images/agenda/batuque-l4qw.webp",
+      "alt": "Flyer de Batuque",
+      "w": 1058,
+      "h": 1400
+    },
+    "link": "",
+    "linkLabel": "",
+    "featured": false,
+    "sponsored": false
+  },
+  {
     "id": "covernation-2026-12-19",
     "title": "Covernation",
     "category": "Show",
