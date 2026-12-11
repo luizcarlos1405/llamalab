@@ -443,6 +443,32 @@
     "sponsored": false
   },
   {
+    "id": "pub-insano-2026-12-11",
+    "title": "Pub Insano",
+    "category": "Show",
+    "date": "2026-12-11",
+    "time": "20:00",
+    "endTime": "",
+    "endDate": "",
+    "venue": "Nego Long Bar",
+    "address": "",
+    "city": "Dourados",
+    "price": "",
+    "lineup": "Dagata",
+    "summary": "",
+    "description": "Show de pop rock com Dagata, gastronomia e a presença confirmada dos membros do Insanos Moto Clube - Divisão Dourados MS.",
+    "image": {
+      "src": "images/agenda/pub-insano-b4op.webp",
+      "alt": "Flyer de Pub Insano",
+      "w": 895,
+      "h": 921
+    },
+    "link": "https://www.instagram.com/nego_long_bar/",
+    "linkLabel": "Mais Informações",
+    "featured": false,
+    "sponsored": false
+  },
+  {
     "id": "my-chemical-romance-2026-12-11",
     "title": "My Chemical Romance",
     "category": "Show",
