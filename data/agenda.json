@@ -443,6 +443,32 @@
     "sponsored": false
   },
   {
+    "id": "19-encontro-nacional-de-confraternizacao-e-vivencia-na-capoeira-2026-12-11",
+    "title": "19º Encontro Nacional de Confraternização e Vivência na Capoeira",
+    "category": "Encontro",
+    "date": "2026-12-11",
+    "time": "19:30",
+    "endTime": "",
+    "endDate": "2026-12-13",
+    "venue": "Associação de Capoeira Baiana",
+    "address": "",
+    "city": "Dourados",
+    "price": "Grátis",
+    "lineup": "Mestres de Goiás, São Paulo, Paraná, Mato Grosso do Sul.",
+    "summary": "",
+    "description": "Organizado pela Associação de Capoeira Baiana, acontece de 11 a 13 de Dezembro de 2026, o 19º Encontro Nacional de Confraternização e Vivência na Capoeira, com a participação de Mestres de Goiás, São Paulo, Paraná e Mato Grosso do Sul.\n\nO evento é aberto para toda a comunidade.",
+    "image": {
+      "src": "images/agenda/19-encontro-nacional-de-confraternizacao-sepw.webp",
+      "alt": "Flyer de 19º Encontro Nacional de Confraternização e Vivência na Capoeira",
+      "w": 1120,
+      "h": 1400
+    },
+    "link": "https://www.instagram.com/p/Dgv1QvYBi0w/",
+    "linkLabel": "Mais Informações",
+    "featured": true,
+    "sponsored": false
+  },
+  {
     "id": "pub-insano-2026-12-11",
     "title": "Pub Insano",
     "category": "Show",
