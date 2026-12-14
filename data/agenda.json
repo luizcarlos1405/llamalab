@@ -792,7 +792,7 @@
     "address": "",
     "city": "Dourados",
     "price": "Grátis",
-    "lineup": "",
+    "lineup": "Lumacê",
     "summary": "",
     "description": "Uma feira mensal que mistura música boa, comida, arte e gente que faz acontecer!",
     "image": {
@@ -801,8 +801,8 @@
       "w": 1058,
       "h": 1400
     },
-    "link": "",
-    "linkLabel": "",
+    "link": "https://www.instagram.com/p/DgqXksJttUJ/",
+    "linkLabel": "Mais Informações",
     "featured": false,
     "sponsored": false
   },
