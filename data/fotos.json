@@ -1,5 +1,726 @@
 [
   {
+    "id": "19-encontro-nacional-de-confraternizacao-e-vivencia-na-capoeira-2026-12-11",
+    "event": "19-encontro-nacional-de-confraternizacao-e-vivencia-na-capoeira-2026-12-11",
+    "title": "19º Encontro Nacional de Confraternização e Vivência na Capoeira",
+    "date": "2026-12-11",
+    "venue": "Associação de Capoeira Baiana",
+    "category": "Encontro",
+    "photographer": "Tati Espindola",
+    "instagram": "@tatiespindola",
+    "photos": [
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-ypq1ne.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-ypq1ne-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-94fosm.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-94fosm-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-etsau7.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-etsau7-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-z5kyuv.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-z5kyuv-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-uiqxx7.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-uiqxx7-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-70jpyu.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-70jpyu-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-tj1viw.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-tj1viw-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-0n3iso.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-0n3iso-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-pwcmhc.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-pwcmhc-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-4ti734.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-4ti734-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-ilnk7r.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-ilnk7r-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-2smdau.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-2smdau-mini.webp",
+        "w": 1080,
+        "h": 720
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-0c4u1t.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-0c4u1t-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-0znrgq.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-0znrgq-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-l9sw7d.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-l9sw7d-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-0ec1uc.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-0ec1uc-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-dwxcy5.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-dwxcy5-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-1th7yw.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-1th7yw-mini.webp",
+        "w": 1080,
+        "h": 720
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-4nadk9.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-4nadk9-mini.webp",
+        "w": 1080,
+        "h": 720
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-fs7uvu.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-fs7uvu-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-yyp9bu.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-yyp9bu-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-3xj5rg.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-3xj5rg-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-fcdduj.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-fcdduj-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-9cnz5a.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-9cnz5a-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-3c85ib.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-3c85ib-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-8m2ssa.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-8m2ssa-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-xt5ekg.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-xt5ekg-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-t4nno0.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-t4nno0-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-g77llc.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-g77llc-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-j508u0.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-j508u0-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-r1xhyf.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-r1xhyf-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-r09qb5.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-r09qb5-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-arq0h1.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-arq0h1-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-n9btf0.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-n9btf0-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-jwjqt0.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-jwjqt0-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-uty0by.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-uty0by-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-cvuknu.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-cvuknu-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-1mclzf.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-1mclzf-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-fzlrj2.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-fzlrj2-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-rd2o87.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-rd2o87-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-pufy00.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-pufy00-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-yu5syu.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-yu5syu-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-shzqxp.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-shzqxp-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-baxurg.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-baxurg-mini.webp",
+        "w": 1080,
+        "h": 720
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-ejsf5u.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-ejsf5u-mini.webp",
+        "w": 1080,
+        "h": 659
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-i9js8z.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-i9js8z-mini.webp",
+        "w": 1080,
+        "h": 720
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-xogps9.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-xogps9-mini.webp",
+        "w": 1080,
+        "h": 720
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-g88x6r.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-g88x6r-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-n5yb1p.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-n5yb1p-mini.webp",
+        "w": 1080,
+        "h": 720
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-cw0z1u.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-cw0z1u-mini.webp",
+        "w": 1080,
+        "h": 720
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-v5n1px.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-v5n1px-mini.webp",
+        "w": 1080,
+        "h": 720
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-7v7s77.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-7v7s77-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-2ad8tr.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-2ad8tr-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-9f5hg8.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-9f5hg8-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-yti2dy.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-yti2dy-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-fut3jj.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-fut3jj-mini.webp",
+        "w": 1080,
+        "h": 720
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-uqxp3x.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-uqxp3x-mini.webp",
+        "w": 1080,
+        "h": 720
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-lazzkd.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-lazzkd-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-r04mno.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-r04mno-mini.webp",
+        "w": 1080,
+        "h": 720
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-smsbvo.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-smsbvo-mini.webp",
+        "w": 1080,
+        "h": 720
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-s9anqm.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-s9anqm-mini.webp",
+        "w": 1080,
+        "h": 720
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-1pz96g.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-1pz96g-mini.webp",
+        "w": 1080,
+        "h": 720
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-x71sqp.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-x71sqp-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-p9tpxk.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-p9tpxk-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-o1pmvp.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-o1pmvp-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-6o41g6.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-6o41g6-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-fanfym.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-fanfym-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-slijmq.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-slijmq-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-jy77pu.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-jy77pu-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-kxn9s4.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-kxn9s4-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-bfx0w1.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-bfx0w1-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-ayjk49.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-ayjk49-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-1wscak.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-1wscak-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-ys9gpr.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-ys9gpr-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-cav7nk.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-cav7nk-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-a5ciqv.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-a5ciqv-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-y6se55.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-y6se55-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-e32sv0.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-e32sv0-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-0yq5rj.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-0yq5rj-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-wkz6mr.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-wkz6mr-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-afm9qd.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-afm9qd-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-4ofbud.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-4ofbud-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-tvtgjs.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-tvtgjs-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-ovyn7x.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-ovyn7x-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-szbnlp.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-szbnlp-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-9alepc.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-9alepc-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-qqwukv.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-qqwukv-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-muppaa.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-muppaa-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-mdteqq.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-mdteqq-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-q68gun.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-q68gun-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-r5377j.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-r5377j-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-zaev5h.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-zaev5h-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-i2ua76.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-i2ua76-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-c84gkc.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-c84gkc-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-nrc7k0.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-nrc7k0-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-2wlau5.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-2wlau5-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-t8gaqp.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-t8gaqp-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-k6vomw.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-k6vomw-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-2um4f8.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-2um4f8-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-4xsbgi.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-4xsbgi-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-0pvpdo.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-0pvpdo-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-exreb9.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-exreb9-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-ezvqjc.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-ezvqjc-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-iyufs2.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-iyufs2-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-dri9ae.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-dri9ae-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-hf4tar.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-hf4tar-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-so2zow.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-so2zow-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-bqcbxx.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-bqcbxx-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-gcbrdd.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-gcbrdd-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-2uvsxf.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-2uvsxf-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-cw5jpi.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-cw5jpi-mini.webp",
+        "w": 1080,
+        "h": 720
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-gjwuov.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-gjwuov-mini.webp",
+        "w": 1080,
+        "h": 720
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-28b8o3.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-28b8o3-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-ahqq0p.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-ahqq0p-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-2hcokj.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-2hcokj-mini.webp",
+        "w": 1080,
+        "h": 1620
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-b6o9lp.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-b6o9lp-mini.webp",
+        "w": 1080,
+        "h": 720
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-xaj86j.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-xaj86j-mini.webp",
+        "w": 1080,
+        "h": 720
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-cc42hu.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-cc42hu-mini.webp",
+        "w": 1080,
+        "h": 720
+      }
+    ],
+    "cover": "images/fotos/19-encontro-nacional-de-confraternizacao-4nadk9.webp"
+  },
+  {
     "id": "eita-pega-2026-12-06",
     "event": "eita-pega-2026-12-06",
     "title": "Eita pega!",
