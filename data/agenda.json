@@ -833,6 +833,32 @@
     "sponsored": false
   },
   {
+    "id": "pagode-entre-amigos-2026-12-19",
+    "title": "Pagode entre amigos",
+    "category": "Show",
+    "date": "2026-12-19",
+    "time": "21:00",
+    "endTime": "",
+    "endDate": "",
+    "venue": "Bar entre amigos",
+    "address": "",
+    "city": "Dourados",
+    "price": "",
+    "lineup": "João Camaleão, Crys Lopes",
+    "summary": "",
+    "description": "Pagode com João Camaleão e Crys Lopes no Bar Entre Amigos, as primeiras 100 pessoas da lista tem entrada GRÁTIS!",
+    "image": {
+      "src": "images/agenda/pagode-entre-amigos-ezxj.webp",
+      "alt": "Flyer de Pagode entre amigos",
+      "w": 1080,
+      "h": 1350
+    },
+    "link": "",
+    "linkLabel": "",
+    "featured": false,
+    "sponsored": false
+  },
+  {
     "id": "white-party-2026-12-19",
     "title": "White Party",
     "category": "Festa",
