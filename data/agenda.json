@@ -885,6 +885,32 @@
     "sponsored": false
   },
   {
+    "id": "reveillon-2027-2026-12-31",
+    "title": "Réveillon 2027",
+    "category": "Festa",
+    "date": "2026-12-31",
+    "time": "20:00",
+    "endTime": "02:00",
+    "endDate": "2026-01-01",
+    "venue": "Boutique'in",
+    "address": "",
+    "city": "Dourados",
+    "price": "",
+    "lineup": "Big Louis Band, Kiko e Banda",
+    "summary": "",
+    "description": "✨ A VIRADA DE 2027 É NO BOUTIQUE’IN! 🥂\nCelebre a chegada de um novo ano com muita música ao vivo, boa gastronomia e momentos inesquecíveis ao lado de pessoas especiais!\n🎸 Atrações da noite:\n• Big Louis Band — Rock, Blues e Funk Rock\n• Kico e Banda — Pop Rock e Rock\n📅 31 de dezembro\n🕗 Das 20h às 02h\nBistrôs e mesas disponíveis para você celebrar com conforto, além de espumante de boas-vindas para brindar aos novos começos!\n🎟️ Para mais informações e aquisição de ingressos, acesse bipu.io.\nEsperamos você para uma virada inesquecível!\nBeba com moderação.",
+    "image": {
+      "src": "images/agenda/reveillon-2027-v27e.webp",
+      "alt": "Flyer de Réveillon 2027",
+      "w": 1120,
+      "h": 1388
+    },
+    "link": "https://www.instagram.com/p/Dg28cKpxLLZ/",
+    "linkLabel": "Mais Informações",
+    "featured": false,
+    "sponsored": false
+  },
+  {
     "id": "reveillon-2027-01-01",
     "title": "Reveillon",
     "category": "Festa",
