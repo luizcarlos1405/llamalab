@@ -716,9 +716,15 @@
         "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-cc42hu-mini.webp",
         "w": 1080,
         "h": 720
+      },
+      {
+        "src": "images/fotos/19-encontro-nacional-de-confraternizacao-ezte8z.webp",
+        "thumb": "images/fotos/19-encontro-nacional-de-confraternizacao-ezte8z-mini.webp",
+        "w": 1080,
+        "h": 720
       }
     ],
-    "cover": "images/fotos/19-encontro-nacional-de-confraternizacao-4nadk9.webp"
+    "cover": "images/fotos/19-encontro-nacional-de-confraternizacao-ezte8z.webp"
   },
   {
     "id": "eita-pega-2026-12-06",
