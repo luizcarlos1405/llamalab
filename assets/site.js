@@ -133,6 +133,11 @@
   // the site opened as an installed app (from the home screen), not in a browser tab
   const installed = () => matchMedia('(display-mode: standalone), (display-mode: fullscreen), (display-mode: minimal-ui), (display-mode: window-controls-overlay)').matches || navigator.standalone === true;
 
+  // The installed app stays upright, as its manifest asks. Asked here too: an app installed
+  // before the manifest said so keeps turning until Android updates it. Browsers refuse it
+  // where they don't allow it (a tab, a computer, an iPhone), and nothing changes there.
+  if (installed() && screen.orientation && screen.orientation.lock) screen.orientation.lock('portrait').catch(() => { /* refused: the manifest's line is what holds */ });
+
   /* Installing: where the browser can install the site (Chrome, Edge, Samsung Internet), a
      quiet "Instalar o app" at the end of the phone menu and in the footer. iPhones have no
      install button for sites, so there the same button shows the way through Compartilhar. */

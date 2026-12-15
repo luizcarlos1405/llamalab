@@ -63,7 +63,9 @@ export function renderSite(data, opts) {
 // the pencil button): a second app whose pages sit inside this one's (/admin) can't be
 // installed on Android, where the installed site claims every address under its scope.
 // Browsers read the id from the domain's root, so it's the site's path: /llamalab/ on
-// github.io, / on its own domain.
+// github.io, / on its own domain. Installed, it stays upright: Android's browsers turn an
+// installed app only the ways its manifest allows (iPhones ignore it). A browser tab still
+// turns with the phone: no page can stop that.
 function manifests(ctx) {
   const root = new URL(`${ctx.siteUrl}/`).pathname;
   const icon = (size, purpose = 'any') => ({ src: `assets/icons/site-${purpose === 'maskable' ? 'maskable-' : ''}${size}.png`, sizes: `${size}x${size}`, type: 'image/png', purpose });
@@ -78,6 +80,7 @@ function manifests(ctx) {
     lang: 'pt-BR',
     dir: 'ltr',
     display: 'standalone',
+    orientation: 'portrait',
     background_color: '#0a0a0a',
     theme_color: '#0a0a0a',
     categories: ['entertainment', 'music', 'news'],
