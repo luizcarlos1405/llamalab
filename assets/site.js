@@ -304,7 +304,7 @@
     el.setAttribute('aria-modal', 'true');
     el.innerHTML = `<div class="vw-top"><p class="vw-n" aria-live="polite"><b></b><span></span></p><button class="vw-x" type="button" aria-label="Fechar">×</button></div>
   <div class="vw-stage"><div class="vw-track"></div><button class="vw-prev" type="button" aria-label="Foto anterior">←</button><button class="vw-next" type="button" aria-label="Próxima foto">→</button><p class="vw-msg" role="status" hidden></p></div>
-  <div class="vw-foot"><div class="vw-cred"></div><div class="vw-film" aria-hidden="true"></div><div class="vw-act"><button class="btn btn-solid" type="button" data-save>${ICON_SAVE} Salvar foto</button><button class="btn btn-ghost sh" type="button" data-send aria-label="Compartilhar a foto">${ICON_SEND}<span>Compartilhar</span></button></div></div>`;
+  <div class="vw-foot"><div class="vw-cred"></div><div class="vw-film" aria-hidden="true"></div><div class="vw-act"><button class="btn btn-solid" type="button" data-save aria-label="Salvar foto">${ICON_SAVE}<span>Salvar foto</span></button><button class="btn btn-ghost sh" type="button" data-send aria-label="Compartilhar a foto">${ICON_SEND}<span>Compartilhar</span></button></div></div>`;
     d.body.append(el);
     $('.vw-x', el).addEventListener('click', () => closeViewer());
     $('.vw-prev', el).addEventListener('click', () => show(vw.i - 1));
@@ -423,7 +423,8 @@
     figs.forEach((f, k) => f.classList.toggle('on', k === vw.i));
     $('.vw-track', el).style.setProperty('--i', vw.i);
     $('.vw-n b', el).textContent = item.n;
-    $('.vw-n span', el).textContent = `de ${n}${album.title ? ` · ${album.title}` : ''}`;
+    // the album's title apart: held sideways, only "de 119" stays (site.css)
+    $('.vw-n span', el).innerHTML = `de ${n}${album.title ? `<span class="vw-alb"> · ${escHtml(album.title)}</span>` : ''}`;
     $('.vw-prev', el).disabled = vw.i === 0;
     $('.vw-next', el).disabled = vw.i === n - 1;
     for (const k of [vw.i, vw.i + 1, vw.i - 1, vw.i + 2]) load(k);
@@ -441,7 +442,9 @@
     el.setAttribute('aria-label', `Fotos: ${album.title || ''}`);
     $('.vw-track', el).innerHTML = items.map((it) => `<figure><img alt="Foto ${it.n} de ${items.length}" width="${it.w}" height="${it.h}" decoding="async"></figure>`).join('');
     const ig = album.handle ? ` · <a href="https://instagram.com/${encodeURIComponent(album.handle)}" target="_blank" rel="noopener">@${escHtml(album.handle)}</a>` : '';
-    $('.vw-cred', el).innerHTML = `${album.credit || ig ? `<b>Foto${album.credit ? `: ${escHtml(album.credit)}` : ''}${ig}</b>` : ''}${escHtml([album.title, album.when, album.venue].filter(Boolean).join(' · '))}<p class="vw-tip">Postou? Marca a @llama.etc <span class="st">✺</span></p>`;
+    // the album, date and place apart from the credit: held sideways, only the credit stays (site.css)
+    const where = [album.title, album.when, album.venue].filter(Boolean).join(' · ');
+    $('.vw-cred', el).innerHTML = `${album.credit || ig ? `<b>Foto${album.credit ? `: ${escHtml(album.credit)}` : ''}${ig}</b>` : ''}${where ? `<span class="vw-where">${escHtml(where)}</span>` : ''}<p class="vw-tip">Postou? Marca a @llama.etc <span class="st">✺</span></p>`;
     el.hidden = false;
     $('.vw-stage', el).classList.toggle('zoomed', pageZoomed()); // the album's page may be zoomed in already
     html.classList.add('vw-open');

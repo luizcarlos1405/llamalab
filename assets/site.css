@@ -1275,6 +1275,28 @@ a:hover .pile .p3,a:focus-visible .pile .p3{transform:rotate(10deg) translate(11
   /* Compartilhar round, as the album's own (.btn.sh): with both labels they don't fit below ~365 px */
   .vw-act .btn.sh{flex:0 0 50px}
 }
+/* a phone held sideways: the photo takes the whole height. The number and the credit on the left,
+   ×, Salvar foto and Compartilhar (round) on the right; the album's title, the date and place,
+   and the arrows stay out (a swipe goes to the next photo) */
+@media (orientation:landscape) and (max-height:500px){
+  .vw{--vl:clamp(112px,18vw,190px);grid-template-columns:var(--vl) minmax(0,1fr) 82px;grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"n stage x" ". stage ." "cred stage act"}
+  .vw-top,.vw-foot{display:contents}
+  .vw-n{grid-area:n;flex-direction:column;align-items:flex-start;gap:8px;padding:16px 0 0 18px}
+  .vw-n .vw-alb{display:none}
+  .vw-x{grid-area:x;justify-self:center;margin-top:14px}
+  .vw-stage{grid-area:stage}
+  .vw-track{--vs:100%;--vg:14px}
+  .vw-track figure{padding:10px 0}
+  .vw-track img{border-radius:10px}
+  .vw-track figure:not(.on){opacity:.35}
+  .vw-prev,.vw-next,.vw-film{display:none}
+  .vw-cred{grid-area:cred;align-self:end;padding:0 10px 16px 18px;font-size:13px;line-height:1.35}
+  .vw-cred .vw-where{display:none}
+  .vw-tip{font-size:10.5px;letter-spacing:.12em}
+  .vw-act{grid-area:act;flex-direction:column;align-items:center;gap:10px;padding-bottom:max(16px,env(safe-area-inset-bottom))}
+  .vw-act .btn,.vw-act .btn.sh{width:50px;padding:0;flex:0 0 auto}
+  .vw-act .btn span{display:none}
+}
 
 /* RESPONSIVE */
 @media (max-width:1100px){
