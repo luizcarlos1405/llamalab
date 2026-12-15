@@ -295,7 +295,7 @@
     el.setAttribute('aria-modal', 'true');
     el.innerHTML = `<div class="vw-top"><p class="vw-n" aria-live="polite"><b></b><span></span></p><button class="vw-x" type="button" aria-label="Fechar">×</button></div>
   <div class="vw-stage"><div class="vw-track"></div><button class="vw-prev" type="button" aria-label="Foto anterior">←</button><button class="vw-next" type="button" aria-label="Próxima foto">→</button><p class="vw-msg" role="status" hidden></p></div>
-  <div class="vw-foot"><div class="vw-cred"></div><div class="vw-film" aria-hidden="true"></div><div class="vw-act"><button class="btn btn-solid" type="button" data-save>${ICON_SAVE} Salvar foto</button><button class="btn btn-ghost" type="button" data-send>${ICON_SEND} Compartilhar</button></div></div>`;
+  <div class="vw-foot"><div class="vw-cred"></div><div class="vw-film" aria-hidden="true"></div><div class="vw-act"><button class="btn btn-solid" type="button" data-save>${ICON_SAVE} Salvar foto</button><button class="btn btn-ghost sh" type="button" data-send aria-label="Compartilhar a foto">${ICON_SEND}<span>Compartilhar</span></button></div></div>`;
     d.body.append(el);
     $('.vw-x', el).addEventListener('click', () => closeViewer());
     $('.vw-prev', el).addEventListener('click', () => show(vw.i - 1));
