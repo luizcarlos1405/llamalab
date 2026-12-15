@@ -2,7 +2,7 @@
 
 import { esc, excerpt } from '../util.js';
 import { MEDIA } from '../config.js';
-import { nav, footer, symbols, radio } from './parts.js';
+import { nav, appInvite, footer, symbols, radio } from './parts.js';
 
 // The one inline script, before the first paint: marks that JS runs, and applies the
 // lighter effects a slow device was found to need (site.js decides and remembers it;
@@ -92,6 +92,7 @@ ${opts.head || ''}
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 ${symbols}
 ${nav(P, opts.current)}
+${appInvite(P)}
 <div id="pagina">
 ${opts.before || ''}
 <main id="conteudo">

@@ -101,6 +101,22 @@ export function nav(P, current = '') {
 </div>`;
 }
 
+// The strip under the nav that invites to install the app (designs/21-instalar): site.js shows it
+// when the visitor has looked around a little, where the browser can install the site. Its texts
+// are the team's (Capa e contatos → Convite para instalar o app): one line for touch screens and
+// one for computers, of which site.css shows one. Its Instalar is the menu's button (.install).
+// It comes after the nav and the menu, which the page swap replaces, so it stays from page to page.
+const ICON_CLOSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>';
+export function appInvite(P) {
+  const app = P.site.app || {};
+  return `<aside class="app-invite" id="app-invite" aria-label="Instalar o app" hidden>
+  <img src="${P.href('assets/icons/site-192.png')}" alt="" width="44" height="44" loading="lazy" decoding="async">
+  <p><b>${esc(app.title || 'Quer o app da LLama?')}</b><span class="ph">${esc(app.phone || 'A agenda num toque, até sem internet.')}</span><span class="pc">${esc(app.computer || 'Ícone e janela própria, até sem internet.')}</span></p>
+  <button class="btn btn-red install" type="button">Instalar</button>
+  <button class="app-x" type="button" aria-label="Agora não">${ICON_CLOSE}</button>
+</aside>`;
+}
+
 /* ---------- the radio ---------- */
 
 // Stations with a name and a valid playlist link. The admin preview has no radio:

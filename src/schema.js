@@ -378,6 +378,16 @@ export const SINGLETONS = {
         ],
       },
       {
+        key: 'app', label: 'Convite para instalar o app', type: 'group',
+        hint: 'Uma faixa embaixo do menu, em todas as páginas, para quem ainda não instalou o app: só nos navegadores que instalam (Chrome, Edge, Samsung Internet) e no iPhone, onde o botão mostra o caminho. Aparece na segunda página ou depois de 30 segundos no site, e quem fecha só vê de novo depois de 30 dias.',
+        offPage: 'aparece numa faixa embaixo do menu, só para quem pode instalar o app, e fica de fora da prévia.',
+        fields: [
+          { key: 'title', label: 'Chamada', type: 'text', maxLength: 30, hint: 'Curta: até uns 20 caracteres cabem numa linha no celular.', placeholder: 'Quer o app da LLama?' },
+          { key: 'phone', label: 'Linha no celular', type: 'text', maxLength: 60, placeholder: 'A agenda num toque, até sem internet.' },
+          { key: 'computer', label: 'Linha no computador', type: 'text', maxLength: 60, placeholder: 'Ícone e janela própria, até sem internet.' },
+        ],
+      },
+      {
         key: 'seo', label: 'Busca e prévias de link', type: 'group',
         offPage: 'aparece na aba do navegador, no Google e nas prévias de link, não na página.',
         fields: [

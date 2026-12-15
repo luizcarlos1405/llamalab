@@ -141,16 +141,99 @@
   if (installed() && screen.orientation && screen.orientation.lock) screen.orientation.lock('portrait').catch(() => { /* refused: the manifest's line is what holds */ });
 
   /* Installing: where the browser can install the site (Chrome, Edge, Samsung Internet), a
-     quiet "Instalar o app" at the end of the phone menu and in the footer. iPhones have no
-     install button for sites, so there the same button shows the way through Compartilhar. */
+     quiet "Instalar o app" at the end of the phone menu and in the footer, and a strip under the
+     nav once the visitor has looked around a little (invite(), below). iPhones have no install
+     button for sites, so there the same buttons show the way through Compartilhar. An app's own
+     browser (Instagram's, Facebook's, TikTok's…) can't put a site on the home screen, so on an
+     iPhone it gets none of them: the way starts in Safari. */
   let installPrompt = null;
-  const IOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const IPAD = /ipad/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const IOS = IPAD || /iphone|ipod/i.test(navigator.userAgent);
+  const IN_APP = /Instagram|FBAN|FBAV|FB_IAB|musical_ly|BytedanceWebview|TikTok|LinkedInApp|Snapchat|Pinterest|\bLine\//i.test(navigator.userAgent);
+  const canInstall = () => !installed() && !html.hasAttribute('data-preview') && Boolean(installPrompt || (IOS && !IN_APP));
   const showInstall = () => {
-    const can = !installed() && !html.hasAttribute('data-preview') && Boolean(installPrompt || IOS);
+    const can = canInstall();
     $$('[data-install]').forEach((el) => {
       el.hidden = !can;
     });
+    invite();
   };
+
+  /* The strip under the nav (designs/21-instalar; its texts are in the admin's Capa e contatos).
+     It waits until the visitor has looked around: a second page in this visit, or 30 seconds since
+     it began. (Chrome offers installing only after a tap and 30 seconds on the site, but it counts
+     earlier visits, so it can allow it the moment a page opens.) It stays away offline. "Agora
+     não" (×) puts it off for 30 days, and so does its Instalar, which does what the menu's button
+     does (below). Until answered it stays from page to page: the page swap leaves it in place.
+     site.css leaves it out while the menu or the photo viewer is open. */
+  const LATER = 'llamalab:app-later';
+  const VISIT = 'llamalab:visit';
+  let visit = { since: Date.now(), pages: 0 };
+  try {
+    visit = { ...visit, ...JSON.parse(sessionStorage.getItem(VISIT) || '{}') };
+  } catch {
+    // no storage: the visit is this page
+  }
+  const countPage = () => {
+    visit.pages += 1;
+    try {
+      sessionStorage.setItem(VISIT, JSON.stringify(visit));
+    } catch {
+      // idem
+    }
+  };
+  const putOff = () => {
+    try {
+      localStorage.setItem(LATER, String(Date.now()));
+    } catch {
+      // then it comes back on the next visit
+    }
+  };
+  const putOffNow = () => {
+    try {
+      return Date.now() - Number(localStorage.getItem(LATER) || 0) < 30 * 864e5;
+    } catch {
+      return false;
+    }
+  };
+  const inviteBar = $('#app-invite');
+  // just under the nav, whatever its height
+  const placeInvite = () => {
+    const nav = $('#nav');
+    if (inviteBar && nav && !inviteBar.hidden) inviteBar.style.top = `${Math.round(nav.getBoundingClientRect().bottom + 8)}px`;
+  };
+  let inviteTimer = 0;
+  function invite() {
+    if (!inviteBar) return;
+    clearTimeout(inviteTimer);
+    if (!canInstall() || putOffNow() || !navigator.onLine) {
+      inviteBar.hidden = true;
+      return;
+    }
+    if (!inviteBar.hidden) return;
+    const wait = visit.pages >= 2 ? 0 : visit.since + 30000 - Date.now();
+    if (wait > 0) {
+      inviteTimer = setTimeout(invite, wait + 50);
+      return;
+    }
+    inviteBar.hidden = false;
+    placeInvite();
+  }
+  if (inviteBar) {
+    const answered = () => {
+      putOff();
+      inviteBar.classList.add('out');
+      setTimeout(() => {
+        inviteBar.hidden = true;
+        inviteBar.classList.remove('out');
+      }, RM ? 0 : 350);
+    };
+    $('.app-x', inviteBar).addEventListener('click', answered);
+    $('.install', inviteBar).addEventListener('click', answered);
+    addEventListener('resize', placeInvite);
+    addEventListener('online', invite);
+    addEventListener('offline', invite);
+  }
   addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();
     installPrompt = e;
@@ -939,6 +1022,8 @@
     $$('[data-app-only]').forEach((el) => {
       el.hidden = !installed() || html.hasAttribute('data-preview');
     });
+    // one more page seen in this visit (the strip that invites to install waits for the second)
+    countPage();
     showInstall();
 
     /* reveal on scroll */

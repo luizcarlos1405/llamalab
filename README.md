@@ -281,9 +281,19 @@ How it behaves:
   is back. The radio says it needs internet. Images never saved show a placeholder.
 - **Updates** take over at once and never reload an open page (the radio keeps playing). A deploy that changes the
   admin's own code shows a banner in the admin offering to reload.
-- **Installing:** where the browser can install the site (Chrome, Edge, Samsung Internet), a quiet "Instalar o app" shows
-  at the end of the phone menu and in the footer, and the admin's dashboard has a card for the same app. iPhones have no
-  install button for sites, so there the same buttons explain the way: Compartilhar → Adicionar à Tela de Início.
+- **Installing:** where the browser can install the site (Chrome, Edge, Samsung Internet, on phones and computers), a
+  quiet "Instalar o app" shows at the end of the phone menu and in the footer, and the admin's dashboard has a card for
+  the same app. The site holds back the browser's own install banner (`beforeinstallprompt`) and shows its own:
+  - **A strip under the nav** ("Quer o app da LLama?") invites whoever has looked around a little: on their second
+    page, or 30 seconds into the visit. Its × ("Agora não") and its Instalar put it off for 30 days (`llamalab:app-later`
+    in localStorage); until answered it stays from page to page. It stays away offline, in the installed app and in the
+    admin's preview, and out from under the menu and the photo viewer. Its texts are the team's, in **Capa e contatos →
+    Convite para instalar o app**: a call and two lines, one for touch screens and one for computers.
+  - **iPhones** have no install button for sites, so there the same buttons explain the way: Compartilhar → Adicionar à
+    Tela de Início. An app's own browser (Instagram's, Facebook's, TikTok's…) can't put a site on the home screen, so on
+    an iPhone it gets no invitation at all.
+  - After Instalar, the window is the browser's own: from the site it shows only the manifest's name, icon and
+    description.
 
 The admin without internet:
 
