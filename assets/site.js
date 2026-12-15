@@ -202,6 +202,8 @@
   const ICON_SEND = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7M16 7l-4-4-4 4M12 3v12"/></svg>';
   const vw = { el: null, album: null, items: [], i: 0, pushed: false, back: null, closing: false };
   let offHash = null;
+  // the page zoomed in with two fingers (the browser's own zoom)
+  const pageZoomed = () => Boolean(window.visualViewport && visualViewport.scale > 1.01);
   // numbered with as many digits as the album's last photo, so any program lists them in order
   const fileName = (album, n) => `llamalab-${album.album || 'foto'}-${String(n).padStart(album.digits || 2, '0')}.jpg`;
 
@@ -327,12 +329,13 @@
       toast('Link da foto copiado ✺');
     }));
     // a swipe: the photos follow the finger, and past a third of a photo (or a quick flick) the
-    // next one comes; pinching still zooms
+    // next one comes. Pinching zooms the page, as anywhere; zoomed in, a drag moves around the
+    // photo instead (.vw-stage.zoomed hands it to the browser), until it's zoomed out again.
     const stage = $('.vw-stage', el);
     const track = $('.vw-track', el);
     let drag = null;
     stage.addEventListener('pointerdown', (e) => {
-      if (e.pointerType === 'mouse' || e.target.closest('button')) return;
+      if (e.pointerType === 'mouse' || e.target.closest('button') || pageZoomed()) return;
       drag = { x: e.clientX, y: e.clientY, t: Date.now(), id: e.pointerId, dx: 0, on: false };
     });
     stage.addEventListener('pointermove', (e) => {
@@ -360,6 +363,7 @@
     };
     stage.addEventListener('pointerup', end);
     stage.addEventListener('pointercancel', end);
+    if (window.visualViewport) visualViewport.addEventListener('resize', () => stage.classList.toggle('zoomed', pageZoomed()));
     // keyboard: arrows, Esc, and Tab stays inside (wherever the focus is while it's open)
     d.addEventListener('keydown', (e) => {
       if (!viewerOpen() || e.altKey || e.ctrlKey || e.metaKey) return;
@@ -432,6 +436,7 @@
     const ig = album.handle ? ` · <a href="https://instagram.com/${encodeURIComponent(album.handle)}" target="_blank" rel="noopener">@${escHtml(album.handle)}</a>` : '';
     $('.vw-cred', el).innerHTML = `${album.credit || ig ? `<b>Foto${album.credit ? `: ${escHtml(album.credit)}` : ''}${ig}</b>` : ''}${escHtml([album.title, album.when, album.venue].filter(Boolean).join(' · '))}<p class="vw-tip">Postou? Marca a @llama.etc <span class="st">✺</span></p>`;
     el.hidden = false;
+    $('.vw-stage', el).classList.toggle('zoomed', pageZoomed()); // the album's page may be zoomed in already
     html.classList.add('vw-open');
     if (push) {
       history.pushState({ ...(history.state || {}), vw: true }, '', `#${items[i].id}`);

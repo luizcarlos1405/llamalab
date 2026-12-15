@@ -1216,6 +1216,8 @@ a:hover .pile .p3,a:focus-visible .pile .p3{transform:rotate(10deg) translate(11
 .vw-prev:disabled,.vw-next:disabled{opacity:.25;pointer-events:none}
 .vw[hidden]{display:none}
 .vw-track.drag{transition:none}
+/* zoomed in with two fingers, the browser moves around the photo, and site.js holds the swipe */
+.vw-stage.zoomed{touch-action:auto}
 .vw-act .btn.busy{opacity:.65;pointer-events:none}
 .vw-stage .vw-msg{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);padding:9px 16px;border-radius:999px;background:rgba(20,20,20,.92);border:1px solid var(--line);font:600 13px/1.2 var(--sans);color:#ddd;white-space:nowrap}
 .vw-stage .vw-msg[hidden]{display:none}
