@@ -334,6 +334,7 @@ npm run dev            # builds and serves http://localhost:8080, rebuilding on 
 PORT=3000 npm run dev  # another port
 npm run build          # just build into _site/
 npm run check          # after changing a page's template, the schema, src/markdown.js or the long-text editor (below)
+npm run design         # HtmlBoard's canvas for designs/ (kept out of git), opened in the browser
 ```
 
 ## When a deploy fails
