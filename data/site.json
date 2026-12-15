@@ -93,6 +93,11 @@
       }
     ]
   },
+  "app": {
+    "title": "",
+    "phone": "",
+    "computer": ""
+  },
   "seo": {
     "title": "LLama Lab",
     "description": "Agenda cultural, entrevistas e notícias de quem faz a cultura acontecer em Dourados (MS): shows, teatro, saraus, feiras e festivais."

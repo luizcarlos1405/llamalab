@@ -729,6 +729,32 @@
     "sponsored": false
   },
   {
+    "id": "tributo-ao-rock-nacional-2026-12-18",
+    "title": "Tributo ao Rock Nacional",
+    "category": "Show",
+    "date": "2026-12-18",
+    "time": "21:00",
+    "endTime": "",
+    "endDate": "",
+    "venue": "Santa Madalena Bar e Petiscaria",
+    "address": "",
+    "city": "Dourados",
+    "price": "",
+    "lineup": "Radio 80's",
+    "summary": "",
+    "description": "Uma noite de tributo aos clássicos do rock nacional com a banda Radio 80’s",
+    "image": {
+      "src": "images/agenda/tributo-ao-rock-nacional-4u3a.webp",
+      "alt": "Flyer de Tributo ao Rock Nacional",
+      "w": 1119,
+      "h": 1400
+    },
+    "link": "https://www.instagram.com/p/Dg-nWOchkop/",
+    "linkLabel": "Mais Informações",
+    "featured": false,
+    "sponsored": false
+  },
+  {
     "id": "frequency-2026-12-19",
     "title": "Frequency",
     "category": "Festa",
