@@ -936,10 +936,18 @@ a:hover .uw,a:focus-visible .uw{background-size:100% .4em}
 .ios-tip h2{font:400 34px/.95 var(--disp);text-transform:uppercase}
 .ios-tip > p{margin:10px 0 16px;font:500 15px/1.4 var(--sans);color:#555}
 .ios-tip ol{list-style:none;counter-reset:s;display:grid;gap:12px;margin-bottom:20px}
-.ios-tip li{counter-increment:s;display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:center;font:500 15.5px/1.35 var(--sans)}
-.ios-tip li::before{content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--k);color:var(--w);font:600 14px/1 var(--sans)}
+/* each number at its step's first line: the first step has a note under it */
+.ios-tip li{counter-increment:s;display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start;font:500 15.5px/1.35 var(--sans)}
+.ios-tip li::before{content:counter(s);display:grid;place-items:center;width:30px;height:30px;margin-top:-4px;border-radius:50%;background:var(--k);color:var(--w);font:600 14px/1 var(--sans)}
+.ios-tip li small{display:block;margin-top:5px;font:500 13px/1.35 var(--sans);color:#6b6b6b}
 .ios-tip .sh{display:inline-grid;place-items:center;width:26px;height:26px;margin:0 2px;vertical-align:-7px;border-radius:7px;background:#eee}
 .ios-tip .sh svg{width:15px;height:15px;fill:none;stroke:#0a84ff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ios-tip .sh .dots{fill:#0a84ff;stroke:none}
+.ios-tip small .sh{width:21px;height:21px;vertical-align:-5px;border-radius:6px}
+.ios-tip small .sh svg{width:12px;height:12px}
+/* Safari's "Abrir como App da Web" switch, on */
+.ios-tip .tg{position:relative;display:inline-block;width:30px;height:18px;margin:0 2px;vertical-align:-3px;border-radius:9px;background:#34c759}
+.ios-tip .tg::after{content:"";position:absolute;top:2px;right:2px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.3)}
 .ios-tip .btn{width:100%}
 .toast{position:fixed;left:50%;bottom:24px;z-index:150;transform:translate(-50%,30px);opacity:0;background:var(--w);color:var(--k);padding:14px 22px;border-radius:999px;font:600 14px/1.2 var(--sans);box-shadow:0 20px 40px -10px rgba(0,0,0,.5);transition:transform .4s var(--spring),opacity .2s;pointer-events:none}
 .toast.on{transform:translate(-50%,0);opacity:1}

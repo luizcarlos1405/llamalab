@@ -244,15 +244,19 @@
     showInstall();
   });
   const SHARE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M6 11H5v10h14V11h-1"/></svg>';
+  const MORE = '<svg class="dots" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="18.5" cy="12" r="1.9"/></svg>';
+  // The way in iOS 26's Safari, as Apple's guide has it ("Transforme um site em um app no Safari"):
+  // Compartilhar went into the ⋯ button ("Menu da Página"), unless the bar is laid out as before.
   function iosTip() {
+    const device = IPAD ? 'iPad' : 'iPhone';
     const dim = d.createElement('div');
     dim.className = 'ios-dim';
     const tip = d.createElement('div');
     tip.className = 'ios-tip';
     tip.setAttribute('role', 'dialog');
     tip.setAttribute('aria-modal', 'true');
-    tip.setAttribute('aria-label', 'Como instalar no iPhone');
-    tip.innerHTML = `<h2>Instale no iPhone</h2><p>O LLama Lab vira um app na tela inicial e funciona até sem internet.</p><ol><li><span>Toque em <span class="sh">${SHARE}</span> <b>Compartilhar</b>, na barra do navegador.</span></li><li><span>Escolha <b>Adicionar à Tela de Início</b>.</span></li><li><span>Toque em <b>Adicionar</b>.</span></li></ol><button class="btn btn-k" type="button">Entendi</button>`;
+    tip.setAttribute('aria-label', `Como instalar no ${device}`);
+    tip.innerHTML = `<h2>Instale no ${device}</h2><p>O LLama Lab vira um app na tela inicial e funciona até sem internet.</p><ol><li><span>Toque em <span class="sh">${MORE}<span class="sr">Menu da Página</span></span> e depois em <span class="sh">${SHARE}</span> <b>Compartilhar</b>.<small>Se o <span class="sh">${SHARE}<span class="sr">Compartilhar</span></span> já aparece na barra do navegador, é direto nele.</small></span></li><li><span>Role a lista e toque em <b>Adicionar à Tela de Início</b>.</span></li><li><span>Deixe <span class="tg" aria-hidden="true"></span> <b>Abrir como App da Web</b> ligado e toque em <b>Adicionar</b>.</span></li></ol><button class="btn btn-k" type="button">Entendi</button>`;
     const close = () => {
       dim.remove();
       tip.remove();

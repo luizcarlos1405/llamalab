@@ -289,9 +289,9 @@ How it behaves:
     in localStorage); until answered it stays from page to page. It stays away offline, in the installed app and in the
     admin's preview, and out from under the menu and the photo viewer. Its texts are the team's, in **Capa e contatos →
     Convite para instalar o app**: a call and two lines, one for touch screens and one for computers.
-  - **iPhones** have no install button for sites, so there the same buttons explain the way: Compartilhar → Adicionar à
-    Tela de Início. An app's own browser (Instagram's, Facebook's, TikTok's…) can't put a site on the home screen, so on
-    an iPhone it gets no invitation at all.
+  - **iPhones** have no install button for sites, so there the same buttons explain the way, as iOS 26's Safari has it:
+    ⋯ → Compartilhar → Adicionar à Tela de Início, with "Abrir como App da Web" on. An app's own browser (Instagram's,
+    Facebook's, TikTok's…) can't put a site on the home screen, so on an iPhone it gets no invitation at all.
   - After Instalar, the window is the browser's own: from the site it shows only the manifest's name, icon and
     description.
 
