@@ -455,7 +455,15 @@
       vw.pushed = false;
     }
     show(i);
-    $('.vw-x', el).focus({ preventScroll: true });
+    const x = $('.vw-x', el);
+    x.focus({ preventScroll: true });
+    // opened by the address as the page loads: the browser then focuses the photo the address
+    // names, behind the viewer, so × takes it back
+    if (d.readyState !== 'complete') {
+      addEventListener('load', () => {
+        if (viewerOpen() && !el.contains(d.activeElement)) x.focus({ preventScroll: true });
+      }, { once: true });
+    }
   }
 
   // fromHistory: the back button closed it (the address is already the page's).
@@ -1567,8 +1575,9 @@
       target.scrollIntoView();
     } else scrollTo(0, y);
     lastY = scrollY;
+    // focus at the top of the new page, unless the address opened a photo: the viewer has it
     const main = $('#conteudo');
-    if (main) {
+    if (main && !viewerOpen()) {
       main.tabIndex = -1;
       main.focus({ preventScroll: true });
     }
