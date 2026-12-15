@@ -498,7 +498,10 @@ a:hover .uw,a:focus-visible .uw{background-size:100% .4em}
 .media.wide img{height:100%;object-fit:cover}
 .media .num{position:absolute;left:20px;top:18px;font:700 12px/1 var(--sans);letter-spacing:.2em;padding:8px 12px;border-radius:999px;background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .media-glow{position:relative;isolation:isolate}
-.media-glow::before{content:"";position:absolute;z-index:-1;left:50%;top:55%;width:120%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(238,60,35,.45),rgba(238,60,35,0) 62%);animation:pulse 1.84s ease-in-out infinite}
+/* the glow is light only, and lets taps through: it's wider than the photo, and on phones it
+   lies over the buttons above it (an album's, whose photos hide there; an event's, under a wide
+   flyer) */
+.media-glow::before{content:"";position:absolute;z-index:-1;left:50%;top:55%;width:120%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(238,60,35,.45),rgba(238,60,35,0) 62%);animation:pulse 1.84s ease-in-out infinite;pointer-events:none}
 .when{display:flex;align-items:center;gap:18px;margin-top:34px}
 .when b{font:400 clamp(90px,10vw,150px)/.8 var(--disp);color:var(--r)}
 .when span{display:flex;flex-direction:column;gap:6px;font:700 14px/1.2 var(--sans);letter-spacing:.16em;text-transform:uppercase}
