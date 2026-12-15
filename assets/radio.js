@@ -8,7 +8,8 @@
 //   From then on, links within the site swap the page instead of reloading it
 //   (site.js, while <html> has the class radio-on), so the music keeps going.
 // - The handle on top hides the radio below the screen and brings it back; that's
-//   remembered too.
+//   remembered too. On a phone held sideways it starts hidden: open, it covered most of the
+//   screen. That isn't remembered: upright again, it's back, unless hidden by hand.
 (() => {
   const d = document;
   const html = d.documentElement;
@@ -91,9 +92,11 @@
     return api;
   }
 
+  // (a hidden radio comes up to say it: the note, and Spotify's ▶ it may point at, are on it)
   function say(text) {
     hint.textContent = text;
     hint.hidden = false;
+    if (radio.dataset.hidden === 'true') hide(false);
   }
 
   // If the music hasn't started a few seconds after we asked (some browsers, Safari
@@ -312,7 +315,11 @@
     if (e.target.closest('.som-btn')) toggle();
   });
 
-  hide(store.get(KEY.hidden) === 'escondido');
+  // hidden by hand, or held sideways (a screen this short: site.js and site.css have the same line)
+  const SHORT = matchMedia('(max-height: 500px)');
+  const lowered = () => store.get(KEY.hidden) === 'escondido' || SHORT.matches;
+  hide(lowered());
+  SHORT.addEventListener('change', () => hide(lowered()));
   render();
   radio.hidden = false;
   space();

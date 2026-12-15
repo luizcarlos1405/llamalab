@@ -13,6 +13,8 @@
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // CSS ties the stage's shrinking to the scroll where it can (site.css); the loop does it elsewhere
   const SCROLL_FX = Boolean(window.CSS && CSS.supports && CSS.supports('animation-timeline: scroll()'));
+  // a screen too short for what pins to it, a phone held sideways (site.css has the same line)
+  const SHORT = matchMedia('(max-height: 500px)');
   const pad = (n) => String(n).padStart(2, '0');
   const now = new Date();
   const today = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
@@ -878,13 +880,14 @@
      long it is, and waits again at the end: the section is as tall as that takes (the screen,
      the two waits and the run). With the run alone over a fixed height, a longer track ran
      faster, and the first card left as soon as it showed. On phones the track is a row to
-     swipe, and the section keeps site.css's height. Measured when a page mounts (so a swapped
-     page scrolls back to the right place) and when the window changes size. */
+     swipe, and the section keeps site.css's height; on a phone held sideways too, where the
+     pinned cards were taller than the screen. Measured when a page mounts (so a swapped page
+     scrolls back to the right place) and when the window changes size. */
   const PIN = { pause: 0.25, pace: 3.8 };
   function measureTrack() {
     const { bs, track } = page;
     page.trackSize = `${innerWidth}x${innerHeight}`;
-    if (innerWidth <= 760) {
+    if (innerWidth <= 760 || SHORT.matches) {
       bs.style.height = '';
       page.pinned = null;
       return;
@@ -1339,8 +1342,12 @@
     if (lastY < 0) lastY = y;
     const dy = y - lastY;
     lastY = y;
+    // Pinned, the home stage is gone once the page has covered it, a screen down. On a screen too
+    // short to pin it (site.css), it scrolls by whole and unshrunk, and is gone once it has left.
+    const short = Boolean(hero) && SHORT.matches;
+    const gone = short ? hero.offsetHeight : innerHeight;
     // the ribbons flow while the home stage shows, except in lite mode or with reduced motion
-    const flowing = Boolean(hero && tps.length && !RM && !lite() && y < innerHeight);
+    const flowing = Boolean(hero && tps.length && !RM && !lite() && y < gone);
     if (lastT && flowing) drift += Math.min(0.1, (t - lastT) / 1000);
     lastT = t;
     vel += (dy - vel) * 0.12;
@@ -1348,16 +1355,17 @@
     if (nav) nav.classList.toggle('scrolled', y > 30);
     const vh = innerHeight;
     if (hero) {
-      const hp = Math.min(1, y / vh);
-      const value = hp.toFixed(4);
+      const hp = Math.min(1, y / gone);
+      const value = `${hp.toFixed(4)}${short ? ' short' : ''}`;
       if (value !== page.hp) {
         page.hp = value;
         // Without CSS scroll animations, shrink and dim the stage from here. Writing the
         // two elements' own styles (not a variable the whole stage inherits) keeps it cheap.
         if (!SCROLL_FX && !RM) {
-          hin.style.transform = `scale(${(1 - hp * 0.1).toFixed(4)}) translateY(${(-hp * 4).toFixed(2)}%)`;
-          hin.style.opacity = (1 - hp * 0.85).toFixed(3);
-          if (hl) hl.style.transform = `translateX(-50%) translateY(${(hp * 12).toFixed(2)}%)`;
+          const fx = short ? 0 : hp;
+          hin.style.transform = `scale(${(1 - fx * 0.1).toFixed(4)}) translateY(${(-fx * 4).toFixed(2)}%)`;
+          hin.style.opacity = (1 - fx * 0.85).toFixed(3);
+          if (hl) hl.style.transform = `translateX(-50%) translateY(${(fx * 12).toFixed(2)}%)`;
         }
         hero.classList.toggle('off', hp >= 1);
       }

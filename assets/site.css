@@ -1353,4 +1353,22 @@ a:hover .pile .p3,a:focus-visible .pile .p3{transform:rotate(10deg) translate(11
   .nf404 .lla{height:300px}
   .prose{font-size:17px}
 }
+/* A screen too short for what pins to it: a phone held sideways (site.js and radio.js have the
+   same line). The home page's stage scrolls by whole, neither pinned nor shrinking: pinned, its
+   text and buttons stayed below the screen. The Backstage is a row to swipe, as on phones held
+   upright: pinned, its cards were taller than the screen. The radio starts hidden (radio.js). */
+@media (max-height:500px){
+  .hero{position:relative}
+  .hero-in,.hero-llama{animation:none}
+  .backstage{height:auto}
+  .pin{position:relative;height:auto;padding:80px 0 60px}
+  .track{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);padding-bottom:10px;transform:none!important}
+  .track .card{scroll-snap-align:start;width:clamp(300px,40vw,360px);height:420px}
+  .bar{display:none}
+}
+/* the ribbons as tall as on a phone held upright, so their letters are the same size: as tall as
+   40% of the width, they covered the llama */
+@media (max-width:760px) and (max-height:500px){
+  .ribbons svg{height:min(40vw,156px)}
+}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
