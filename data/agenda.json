@@ -937,6 +937,32 @@
     "sponsored": false
   },
   {
+    "id": "pagode-na-jp-2026-12-20",
+    "title": "Pagode na JP",
+    "category": "Show",
+    "date": "2026-12-20",
+    "time": "",
+    "endTime": "",
+    "endDate": "",
+    "venue": "JP Beer",
+    "address": "",
+    "city": "Dourados",
+    "price": "",
+    "lineup": "",
+    "summary": "",
+    "description": "Pagode com João Camaleão e Crys Lopes no JP Beer, um esquenta para o Pagode do Bêbado",
+    "image": {
+      "src": "images/agenda/pagode-na-jp-3n2n.webp",
+      "alt": "Flyer de Pagode na JP",
+      "w": 1080,
+      "h": 1350
+    },
+    "link": "https://www.instagram.com/p/Dg_ogbqNyxZ/",
+    "linkLabel": "Mais Informações",
+    "featured": false,
+    "sponsored": false
+  },
+  {
     "id": "reveillon-2027-2026-12-31",
     "title": "Réveillon 2027",
     "category": "Festa",
