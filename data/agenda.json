@@ -313,32 +313,6 @@
     "sponsored": false
   },
   {
-    "id": "garimpo-coletivo-2026-12-05",
-    "title": "Garimpo Coletivo",
-    "category": "Feira",
-    "date": "2026-12-05",
-    "time": "16:00",
-    "endTime": "21:00",
-    "endDate": "",
-    "venue": "Mayconcept",
-    "address": "",
-    "city": "Dourados",
-    "price": "Grátis",
-    "lineup": "",
-    "summary": "A última edição do ano com muitos garimpos lindos, acessórios, música e chopp geladíssimo",
-    "description": "Quem estava com saudades de uma boa feira de brechós SÓ VEM QUE EM DEZEMBRO TEM!!\nVem aí a última edição do GARIMPO COLETIVO do ano de 2026, e a gente espera por vocês com muitos garimpos lindos, acessórios, música e chopp geladíssimo!!!\nJá anota na agenda:\n📅 05/12 - sábado\n📍 Rua Ciro Melo, 3050 (espaço @mayconceptbrecho)\n⏰ 16h às 21h",
-    "image": {
-      "src": "images/agenda/garimpo-coletivo-l5fz.webp",
-      "alt": "Flyer de Garimpo Coletivo",
-      "w": 1120,
-      "h": 1400
-    },
-    "link": "https://www.instagram.com/p/Df3AujmhofK/",
-    "linkLabel": "Mais informações",
-    "featured": false,
-    "sponsored": false
-  },
-  {
     "id": "eita-pega-2026-12-06",
     "title": "Eita pega!",
     "category": "Festa",
@@ -803,6 +777,32 @@
     },
     "link": "",
     "linkLabel": "",
+    "featured": false,
+    "sponsored": false
+  },
+  {
+    "id": "garimpo-coletivo-2026-12-05",
+    "title": "Garimpo Coletivo",
+    "category": "Feira",
+    "date": "2026-12-19",
+    "time": "14:00",
+    "endTime": "20:00",
+    "endDate": "",
+    "venue": "Mayconcept",
+    "address": "",
+    "city": "Dourados",
+    "price": "Grátis",
+    "lineup": "",
+    "summary": "A última edição do ano com muitos garimpos lindos, acessórios, música e chopp geladíssimo",
+    "description": "Quem estava com saudades de uma boa feira de brechós SÓ VEM QUE EM DEZEMBRO TEM!!\nVem aí a última edição do GARIMPO COLETIVO do ano de 2026, e a gente espera por vocês com muitos garimpos lindos, acessórios, música e chopp geladíssimo!!!\nJá anota na agenda:\n📅 05/12 - sábado\n📍 Rua Ciro Melo, 3050 (espaço @mayconceptbrecho)\n⏰ 16h às 21h",
+    "image": {
+      "src": "images/agenda/garimpo-coletivo-l5fz.webp",
+      "alt": "Flyer de Garimpo Coletivo",
+      "w": 1120,
+      "h": 1400
+    },
+    "link": "https://www.instagram.com/p/Df3AujmhofK/",
+    "linkLabel": "Mais informações",
     "featured": false,
     "sponsored": false
   },
