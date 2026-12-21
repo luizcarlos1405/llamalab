@@ -1039,5 +1039,31 @@
     "linkLabel": "",
     "featured": false,
     "sponsored": false
+  },
+  {
+    "id": "bailao-nerd-2027-02-27",
+    "title": "Bailão Nerd",
+    "category": "Festa",
+    "date": "2027-02-27",
+    "time": "21:00",
+    "endTime": "",
+    "endDate": "",
+    "venue": "Vibes Bar",
+    "address": "",
+    "city": "Dourados",
+    "price": "",
+    "lineup": "",
+    "summary": "",
+    "description": "o Bailão Nerd ([@bailaonerd](https://www.instagram.com/bailaonerd/)) retorna à Dourados numa edição mega especial de Ressaca de Carnaval.\nSe você curte animes, super heróis, games, mundo Geek e cultura asiática está no lugar certo!!\nO Bailão Nerd é uma festa completa que une: Djs com Aqueles Jutsus secretos que poucos ninjas conhecem, abertura de animes, Pop, Rock, Kpop, J- Rock, Funk e muito mais.\nÉ tudo que todo nerd sempre sonhou, mas que estava em falta. Agora vocês tem uma festa para ser fã e ainda juntar sua turma cosplay para tomar bons drinks.\nAlém dos DJs pra animar a festa também teremos:\n\\- Tinder Otaku\n\\- Drinks\n\\- Batalha de dança\n\\- Um Shot grátis pros 50 primeiros Cosplayers fantasiados\n\\- Concurso do melhor Cosplay da noite (eleito pelo povo)\nE muito mais\nLocal: Vibes Bar\nDia: 27 de fevereiro (sábado)\nAbertura da casa: 21hrs\nClassificação: 18 anos",
+    "image": {
+      "src": "images/agenda/bailao-nerd-5a2t.webp",
+      "alt": "Flyer de Bailão Nerd",
+      "w": 1058,
+      "h": 1400
+    },
+    "link": "",
+    "linkLabel": "",
+    "featured": false,
+    "sponsored": false
   }
 ]
