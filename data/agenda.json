@@ -1013,5 +1013,31 @@
     "linkLabel": "",
     "featured": false,
     "sponsored": false
+  },
+  {
+    "id": "dz6-2027-01-22",
+    "title": "DZ6",
+    "category": "Show",
+    "date": "2027-01-22",
+    "time": "21:00",
+    "endTime": "",
+    "endDate": "",
+    "venue": "Vibes Bar",
+    "address": "",
+    "city": "Dourados",
+    "price": "",
+    "lineup": "DZ6 - Tributo ao Chorão e CBJr",
+    "summary": "",
+    "description": "Pela primeira vez em Dourados, a Augusta Rock Store apresenta DZ6, em um espetáculo que promete arrepiar, emocionar e transportar você diretamente para a energia de um show do Charlie Brown Jr.!\nNo dia 22 de janeiro, o Vibes Bar será palco de uma experiência única para os fãs de Chorão e de uma das maiores bandas do rock nacional.\nA SEMELHANÇA É IMPRESSIONANTE! Com uma aparência física surpreendentemente parecida com a de Chorão, uma voz que remete ao eterno vocalista e uma performance de palco carregada de atitude, energia e autenticidade, DZ6 faz o público sentir como se estivesse diante do próprio Chorão.\nO talento e a força desse espetáculo ultrapassam fronteiras, com uma trajetória que inclui turnês internacionais, levando a energia do Charlie Brown Jr. para públicos na Europa, na Ásia e em outros destinos. Uma experiência que mantém viva a essência de uma banda que conquistou gerações dentro e fora do Brasil.\nArtista oficial da marca Charlie Brown Jr., DZ6 também emocionou plateias como protagonista do musical “Dias de Luta, Dias de Glória”, que retrata a trajetória de Chorão e da banda, além de marcar presença em programas de TV e eventos ligados a esse legado inesquecível.\nCada interpretação, cada movimento e cada explosão de energia resgatam a essência de uma época que marcou gerações. É fechar os olhos, cantar junto e sentir novamente aquela conexão única que só o Charlie Brown Jr. proporcionava.\nPrepare a voz, reúna os amigos e venha reviver os clássicos que fizeram história. Porque tem música que não envelhece, atitude que não sai de moda e ídolos que nunca deixam de existir.\nLOCAL: Vibes Bar — Dourados/MS\nDATA: 22 DE JANEIRO - SEXTA FEIRA\nDZ6 — UMA EXPERIÊNCIA QUE VAI MUITO ALÉM DE UM TRIBUTO. É SENTIR A ENERGIA DE CHORÃO NOVAMENTE NO PALCO!\nRealização: Augusta Rock Store — O ponto de venda oficial do Rock",
+    "image": {
+      "src": "images/agenda/dz6-v1be.webp",
+      "alt": "Flyer de DZ6",
+      "w": 470,
+      "h": 717
+    },
+    "link": "",
+    "linkLabel": "",
+    "featured": false,
+    "sponsored": false
   }
 ]
