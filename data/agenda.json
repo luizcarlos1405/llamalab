@@ -1041,6 +1041,32 @@
     "sponsored": false
   },
   {
+    "id": "tardezinha-do-escritorio-2027-01-10",
+    "title": "Tardezinha do Escritório",
+    "category": "Show",
+    "date": "2027-01-10",
+    "time": "18:00",
+    "endTime": "",
+    "endDate": "",
+    "venue": "N'Escritório Conveniência",
+    "address": "",
+    "city": "Dourados",
+    "price": "",
+    "lineup": "",
+    "summary": "",
+    "description": "PRIMEMIRO PAGODE DO ANO É NO ESCRITÓRIO 🍻\nVem curtir o Pagode do Cafezinho na Tardezinha do Escritório 🌅\nÉ a hora de começar o ano com as energias lá em cima, chama todo mundo!\n📆 10/01\n🕢 18 horas\n📍 Rua Projetada E, 75, Cohab 2, Dourados-MS",
+    "image": {
+      "src": "images/agenda/tardezinha-do-escritorio-m5c5.webp",
+      "alt": "Flyer de Tardezinha do Escritório",
+      "w": 1080,
+      "h": 1350
+    },
+    "link": "https://www.instagram.com/p/Dhibd9_JuDj/",
+    "linkLabel": "Mais Informações",
+    "featured": false,
+    "sponsored": false
+  },
+  {
     "id": "dz6-2027-01-22",
     "title": "DZ6",
     "category": "Show",
