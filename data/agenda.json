@@ -989,6 +989,32 @@
     "sponsored": false
   },
   {
+    "id": "reveillon-do-barao-2026-12-31",
+    "title": "Réveillon do Barão",
+    "category": "Festa",
+    "date": "2026-12-31",
+    "time": "23:59",
+    "endTime": "",
+    "endDate": "",
+    "venue": "Barão Botequim",
+    "address": "",
+    "city": "Dourados",
+    "price": "",
+    "lineup": "",
+    "summary": "",
+    "description": "2027 começa numa sexta-feira. E se a virada é no Barão, não tem como ser um ano ruim!\n31 de dezembro | Barão",
+    "image": {
+      "src": "images/agenda/reveillon-do-barao-bz0s.webp",
+      "alt": "Flyer de Réveillon do Barão",
+      "w": 1050,
+      "h": 1400
+    },
+    "link": "https://www.instagram.com/p/DheCDQzFkcj/?img_index=1",
+    "linkLabel": "Mais Informações",
+    "featured": false,
+    "sponsored": false
+  },
+  {
     "id": "reveillon-2027-01-01",
     "title": "Reveillon",
     "category": "Festa",
