@@ -963,6 +963,32 @@
     "sponsored": false
   },
   {
+    "id": "two-sessions-de-verao-2027-12-27",
+    "title": "Two Sessions de verão",
+    "category": "",
+    "date": "2026-12-27",
+    "time": "19:00",
+    "endTime": "",
+    "endDate": "",
+    "venue": "Twoco Bar in Conveniência",
+    "address": "",
+    "city": "Dourados",
+    "price": "",
+    "lineup": "Operários do Groove",
+    "summary": "",
+    "description": "A ÚLTIMA TWO SESSIONS DO ANO VEM COM COMEMORAÇÃO EM DOBRO! 🍻🎶\nVamos fechar o ano em grande estilo e celebrar os 5 anos da Two.co com muita música, alegria e aquele astral que só a Two Sessions tem!\nE pra fazer essa festa ainda mais especial, teremos OPERÁRIOS DO GROOVE colocando todo mundo pra se mexer! 🔥\n📅 Domingo, a partir das 19h\n🎟️ Ingressos antecipados via Meaple e na Two Conveniência.\nNão fique de fora. Chama a galera e vem brindar com a gente! ❤️\n🎫 Link na bio!",
+    "image": {
+      "src": "images/agenda/two-sessions-de-verao-qh0j.webp",
+      "alt": "Flyer de Two Sessions de verão",
+      "w": 1024,
+      "h": 1344
+    },
+    "link": "https://www.instagram.com/p/DhTINJ2xQWk/",
+    "linkLabel": "Mais informações",
+    "featured": false,
+    "sponsored": false
+  },
+  {
     "id": "reveillon-2027-2026-12-31",
     "title": "Réveillon 2027",
     "category": "Festa",
@@ -1115,32 +1141,6 @@
     },
     "link": "",
     "linkLabel": "",
-    "featured": false,
-    "sponsored": false
-  },
-  {
-    "id": "two-sessions-de-verao-2027-12-27",
-    "title": "Two Sessions de verão",
-    "category": "",
-    "date": "2027-12-27",
-    "time": "19:00",
-    "endTime": "",
-    "endDate": "",
-    "venue": "Twoco Bar in Conveniência",
-    "address": "",
-    "city": "Dourados",
-    "price": "",
-    "lineup": "Operários do Groove",
-    "summary": "",
-    "description": "A ÚLTIMA TWO SESSIONS DO ANO VEM COM COMEMORAÇÃO EM DOBRO! 🍻🎶\nVamos fechar o ano em grande estilo e celebrar os 5 anos da Two.co com muita música, alegria e aquele astral que só a Two Sessions tem!\nE pra fazer essa festa ainda mais especial, teremos OPERÁRIOS DO GROOVE colocando todo mundo pra se mexer! 🔥\n📅 Domingo, a partir das 19h\n🎟️ Ingressos antecipados via Meaple e na Two Conveniência.\nNão fique de fora. Chama a galera e vem brindar com a gente! ❤️\n🎫 Link na bio!",
-    "image": {
-      "src": "images/agenda/two-sessions-de-verao-qh0j.webp",
-      "alt": "Flyer de Two Sessions de verão",
-      "w": 1024,
-      "h": 1344
-    },
-    "link": "https://www.instagram.com/p/DhTINJ2xQWk/",
-    "linkLabel": "Mais informações",
     "featured": false,
     "sponsored": false
   }
