@@ -1015,6 +1015,32 @@
     "sponsored": false
   },
   {
+    "id": "reveillon-do-indaia-2026-12-31",
+    "title": "Réveillon do Indaiá",
+    "category": "Festa",
+    "date": "2026-12-31",
+    "time": "21:00",
+    "endTime": "",
+    "endDate": "",
+    "venue": "Clube Indaiá",
+    "address": "",
+    "city": "Dourados",
+    "price": "",
+    "lineup": "Banda Ponte Aérea, DJ PA",
+    "summary": "",
+    "description": "A contagem regressiva começou!\nA tradição está de volta com uma celebração à altura da chegada de 2027. No dia 31 de dezembro, a partir das 21h, o Salão Nobre do Clube Indaiá recebe 8 horas de festa, com uma programação especial:\n• Open food com ceia requintada assinada pelo Buffet Laudir;\n• Open bar com bebidas selecionadas;\n• Show ao vivo da Banda Ponte Aérea e DJ PA\n• Queima de fogos à meia-noite;\n• Espaço Kids com menu especial.",
+    "image": {
+      "src": "images/agenda/reveillon-do-indaia-h5ag.webp",
+      "alt": "Flyer de Réveillon do Indaiá",
+      "w": 1080,
+      "h": 1356
+    },
+    "link": "https://www.instagram.com/p/DhOoaktBgWZ/",
+    "linkLabel": "Mais Informações",
+    "featured": false,
+    "sponsored": false
+  },
+  {
     "id": "reveillon-do-barao-2026-12-31",
     "title": "Réveillon do Barão",
     "category": "Festa",
